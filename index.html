@@ -1267,7 +1267,7 @@ const f=D.getElementById("form"),er=D.getElementById("erro");
 if(f){f.addEventListener("submit",()=>{if(er.textContent)pulsa(er,"treme")});f.addEventListener("input",()=>er.textContent="");
   $$("#ds button").forEach(b=>b.addEventListener("click",()=>pulsa(D.getElementById("delta"),"novo")));
   /* quem vem de um case já chega com a agenda aberta */
-  if(/[?&]agendar\b/.test(location.search)){try{history.replaceState(null,"",location.pathname+location.hash)}catch{}addEventListener("load",()=>setTimeout(()=>D.querySelector("#diagnostico [data-agendar]").click(),350))}}
+  if(location.hash==="#agendar"){addEventListener("load",()=>setTimeout(()=>{D.getElementById("diagnostico").scrollIntoView({behavior:"instant"});D.querySelector("#diagnostico [data-agendar]").click();try{history.replaceState(null,"","#diagnostico")}catch{}},350))}}
 })();
 </script>
 </body></html>
