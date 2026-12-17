@@ -1,0 +1,37 @@
+# Leadcomm
+
+> Empresa brasileira de cibersegurança B2B, com mais de 28 anos de atuação, em São Paulo e Nova York. Consultoria, integração de tecnologias e operação de segurança (SOC e MDR) em um só time. Plataforma própria: CYBR360, que estima o risco cibernético em reais.
+
+Proposta de site, ainda não oficial. Site oficial atual: https://leadcomm.com.br/
+Comece pela versão em Markdown: ela reúne serviços, fabricantes, fatos com fonte, limites e contato. Preços, prazos de resposta, horário de cobertura e certificações não estão publicados: confirme com a equipe.
+
+## Principal
+
+- [Leadcomm em Markdown](https://guga-marion.github.io/leadcomm-site/agentes.md): tudo em um arquivo só
+- [Leadcomm em HTML simples](https://guga-marion.github.io/leadcomm-site/agentes.html): o mesmo conteúdo, com dados estruturados
+- [Página inicial](https://guga-marion.github.io/leadcomm-site/): versão para pessoas
+
+## Serviços e método
+
+- [F.I.C.C., a base do CYBR360](https://guga-marion.github.io/leadcomm-site/metodo-ficc.html): F.I.C.C., o framework próprio da Leadcomm que organiza controles e governança e sustenta o CYBR360.
+- [SOC, MDR e Agentic SOC](https://guga-marion.github.io/leadcomm-site/soc-mdr.html): Monitoramento contínuo, detecção e resposta gerenciadas. Agentes de IA investigam, e o especialista decide.
+
+## Setores
+
+- [Cibersegurança para financeiro](https://guga-marion.github.io/leadcomm-site/setor-financeiro.html): Cibersegurança para bancos, fintechs, consórcios e meios de pagamento: BCB 538, CMN 5.274, dados, identidade e SOC.
+- [Cibersegurança para seguros](https://guga-marion.github.io/leadcomm-site/setor-seguros.html): Cibersegurança para seguradoras, previdência e resseguro: Circular Susep 638, proteção de dados e risco em reais.
+- [Cibersegurança para telecom](https://guga-marion.github.io/leadcomm-site/setor-telecom.html): Cibersegurança para operadoras, provedores e data centers: regras da Anatel, rede, identidade e SOC.
+- [Cibersegurança para saúde](https://guga-marion.github.io/leadcomm-site/setor-saude.html): Cibersegurança para hospitais, laboratórios, operadoras de saúde e indústria farmacêutica: dados sensíveis, LGPD e continuidade.
+- [Cibersegurança para agro](https://guga-marion.github.io/leadcomm-site/setor-agro.html): Cibersegurança para o agronegócio: campo conectado, armazéns, frigoríficos, logística e exportação.
+- [Cibersegurança para indústria e energia](https://guga-marion.github.io/leadcomm-site/setor-industria.html): Cibersegurança para indústria, energia e saneamento: redes industriais, OT, acesso remoto e continuidade.
+
+## Casos
+
+- [Dados sensíveis protegidos, sem travar a operação](https://guga-marion.github.io/leadcomm-site/caso-farmaceutica.html): Como uma indústria farmacêutica reduziu o risco no acesso a dados sensíveis com IBM Guardium, IA e quatro etapas.
+- [Fraude interna: da auditoria à prevenção](https://guga-marion.github.io/leadcomm-site/caso-consorcios.html): Como uma administradora de consórcios reduziu a fraude interna com Guardium Data Protection, contexto de negócio e SIEM.
+
+## Contato
+
+- E-mail: contato@leadcomm.com.br
+- São Paulo: +55 11 5505-0505
+- Nova York: +1 212 351-5050
