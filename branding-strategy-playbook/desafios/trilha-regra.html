@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Depure a regra · A Trilha · Leadcomm</title>
+<meta name="description" content="Três regras de segurança em pseudocódigo, um erro em cada. Ache a linha.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Nunito Sans";font-weight:400 900;font-display:swap;src:url(../assets/nunito-sans.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;font-display:swap;src:url(../assets/jetbrains-mono.woff2) format("woff2")}
+:root{--bg:#050506;--graf:#0B0D10;--graf2:#12151A;--ink:#F4F6F8;--soft:rgba(244,246,248,.8);--mut:rgba(244,246,248,.62);--line:rgba(255,255,255,.12);--red:#FF3B40;--sky:#6CC5F0;--pur:#9A86F0;
+--sans:"Nunito Sans",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--out:cubic-bezier(.16,1,.3,1);
+--cut:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+.c1{fill:#6CC5F0}.c2{fill:#9A86F0}.c3{fill:#FF3B40}
+button,input{font:inherit;color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px clamp(16px,4vw,40px);border-bottom:1px solid var(--line)}
+header .lg{width:132px;display:block;color:var(--ink)}
+header .st{display:flex;align-items:center;gap:14px;font:700 12px var(--mono);letter-spacing:.05em;color:var(--mut);text-transform:uppercase}
+.pas{display:flex;gap:5px}.pas i{width:22px;height:5px;background:var(--line);transition:background .4s}.pas i.f{background:var(--sky)}.pas i.a{background:var(--red)}
+.rel{font:700 17px var(--mono);color:var(--ink);letter-spacing:.02em;min-width:58px;text-align:right}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:clamp(22px,5vw,56px) clamp(16px,4vw,40px) 56px}
+footer{border-top:1px solid var(--line);padding:16px clamp(16px,4vw,40px);font:400 12px/1.5 var(--mono);color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between}
+.tela{animation:sobe .6s var(--out) both}
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.eyb{font:700 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#FF8A8D;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.eyb::before{content:"";width:9px;height:9px;background:var(--red)}
+.eyb.b{color:var(--sky)}.eyb.b::before{background:var(--sky)}.eyb.p{color:#BDB0F6}.eyb.p::before{background:var(--pur)}
+h1{font-size:clamp(34px,6.4vw,68px);line-height:1.02;font-weight:900;letter-spacing:-.025em;max-width:15ch}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(23px,3.4vw,34px);line-height:1.12;font-weight:900;letter-spacing:-.015em}
+.sub{font-size:clamp(17px,2vw,21px);color:var(--soft);max-width:52ch;margin-top:18px}
+.bt{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:800;font-size:17px;border:0;padding:15px 26px;clip-path:var(--cut);cursor:pointer;text-decoration:none;transition:transform .2s var(--out),background .2s}
+.bt:hover{background:#ff5459;transform:translateY(-1px)}.bt:active{transform:translateY(1px)}
+.bt.s{background:#23272F;color:var(--ink)}.bt.s:hover{background:#2E333D}
+.bt.li{background:#0A66C2}.bt.li:hover{background:#1278dc}
+.lk{background:none;border:0;color:var(--mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:15px;padding:8px 0}
+.lk:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.ent{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,60px);align-items:center}
+.ent .ac{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:30px}
+.fatos{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line);font:400 13px var(--mono);color:var(--mut)}
+.fatos b{color:var(--ink);font-weight:700}
+.vis{background:var(--graf);border:1px solid var(--line);clip-path:var(--cut);padding:22px;min-height:280px;position:relative;overflow:hidden}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.passos div{border-top:3px solid var(--red);background:var(--graf);padding:16px 18px}
+.passos div:nth-child(2){border-top-color:var(--sky)}.passos div:nth-child(3){border-top-color:var(--pur)}
+.passos small{font:700 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block}
+.passos b{display:block;font-size:17px;margin:4px 0 2px}.passos span{font-size:14.5px;color:var(--soft)}
+.q{max-width:30ch}.qs{color:var(--soft);margin-top:10px;max-width:62ch}
+.cx{background:var(--graf);border:1px solid var(--line);clip-path:var(--cut);padding:18px 20px;margin-top:20px}
+.cx h3{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.cx ul{list-style:none;padding:0;display:grid;gap:6px;font-size:15px;color:var(--soft)}
+.cx li b{color:var(--ink);font-family:var(--mono);font-size:13.5px;font-weight:700}
+.ops{display:grid;gap:8px;margin-top:20px}
+.op{display:block;width:100%;text-align:left;background:var(--graf2);border:1px solid var(--line);padding:13px 16px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s var(--out);animation:sobe .5s var(--out) both;animation-delay:calc(var(--i)*45ms)}
+.op:hover{border-color:rgba(255,255,255,.45);transform:translateX(3px)}
+.op.no{border-color:var(--red);animation:treme .35s}.op.ok{border-color:var(--sky);background:rgba(108,197,240,.12)}
+.op[disabled]{cursor:default;transform:none}.op[disabled]:not(.ok){opacity:.5}
+@keyframes treme{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.log .op{font:400 14px/1.45 var(--mono);display:flex;flex-wrap:wrap;gap:2px 16px}
+.log .op b{color:var(--sky);font-weight:700;min-width:46px}.log .op span:nth-of-type(1){color:var(--ink);font-weight:700;min-width:108px}.log .op span{color:var(--soft)}
+.val{grid-template-columns:repeat(2,minmax(0,1fr))}
+.val .op{font:800 clamp(19px,3vw,25px) var(--mono);padding:20px 18px}
+.val .op small{display:block;font:400 13.5px/1.4 var(--sans);color:var(--soft);margin-top:6px}
+.val.tres{grid-template-columns:1fr}.val.tres .op{font:800 18px var(--sans)}
+.cod .op{font:400 14.5px/1.5 var(--mono);white-space:pre-wrap;display:flex;gap:14px}
+.cod .op i{font-style:normal;color:var(--mut);min-width:18px}.cod .op.fx{cursor:default;border-color:transparent;background:transparent;padding-bottom:4px}.cod .op.fx:hover{transform:none}
+.cod .op.ok em{font-style:normal;color:var(--sky);font-weight:700}
+.casos{width:100%;border-collapse:collapse;margin-top:6px;font-size:14px}
+.casos th,.casos td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.casos th{font:700 10.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.casos td:last-child{font:700 12.5px var(--mono);white-space:nowrap}.casos .f{color:#FF8A8D}.casos .p{color:var(--sky)}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.msg{margin-top:16px;font-size:15.5px;color:#FF8A8D;min-height:24px}
+.exp{margin-top:20px;border-left:3px solid var(--pur);background:var(--graf);padding:18px 20px;animation:sobe .5s var(--out) both}
+.exp p{color:var(--soft);margin-top:6px;max-width:64ch}.exp .bt{margin-top:16px}
+.conta{list-style:none;padding:0;margin-top:10px;font:400 14px/1.6 var(--mono);color:var(--soft)}
+.conta li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding:4px 0;animation:sobe .5s var(--out) both;animation-delay:calc(var(--i)*140ms)}
+.conta li:last-child{color:var(--ink);font-weight:700;border-bottom:0}
+.conta li span:last-child{white-space:nowrap}
+.chute{margin-top:26px;background:var(--graf);border:1px solid var(--line);padding:16px 18px;max-width:460px}
+.chute label{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block}
+.chute output{font:800 26px var(--mono);display:block;margin:6px 0}
+input[type=range]{width:100%;accent-color:var(--red)}
+form{display:grid;gap:16px;max-width:460px;margin-top:24px}
+form label{display:grid;gap:6px;font-weight:700;font-size:15px}
+form input[type=text],form input[type=email]{background:var(--graf2);border:1px solid rgba(255,255,255,.28);padding:13px 14px;font-size:17px;width:100%;border-radius:0}
+form .ck{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--soft)}
+form .ck input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.aviso{font:400 12.5px/1.5 var(--mono);color:var(--mut);border:1px dashed rgba(255,255,255,.28);padding:10px 12px}
+.erro{color:#FF8A8D;font-size:14.5px;min-height:20px}
+.fim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:start}
+.card{background:linear-gradient(160deg,#12151A,#050506 70%);border:1px solid rgba(255,255,255,.2);clip-path:var(--cut);padding:26px;aspect-ratio:1.2/1;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;animation:sobe .7s var(--out) both}
+.card::after{content:"";position:absolute;right:-30px;bottom:-30px;width:150px;height:150px;background:radial-gradient(circle,rgba(255,59,64,.35),transparent 70%)}
+.card small{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:10px}
+.card .tp{display:block}
+.card .tp{font:800 clamp(54px,11vw,92px)/1 var(--mono);letter-spacing:-.03em}.card .tp em{font-style:normal;color:var(--red)}
+.card .ln{font:400 14px var(--mono);color:var(--soft);display:block;margin-top:8px}
+.card .ft{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;position:relative;z-index:1}
+.card .ft svg{width:112px;color:var(--ink)}.card .ft span{font:400 11px var(--mono);color:var(--mut);text-align:right}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.post{margin-top:18px;background:var(--graf);border:1px solid var(--line);padding:14px 16px;font-size:15px;color:var(--soft)}
+.post small{display:block;font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.outros{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.outros a{display:block;background:var(--graf);border:1px solid var(--line);padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:800;transition:border-color .2s}
+.outros a:hover{border-color:rgba(255,255,255,.45)}.outros a small{display:block;font:400 11.5px var(--mono);color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.mt{margin-top:34px}
+/* visuais de entrada */
+.v-log{font:400 12.5px/1.9 var(--mono);color:var(--mut)}
+.v-log div{white-space:nowrap;overflow:hidden;animation:sobe .6s var(--out) both;animation-delay:calc(var(--i)*120ms)}
+.v-log .x{color:#fff;background:rgba(255,59,64,.22);box-shadow:inset 3px 0 0 var(--red);padding-left:8px;animation:sobe .6s var(--out) both,pisca 2.4s 1.4s infinite}
+@keyframes pisca{50%{background:rgba(255,59,64,.06)}}
+.v-rs small{font:700 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.v-rs .n{font:800 clamp(40px,7vw,64px)/1.05 var(--mono);letter-spacing:-.03em;margin:10px 0 18px}
+.v-rs .bar{display:grid;gap:8px}.v-rs .bar i{display:block;height:14px;background:var(--red);transform-origin:left;animation:cresce 1.4s var(--out) both}
+.v-rs .bar i:nth-child(2){background:var(--pur);width:62%;animation-delay:.15s}.v-rs .bar i:nth-child(3){background:var(--sky);width:38%;animation-delay:.3s}
+@keyframes cresce{from{transform:scaleX(0)}}
+.v-cd{font:400 13.5px/1.9 var(--mono);color:var(--soft);white-space:pre}
+.v-cd .x{color:#fff;background:rgba(255,59,64,.22);box-shadow:inset 3px 0 0 var(--red);display:block;animation:pisca 2.4s 1s infinite}
+.v-cd .k{color:var(--sky)}.v-cd .cur{display:inline-block;width:8px;height:15px;background:var(--ink);vertical-align:-2px;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+@media(max-width:820px){.ent,.fim,.duas{grid-template-columns:1fr}.fim>div:last-child{order:-1}.passos{grid-template-columns:1fr}.vis{min-height:0}.outros{grid-template-columns:1fr}.val{grid-template-columns:1fr}
+header .st span.nm{display:none}header .lg{width:104px}.card{aspect-ratio:auto;min-height:290px}.bt{width:100%;justify-content:center}.ent .ac{flex-direction:column;align-items:stretch}.acoes{flex-direction:column}
+.log .op{font-size:13px}.cod .op{font-size:13px;gap:8px;padding:11px 10px}.casos{font-size:13px}.casos th,.casos td{padding:6px 5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lgw" viewBox="40 20 3780 900"><g fill="currentColor"><g transform="translate(0,1100) scale(.1,-.1)"><path d="M1593 5473 c4 -2691 -1 -2502 63 -2733 112 -406 389 -668 807 -765 83 -19 303 -45 384 -45 l63 0 0 333 0 333 -91 17 c-201 38 -333 131 -400 281 -51 116 -49 17 -49 2612 l0 2414 -390 0 -391 0 4 -2447z M14830 7051 l0 -869 -837 -5 c-857 -5 -895 -7 -1068 -46 -439 -100 -696 -386 -781 -871 -28 -155 -29 -2189 -2 -2340 86 -478 321 -750 749 -865 198 -53 243 -55 1531 -55 l1188 0 0 2960 0 2960 -390 0 -390 0 0 -869z m0 -2966 l0 -1406 -797 3 -798 3 -69 25 c-116 41 -191 112 -238 227 l-23 58 -3 1065 c-2 710 1 1081 8 1115 33 157 127 257 280 297 58 15 145 17 853 17 l787 1 0 -1405z M4655 6169 c-623 -38 -956 -317 -1072 -899 -21 -108 -33 -2043 -13 -2237 53 -521 288 -836 720 -967 202 -61 185 -60 1255 -63 l981 -4 182 137 182 137 0 203 0 203 -1107 3 -1108 3 -69 25 c-116 41 -191 112 -238 227 -22 57 -23 66 -26 461 l-3 402 1355 0 1356 0 0 598 c0 725 -10 866 -72 1062 -142 450 -474 675 -1049 710 -189 11 -1081 11 -1274 -1z m1318 -695 c123 -32 200 -90 246 -188 47 -100 51 -140 51 -521 l0 -355 -965 0 -965 0 0 363 c0 290 3 374 15 420 40 153 125 240 275 279 95 25 1248 27 1343 2z M8408 6046 l-183 -134 -3 -211 -2 -211 932 -2 933 -3 57 -23 c110 -44 182 -121 224 -237 16 -44 19 -93 22 -412 l3 -361 -773 -5 c-839 -4 -868 -6 -1066 -63 -517 -150 -761 -556 -739 -1229 9 -262 44 -421 132 -600 155 -315 428 -487 855 -540 105 -13 301 -15 1247 -15 l1123 0 0 1498 c0 1491 -3 1653 -36 1817 -89 455 -363 733 -814 825 -154 31 -381 40 -1082 40 l-646 0 -184 -134z m1982 -2786 l0 -580 -702 0 c-746 0 -777 2 -882 49 -99 43 -175 143 -207 271 -18 72 -19 442 -1 519 28 121 111 231 205 271 109 47 130 48 880 49 l707 1 0 -580z M17673 6169 c-672 -43 -1022 -392 -1074 -1073 -15 -203 -7 -2044 10 -2145 99 -591 417 -885 1021 -940 70 -7 432 -11 922 -11 l808 0 185 137 185 137 0 203 0 203 -982 0 c-1064 0 -1060 0 -1167 55 -111 56 -178 151 -201 285 -7 46 -10 377 -8 1110 3 987 4 1048 21 1095 44 117 115 193 225 237 l57 23 1025 5 1025 5 2 205 3 205 -188 137 -187 137 -780 -1 c-429 0 -835 -4 -902 -9z M21552 6169 c-615 -39 -953 -312 -1065 -863 l-22 -111 0 -1105 c0 -1238 -3 -1175 74 -1405 101 -303 315 -513 621 -609 232 -74 308 -78 1150 -73 676 4 721 5 825 25 432 83 690 298 815 683 67 205 65 158 65 1379 l0 1105 -22 111 c-103 503 -380 763 -908 851 -114 19 -1282 28 -1533 12z m1453 -708 c82 -33 173 -124 203 -203 41 -110 43 -174 40 -1223 -4 -1113 -1 -1058 -72 -1175 -39 -63 -120 -125 -206 -155 -76 -27 -1277 -36 -1399 -11 -174 36 -263 113 -317 276 -18 52 -19 115 -22 1075 -2 673 1 1043 8 1087 29 187 122 296 293 343 43 12 170 14 732 12 l680 -2 60 -24z M25010 4090 l0 -2090 385 0 385 0 0 1745 0 1745 910 0 910 0 0 -1745 0 -1745 390 0 390 0 0 1745 0 1745 731 0 c783 0 792 0 891 -51 54 -27 113 -89 143 -150 56 -110 55 -54 55 -1736 l0 -1553 390 0 390 0 0 1463 c0 1459 -5 1687 -36 1842 -98 491 -372 756 -879 848 l-120 21 -2467 4 -2468 3 0 -2091z M31997 6173 c-4 -3 -7 -944 -7 -2090 l0 -2083 390 0 390 0 0 1745 0 1745 905 0 905 0 0 -1745 0 -1745 395 0 395 0 0 1745 0 1746 753 -3 752 -3 56 -23 c111 -45 176 -110 221 -221 l23 -56 3 -1592 2 -1593 390 0 391 0 -4 1593 c-4 1744 0 1629 -62 1848 -131 460 -469 693 -1056 729 -183 11 -4831 14 -4842 3z"/></g></g><path class="c1" transform="translate(-104.2 -94.7)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c2" transform="translate(-52.1 -47.4)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c3" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/></symbol></svg>
+<header>
+<svg class="lg" viewBox="40 20 3780 900" role="img" aria-label="Leadcomm"><use href="#lgw"/></svg>
+<div class="st"><span class="nm">Depure a regra</span><div class="pas" id="pas" aria-hidden="true"><i></i><i></i><i></i></div><span class="rel" id="rel" aria-label="Tempo">00:00</span></div>
+</header>
+<main id="area" aria-live="polite"></main>
+<footer><span>Protótipo da Leadcomm · empresas e dados inventados · nada é enviado nem guardado</span><span>O nosso negócio é proteger o seu.</span></footer>
+<script>
+
+function etapaRegra(o){return Object.assign(o,{
+ certo(k){return o.linhas[k].a!=null&&o.casos.every(c=>o.f(c,k)===c.esp)},
+ falhas(k){return o.casos.filter(c=>o.f(c,k)!==c.esp).length},
+ dica(k){return `Trocando a linha ${k+1} por "${o.linhas[k].a.trim()}", ${this.falhas(k)} de ${o.casos.length} casos ainda saem errados.`},
+ tab(m){return `<table class="casos"><thead><tr><th>Caso de teste</th><th>Esperado</th><th>A regra faz</th></tr></thead><tbody>${o.casos.map(c=>{const r=o.f(c,m),ok=r===c.esp;return `<tr><td>${c.t}</td><td>${c.esp?o.sim:o.nao}</td><td class="${ok?'p':'f'}">${r?o.sim:o.nao} ${ok?'✓':'✗'}</td></tr>`}).join('')}</tbody></table>`},
+ corpo(){return `<div class="cx" style="margin-top:16px"><h3>O que a política diz</h3><p style="color:var(--soft);font-size:15.5px">${o.pol}</p></div><div class="duas"><div class="ops cod">${o.linhas.map((l,i)=>l.a==null?`<div class="op fx"><i>${i+1}</i><span>${l.t}</span></div>`:`<button class="op" data-k="${i}" style="--i:${i}"><i>${i+1}</i><span>${l.t}</span></button>`).join('')}</div><div class="cx" id="tb" style="margin-top:20px"><h3>Testes com a regra como está</h3>${this.tab(-1)}</div></div>`},
+ apos(k,b){b.querySelector('span').innerHTML='<em>'+o.linhas[k].a+'</em>';document.getElementById('tb').innerHTML='<h3>Testes com a regra corrigida</h3>'+this.tab(k)}})}
+const J={serie:'A Trilha · lógica de regra',nome:'Depure a regra',selo:'A Trilha · versão lógica de regra',min:3,
+h1:'A regra tem um erro.<br><em>Ache a linha.</em>',
+sub:'Três regras de segurança escritas em pseudocódigo. Cada uma deixa passar quem não devia. Os testes mostram onde falha: clique na linha que conserta.',
+p1:'Três regras, uma linha errada em cada. Os testes entregam a pista.',p3:'O que aquele erro deixaria passar numa empresa de verdade.',
+post:'Três regras de segurança, um erro em cada.',
+vis:`<div class="v-cd"><span class="k">LIBERAR</span> pagamento <span class="k">SE</span>
+  (valor &lt;= 50000
+   <span class="k">E</span> fornecedor_dias &gt;= 30)
+  <span class="k">OU</span> (aprovadores &gt;= 2
+<span class="x">      <span class="k">E</span> aprovador_1 == aprovador_2)</span>
+<span class="cur"></span></div>`,
+fim:s=>'Você leu três regras como quem revisa código: pelo teste que falha, e não pela linha que parece estranha.',
+cta:'Quer rever as regras de acesso da sua empresa com quem faz isso todo dia? No ar, este botão leva ao diagnóstico gratuito.',
+outros:[["trilha-investigacao.html", "Investigação", "O registro das três da manhã"], ["trilha-risco.html", "Risco em reais", "Quanto custa um dia parado?"]],
+etapas:[
+etapaRegra({rot:'regra de acesso',q:'Quem não devia entrar está entrando.',qs:'Clique na linha que, trocada, faz todos os testes passarem.',sim:'permite',nao:'nega',
+ pol:'O sistema financeiro só abre para o grupo financeiro, das 8h às 18h, e sempre em máquina gerenciada pela empresa.',
+ linhas:[{t:'PERMITIR acesso SE',a:null},{t:'  grupo == "financeiro"',a:'  grupo != "financeiro"'},{t:'  E hora >= 8',a:'  E hora > 8'},{t:'  E hora <= 18',a:'  E hora < 18'},{t:'  OU maquina_gerenciada',a:'  E maquina_gerenciada'}],
+ casos:[{t:'financeiro, 10h, máquina gerenciada',g:'fin',h:10,m:true,esp:true},{t:'financeiro, 10h, máquina pessoal',g:'fin',h:10,m:false,esp:false},{t:'RH, 22h, máquina gerenciada',g:'rh',h:22,m:true,esp:false},{t:'financeiro, 8h, máquina gerenciada',g:'fin',h:8,m:true,esp:true},{t:'financeiro, 18h, máquina gerenciada',g:'fin',h:18,m:true,esp:true},{t:'financeiro, 7h, máquina gerenciada',g:'fin',h:7,m:true,esp:false}],
+ f(c,k){const a=k===1?c.g!=='fin':c.g==='fin',b=k===2?c.h>8:c.h>=8,d=k===3?c.h<18:c.h<=18;return k===4?(a&&b&&d&&c.m):((a&&b&&d)||c.m)},
+ exp:'Um OU no lugar de um E. Do jeito que estava, qualquer máquina gerenciada abria o financeiro, a qualquer hora, para qualquer grupo. A regra parecia mais rígida e era mais frouxa.'}),
+etapaRegra({rot:'regra de alerta',q:'O alerta não tocou quando devia.',qs:'A política e a regra discordam em um caso de fronteira.',sim:'alerta',nao:'silêncio',
+ pol:'Alertar quando uma conta privilegiada tiver 5 falhas de senha ou mais em até 10 minutos.',
+ linhas:[{t:'ALERTAR SE',a:null},{t:'  falhas_de_senha > 5',a:'  falhas_de_senha >= 5'},{t:'  E janela_minutos <= 10',a:'  E janela_minutos < 10'},{t:'  E conta_privilegiada',a:'  OU conta_privilegiada'}],
+ casos:[{t:'5 falhas em 10 min, conta privilegiada',n:5,j:10,p:true,esp:true},{t:'6 falhas em 4 min, conta privilegiada',n:6,j:4,p:true,esp:true},{t:'4 falhas em 3 min, conta privilegiada',n:4,j:3,p:true,esp:false},{t:'9 falhas em 10 min, conta comum',n:9,j:10,p:false,esp:false},{t:'7 falhas em 12 min, conta privilegiada',n:7,j:12,p:true,esp:false},{t:'5 falhas em 2 min, conta comum',n:5,j:2,p:false,esp:false}],
+ f(c,k){const a=k===1?c.n>=5:c.n>5,b=k===2?c.j<10:c.j<=10;return k===3?((a&&b)||c.p):(a&&b&&c.p)},
+ exp:'"5 ou mais" virou "mais de 5". Quem tenta adivinhar senha para na quinta tentativa e a regra nunca toca. Erro de fronteira é o mais comum em regra de alerta e o mais difícil de ver sem teste.'}),
+etapaRegra({rot:'regra de pagamento',q:'Uma pessoa aprovou sozinha um pagamento alto.',qs:'Sete testes. Três falham. Uma linha explica os três.',sim:'libera',nao:'segura',
+ pol:'Pagamento de até R$ 50 mil para fornecedor com 30 dias ou mais de cadastro sai com um aprovador. Todo o resto precisa de dois aprovadores diferentes.',
+ linhas:[{t:'LIBERAR pagamento SE',a:null},{t:'  (valor <= 50000',a:'  (valor < 50000'},{t:'   E fornecedor_dias >= 30)',a:'   OU fornecedor_dias >= 30)'},{t:'  OU (aprovadores >= 2',a:'  OU (aprovadores > 2'},{t:'      E aprovador_1 == aprovador_2)',a:'      E aprovador_1 != aprovador_2)'}],
+ casos:[{t:'R$ 20 mil, fornecedor de 200 dias, 1 aprovador',v:20000,d:200,n:1,dif:false,esp:true},{t:'R$ 80 mil, 200 dias, 2 aprovadores diferentes',v:80000,d:200,n:2,dif:true,esp:true},{t:'R$ 80 mil, 200 dias, a mesma pessoa duas vezes',v:80000,d:200,n:2,dif:false,esp:false},{t:'R$ 20 mil, fornecedor de 10 dias, 1 aprovador',v:20000,d:10,n:1,dif:false,esp:false},{t:'R$ 20 mil, 10 dias, 2 aprovadores diferentes',v:20000,d:10,n:2,dif:true,esp:true},{t:'R$ 50 mil, fornecedor de 45 dias, 1 aprovador',v:50000,d:45,n:1,dif:false,esp:true},{t:'R$ 90 mil, 400 dias, 1 aprovador',v:90000,d:400,n:1,dif:false,esp:false}],
+ f(c,k){const p=k===1?c.v<50000:c.v<=50000,q=c.d>=30,g=k===2?(p||q):(p&&q),r=k===3?c.n>2:c.n>=2,s=k===4?c.dif:!c.dif;return g||(r&&s)},
+ exp:'A regra pedia dois aprovadores e conferia se eram a mesma pessoa. Um sinal trocado: quem aprova duas vezes sozinho passa, e a dupla de verdade fica presa. É o tipo de erro que só aparece quando alguém escreve o teste.'})
+]};
+
+const $=s=>document.querySelector(s),A=$('#area'),h=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let et=-1,erros=0,t0=0,tf=0,tick=null,nome='',chute=null;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+const seg=()=>((tf||Date.now())-t0)/1000;
+function relogio(){ $('#rel').textContent=t0?fmt(seg()):'00:00' }
+function passos(){document.querySelectorAll('#pas i').forEach((e,i)=>{e.className=i<et?'f':i===et?'a':''})}
+function tela(html){A.innerHTML='<div class="tela">'+html+'</div>';scrollTo(0,0);const f=A.querySelector('h1,h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}}
+function entrada(){et=-1;erros=0;t0=0;tf=0;clearInterval(tick);relogio();passos();
+ tela(`<div class="ent"><div><p class="eyb">${h(J.selo)}</p><h1>${J.h1}</h1><p class="sub">${J.sub}</p>${J.chute?`<div class="chute"><label for="ch">Antes de começar, o seu palpite</label><output id="cho">R$ 3,0 mi</output><input id="ch" type="range" min="0.5" max="6" step="0.1" value="3" aria-describedby="chd"><span id="chd" style="font-size:13.5px;color:var(--mut)">${J.chute}</span></div>`:''}
+ <div class="ac"><button class="bt" data-comecar>Começar agora <span aria-hidden="true">→</span></button><span style="font:400 13px var(--mono);color:var(--mut)">sem cadastro para jogar</span></div>
+ <div class="fatos"><span><b>3</b> etapas</span><span><b>${J.min}</b> minutos</span><span>o relógio começa no clique</span></div></div>
+ <div class="vis" aria-hidden="true">${J.vis}</div></div>
+ <div class="passos"><div><small>Red provoca</small><b>O desafio</b><span>${J.p1}</span></div><div><small>Blue mostra</small><b>O resultado</b><span>Seu tempo, seus erros e um cartão para postar.</span></div><div><small>Purple ensina</small><b>A explicação</b><span>${J.p3}</span></div></div>`);
+ const c=$('#ch');if(c)c.oninput=()=>{$('#cho').textContent='R$ '+(+c.value).toFixed(1).replace('.',',')+' mi'}}
+function etapa(i){et=i;passos();const E=J.etapas[i];
+ tela(`<p class="eyb">Etapa ${i+1} de 3 · ${h(E.rot)}</p><h2 class="q">${E.q}</h2><p class="qs">${E.qs}</p>${E.corpo()}<p class="msg" id="msg" role="status" aria-live="polite"></p><div id="exp"></div>`)}
+function escolhe(k,b){const E=J.etapas[et];if(b.disabled||b.classList.contains('ok'))return;
+ if(E.certo(k)){b.classList.add('ok');A.querySelectorAll('[data-k]').forEach(x=>x.disabled=true);$('#msg').textContent='';if(E.apos)E.apos(k,b);
+  if(et===2){tf=Date.now();clearInterval(tick);relogio()}
+  $('#exp').innerHTML=`<div class="exp"><p class="eyb p" style="margin:0">Purple ensina</p><p>${E.exp}</p>${E.extra?E.extra():''}<button class="bt" data-ir>${et<2?'Próxima etapa':'Ver meu resultado'} <span aria-hidden="true">→</span></button></div>`;
+  $('#exp').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else{erros++;b.classList.remove('no');void b.offsetWidth;b.classList.add('no');$('#msg').textContent=E.dica(k)}}
+function form(){et=3;passos();
+ tela(`<p class="eyb b">Blue mostra · ${fmt(seg())} · ${erros?erros+(erros>1?' erros':' erro'):'sem erro'}</p><h2>Terminou. Quer o cartão com o seu nome?</h2><p class="qs">O cartão mostra o seu tempo e serve para postar. O e-mail é só para quem quer o cartão e o próximo desafio.</p>
+ <form id="fm" novalidate><label>Nome<input type="text" id="fn" autocomplete="name" required maxlength="40"></label><label>E-mail de trabalho<input type="email" id="fe" autocomplete="email" required></label>
+ <label class="ck"><input type="checkbox" id="fc"><span>Aceito receber o cartão e um desafio novo por mês neste e-mail. Posso sair da lista quando quiser.</span></label>
+ <p class="erro" id="fer" role="alert"></p><button class="bt" type="submit">Ver meu cartão <span aria-hidden="true">→</span></button>
+ <p class="aviso">Protótipo: nada é enviado nem guardado. O nome aparece só nesta tela e some ao fechar a página.</p></form>
+ <button class="lk" data-sem>Ver o resultado sem cadastro</button>`);
+ $('#fm').onsubmit=e=>{e.preventDefault();const n=$('#fn').value.trim(),m=$('#fe').value.trim();
+  if(!n){$('#fer').textContent='Escreva o seu nome.';$('#fn').focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('#fer').textContent='Confira o e-mail.';$('#fe').focus();return}
+  if(!$('#fc').checked){$('#fer').textContent='Marque o aceite para receber o cartão.';$('#fc').focus();return}
+  nome=n;fim()}}
+function texto(){return `Resolvi "${J.nome}", da Leadcomm, em ${fmt(seg())}${erros?'':', sem erro'}. ${J.post} Quem do time topa tentar? ${location.origin+location.pathname}`}
+function fim(){et=4;passos();const s=seg(),u=location.origin+location.pathname;
+ tela(`<div class="fim"><div><p class="eyb b">Obrigado${nome?', '+h(nome.split(' ')[0]):''}</p><h2>${erros?'Resolvido.':'Resolvido sem errar.'} Agora mostre para o time.</h2><p class="qs">${J.fim(s)}</p>
+ <div class="acoes"><a class="bt li" id="li" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}">Compartilhar no LinkedIn</a><button class="bt s" data-copiar>Copiar texto do post</button></div>
+ <div class="post"><small>Texto sugerido</small><span id="ptx">${h(texto())}</span></div>
+ <p class="aviso" style="margin-top:14px">Nada é postado sozinho: o botão abre a tela do LinkedIn e você decide. No protótipo o endereço é local; no ar, será o endereço público da página.</p>
+ <h3 class="mt" style="font-size:19px">O próximo passo</h3><p class="qs">${J.cta}</p>
+ <div class="outros">${J.outros.map(o=>`<a href="${o[0]}"><small>${o[1]}</small>${o[2]}</a>`).join('')}</div>
+ <button class="lk" data-de-novo style="margin-top:14px">Jogar de novo</button></div>
+ <div><div class="card" id="card"><div><small>${h(J.serie)}</small><span class="tp">${fmt(s).replace(':','<em>:</em>')}</span><span class="ln">${erros?erros+(erros>1?' erros':' erro'):'sem erro'} · ${nome?'resolvido por '+h(nome):'resolvido'}</span></div>
+ <div class="ft"><svg viewBox="40 20 3780 900" role="img" aria-label="Leadcomm"><use href="#lgw"/></svg><span>${h(J.nome)}<br>tente você também</span></div></div>
+ <p style="font:400 12px var(--mono);color:var(--mut);margin-top:10px">O cartão de resultado. No ar, vira a imagem do post.</p></div></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-k]');if(!b)return;
+ if(b.matches('[data-comecar]')){const c=$('#ch');chute=c?+c.value:null;t0=Date.now();tick=setInterval(relogio,500);etapa(0)}
+ else if(b.matches('[data-k]'))escolhe(+b.dataset.k,b)
+ else if(b.matches('[data-ir]'))et<2?etapa(et+1):form()
+ else if(b.matches('[data-sem]')){nome='';fim()}
+ else if(b.matches('[data-de-novo]')){nome='';entrada()}
+ else if(b.matches('[data-copiar]')){const t=texto(),ok=()=>{b.textContent='Texto copiado';setTimeout(()=>b.textContent='Copiar texto do post',1800)};
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(ok,()=>{const r=document.createRange();r.selectNodeContents($('#ptx'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Texto selecionado: copie'})}});
+entrada();
+
+</script>
+</body>
+</html>
