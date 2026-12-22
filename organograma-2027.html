@@ -111,7 +111,7 @@ nav a{color:var(--mut);text-decoration:none;font-size:14.5px}nav a:hover{color:v
 .vbar{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;margin:26px 0 0}
 .vbar p{font-size:15px;color:var(--mut);max-width:none}
 nav .vs button{padding:6px 11px;font-size:11px}
-body[data-v="1"] .s2,body[data-v="2"] .s1{display:none}
+body[data-v="1"] .s1,body[data-v="2"] .s2{display:none}
 .frs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
 .fr3{background:var(--p2);border-top:2px solid var(--pur);padding:16px;animation:entra .5s var(--e) both}
 .fr3:nth-child(2){animation-delay:.08s}.fr3:nth-child(3){animation-delay:.16s}
@@ -217,7 +217,7 @@ footer{padding:44px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
  <g class="s1"><g class="hc"><rect x="18" y="48" width="90" height="84"/><rect x="116" y="48" width="90" height="84"/><rect x="214" y="48" width="90" height="84"/><rect x="312" y="48" width="90" height="84"/><rect x="410" y="48" width="92" height="84"/></g>
  <g class="ht"><text x="63" y="94">Marketing</text><text x="161" y="88">Operações</text><text x="161" y="104">comerciais</text><text x="259" y="94">Parcerias</text><text x="357" y="88">Client</text><text x="357" y="104">Value</text><text x="456" y="94">Pré-vendas</text></g></g>
  <g class="s2"><g class="hc"><rect x="18" y="48" width="154" height="84"/><rect x="183" y="48" width="154" height="84"/><rect x="348" y="48" width="154" height="84"/></g>
- <g class="ht"><text x="95" y="86">Gerar demanda</text><text x="260" y="86">Ganhar o negócio</text><text x="425" y="86">Crescer a conta</text></g>
+ <g class="ht"><text x="95" y="86">Demand Generation</text><text x="260" y="86">Sales Operations</text><text x="425" y="86">Client Growth</text></g>
  <g class="ht s"><text x="95" y="106">pipeline</text><text x="260" y="106">taxa de ganho</text><text x="425" y="106">receita retida</text></g></g>
  <g fill="none" stroke-width="2"><path class="fx" d="M90 158V262" stroke="#9A86F0" marker-end="url(#hm)"/><path class="fx" d="M260 158V262" stroke="#9A86F0" marker-end="url(#hm)"/><path class="fx" d="M430 158V262" stroke="#9A86F0" marker-end="url(#hm)"/>
  <path class="fx fr" d="M130 262V158" stroke="#FF3B40" marker-end="url(#hm)"/><path class="fx fr" d="M300 262V158" stroke="#FF3B40" marker-end="url(#hm)"/><path class="fx fr" d="M470 262V158" stroke="#FF3B40" marker-end="url(#hm)"/></g>
@@ -238,9 +238,9 @@ footer{padding:44px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
 <section id="desenho"><div class="w">
 <span class="mono">01 · O desenho</span>
 <h2 class="rv">Quem fica onde em 2027</h2>
-<p class="mut rv">Todas as pessoas do organograma de dezembro de 2026 estão aqui. O que muda de lugar: as três áreas de apoio saem de vendas, pré-vendas sai de tecnologia e o marketing sai de governança e pessoas.</p>
-<div class="vbar"><span class="vs" role="group" aria-label="Versão do desenho"><button type="button" data-v="1">V1 · cinco células</button><button type="button" data-v="2">V2 · três frentes</button></span>
-<p class="s1">Cada função é uma célula. É o desenho mais perto do de hoje.</p><p class="s2">A área se organiza pelo caminho da receita, com um número por frente e uma pessoa fixa para cada time de vendas. É a versão recomendada.</p></div>
+<p class="mut rv">Todas as pessoas do organograma de dezembro de 2026 estão aqui. O que muda de lugar: as três áreas de apoio saem de vendas, pré-vendas e projetos saem de tecnologia e o marketing sai de governança e pessoas.</p>
+<div class="vbar"><span class="vs" role="group" aria-label="Versão do desenho"><button type="button" data-v="1">V1 · três frentes</button><button type="button" data-v="2">V2 · cinco células</button></span>
+<p class="s1">Cada função é uma célula. É o desenho mais perto do de hoje.</p><p class="s2">A área se organiza pelo caminho da receita, com um número por frente e uma pessoa fixa para cada time de vendas. É a versão principal.</p></div>
 <div class="oc rv">
  <div class="oc-top" id="o-ceo"></div>
  <div class="oc-l2">
@@ -265,16 +265,16 @@ footer{padding:44px 0 70px;border-top:1px solid var(--line);color:var(--mut);fon
 </div>
 <h3 style="margin-top:56px" class="rv">V1 e V2, lado a lado</h3>
 <div class="tw rv"><table>
-<thead><tr><th></th><th>V1 · cinco células</th><th>V2 · três frentes</th></tr></thead>
+<thead><tr><th></th><th>V1 · três frentes</th><th>V2 · cinco células</th></tr></thead>
 <tbody>
-<tr><th>Como se organiza</th><td>Por função: marketing, operações comerciais, parcerias, Client Value Management e pré-vendas.</td><td class="rec">Pelo caminho da receita: gerar demanda, ganhar o negócio e crescer a conta.</td></tr>
-<tr><th>Quem responde a Enzo e Guga</th><td>Cinco líderes, cada um com a sua pauta.</td><td class="rec">Três frentes, cada uma com um número só.</td></tr>
-<tr><th>Com quem o vice-presidente fala</th><td>Com a fila. Para um negócio, pode precisar de três células.</td><td class="rec">Com uma pessoa fixa da área, que puxa as frentes por ele. A fila continua valendo para empate.</td></tr>
-<tr><th>Passagens dentro da área</th><td>Pré-vendas entrega para operações, parcerias entrega para marketing. São passagens entre células.</td><td class="rec">Solução e proposta saem da mesma mesa. Marketing, fabricantes e prospecção trabalham o mesmo plano de contas.</td></tr>
-<tr><th>O que se mede</th><td>Indicadores de serviço por função.</td><td class="rec">Pipeline qualificado, taxa de ganho e receita retida e expandida. Os indicadores por função continuam dentro de cada frente.</td></tr>
-<tr><th>O que custa</th><td>Menos mudança agora. O risco é cada célula cuidar só do seu pedaço.</td><td class="rec">Mais mudança de uma vez. A mesa de negócios tem dois gerentes e pede regra clara de quem decide o quê.</td></tr>
+<tr><th>Como se organiza</th><td class="rec">Pelo caminho da receita: Demand Generation, Sales Operations e Client Growth.</td><td>Por função: marketing, operações comerciais, parcerias, Client Value Management e pré-vendas.</td></tr>
+<tr><th>Quem responde a Enzo e Guga</th><td class="rec">Três frentes, cada uma com um número só.</td><td>Cinco líderes, cada um com a sua pauta.</td></tr>
+<tr><th>Com quem o vice-presidente fala</th><td class="rec">Com uma pessoa fixa da área, que puxa as frentes por ele. A fila continua valendo para empate.</td><td>Com a fila. Para um negócio, pode precisar de três células.</td></tr>
+<tr><th>Passagens dentro da área</th><td class="rec">Solução e proposta saem da mesma mesa. Projetos fica junto de quem cuida da conta. Marketing, fabricantes e prospecção trabalham o mesmo plano de contas.</td><td>Pré-vendas entrega para operações, parcerias entrega para marketing. São passagens entre células.</td></tr>
+<tr><th>O que se mede</th><td class="rec">Pipeline qualificado, taxa de ganho e receita retida e expandida. Os indicadores por função continuam dentro de cada frente.</td><td>Indicadores de serviço por função.</td></tr>
+<tr><th>O que custa</th><td class="rec">Mais mudança de uma vez. A mesa de negócios tem dois gerentes e pede regra clara de quem decide o quê.</td><td>Menos mudança agora. O risco é cada célula cuidar só do seu pedaço.</td></tr>
 </tbody></table></div>
-<p class="mut rv" style="margin-top:14px">Recomendação: V2. Ela resolve o que o time mais repetiu nas conversas: falta de dono, prioridade que muda e trabalho que só anda por e-mail.</p>
+<p class="mut rv" style="margin-top:14px">Recomendação: V1. Ela resolve o que o time mais repetiu nas conversas: falta de dono, prioridade que muda e trabalho que só anda por e-mail.</p>
 </div></section>
 
 <section id="dinamica"><div class="w">
@@ -364,21 +364,21 @@ $('#o-vd').innerHTML=pp(d.aldo,'big col')+pp(d.klaus,'big col')+pp(d.jordao,'big
 const CEL=[['mkt','Marketing'],['ops','Operações comerciais'],['par','Parcerias e alianças'],['cvm','Client Value Management'],['pre','Pré-vendas']];
 $('#o-cels').innerHTML=CEL.map(([k,l])=>`<div class="cel"><h4>${l}</h4>${DATA.cel[k].map(p=>pp(p)).join('')}</div>`).join('');
 const nSM=2+CEL.reduce((s,[k])=>s+DATA.cel[k].filter(p=>p.n!=='Vaga').length,0),c=DATA.cel;
-const FR=[['Gerar demanda','Pipeline qualificado','Guga Marion','Marca, campanhas, fabricantes e prospecção trabalham o mesmo plano de contas.',[['Marketing',c.mkt],['Parcerias e alianças',c.par],['Prospecção',[DATA.sdr]]]],
- ['Ganhar o negócio','Taxa de ganho e tempo de proposta','André Matos e Thais Bianchi','Mesa de negócios: solução, proposta e registro no fabricante saem do mesmo lugar.',[['Solução · pré-vendas',c.pre],['Proposta e registro · operações',c.ops]]],
- ['Crescer a conta','Receita retida e expandida','Juliana Molina','Adoção, renovação e o que mais o cliente pode comprar, com o mapa de camadas de cada conta.',[['Client Value Management',c.cvm]]]];
+const PRJ=(DATA.tec.find(x=>x[0]==='projetos')||[0,[]])[1];
+const FR=[['Demand Generation','Pipeline qualificado','Guga Marion','Marca, campanhas, fabricantes e prospecção trabalham o mesmo plano de contas.',[['Marketing',c.mkt],['Parcerias e alianças',c.par],['Prospecção',[DATA.sdr]]]],
+ ['Sales Operations','Taxa de ganho e tempo de proposta','André Matos e Thais Bianchi','Mesa de negócios: solução, proposta e registro no fabricante saem do mesmo lugar.',[['Solução · pré-vendas',c.pre],['Proposta e registro · operações',c.ops]]],
+ ['Client Growth','Receita retida e expandida','Juliana Molina','Entrega do projeto, adoção, renovação e o que mais o cliente pode comprar, com o mapa de camadas de cada conta.',[['Client Value Management',c.cvm],['Projetos',PRJ]]]];
 $('#o-frs').innerHTML=`<div class="frs">${FR.map(([t,n,l,ds,G])=>`<div class="fr3"><h4>${t}</h4><span class="num"><b>Número da frente</b>${n}</span><p>${ds}</p><p><b style="color:var(--ink)">Lidera:</b> ${l}</p>${G.map(([g,L])=>`<h5>${g}</h5>${L.map(p=>pp({...p,t:p.t==='lidera'?'':p.t})).join('')}`).join('')}</div>`).join('')}</div>
 <div class="fseta"><span>lead</span><svg viewBox="0 0 420 14" preserveAspectRatio="none" aria-hidden="true"><path class="fx" d="M0 7H412" stroke="#9A86F0" stroke-width="2" fill="none"/><path d="M406 1l8 6-8 6" stroke="#9A86F0" stroke-width="2" fill="none"/></svg><span>renovação</span></div>
 <div class="plc">${pp(d.enzo)}<p><b>Estratégia e placar.</b> OKRs, CRM, painel e comitê de vendas atravessam as três frentes. É daqui que sai a regra de prioridade.</p></div>`;
 const POD=[['aldo','Time Aldo'],['klaus','Time Klaus'],['jordao','Time Jordão']];
-function pods(v){$('#o-pods').innerHTML=POD.map(([k,l])=>{const T=DATA.pods[k].filter(p=>v===1||p.n!==DATA.sdr.n);return `<div class="pod"><h4>${l}</h4>${pp(d[k])}<div class="tm">${T.map(p=>pp(p)).join('')||'<p class="mut" style="font-size:13.5px;padding:6px 0">Time e território a definir.</p>'}</div>${v===2?'<div class="pt"><b>Ponto único na área</b>Uma pessoa de Strategy &amp; Marketing fixa para este time. A definir.</div>':''}</div>`}).join('');
- $('#n-sm').textContent=v===1?nSM+' pessoas · 5 células':(nSM+1)+' pessoas · 3 frentes'}
+function pods(v){$('#o-pods').innerHTML=POD.map(([k,l])=>{const T=DATA.pods[k].filter(p=>v===2||p.n!==DATA.sdr.n);return `<div class="pod"><h4>${l}</h4>${pp(d[k])}<div class="tm">${T.map(p=>pp(p)).join('')||'<p class="mut" style="font-size:13.5px;padding:6px 0">Time e território a definir.</p>'}</div>${v===1?'<div class="pt"><b>Ponto único na área</b>Uma pessoa de Strategy &amp; Marketing fixa para este time. A definir.</div>':''}</div>`}).join('');
+ $('#n-sm').textContent=v===2?nSM+' pessoas · 5 células':(nSM+1+PRJ.length)+' pessoas · 3 frentes';tec(v)}
 function setV(v){document.body.dataset.v=v;document.querySelectorAll('.vs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));pods(v);try{history.replaceState(null,'',v===2?'#v2':location.pathname+location.search)}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('.vs button');if(b)setV(+b.dataset.v)});
 setV(location.hash==='#v2'?2:1);
 $('#n-vd').textContent='3 times lado a lado · território e carteira a definir';
-$('#o-tecs').innerHTML=DATA.tec.map(([s,L])=>`<div><h5>${esc(s)}</h5>${L.map(p=>pp(p)).join('')}</div>`).join('');
-$('#n-tec').textContent=DATA.tec.reduce((s,x)=>s+x[1].length,1)+' pessoas com o Edson';
+function tec(v){const T=DATA.tec.filter(x=>v===2||x[0]!=='projetos');$('#o-tecs').innerHTML=T.map(([s,L])=>`<div><h5>${esc(s)}</h5>${L.map(p=>pp(p)).join('')}</div>`).join('');$('#n-tec').textContent=T.reduce((s,x)=>s+x[1].length,1)+' pessoas com o Edson'}
 $('#o-fins').innerHTML=DATA.fin.map(p=>pp(p)).join('');$('#n-fin').textContent='com o Daniel';
 
 /* fluxo */
