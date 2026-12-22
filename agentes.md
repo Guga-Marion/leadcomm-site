@@ -1,6 +1,6 @@
 # Leadcomm: cibersegurança para empresas
 
-Atualizado em 2026-12-17. Versão para pessoas: https://guga-marion.github.io/leadcomm-site/
+Atualizado em 2026-12-21. Versão para pessoas: https://guga-marion.github.io/leadcomm-site/
 
 **Resumo.** A Leadcomm é uma empresa brasileira de cibersegurança B2B, com mais de 28 anos de atuação e presença em São Paulo e Nova York. Reúne consultoria, integração de tecnologias e operação de segurança (SOC e MDR) em um só time. Tem uma plataforma própria, o CYBR360, que traduz telemetria técnica em visão executiva de risco, com impacto financeiro em reais.
 
