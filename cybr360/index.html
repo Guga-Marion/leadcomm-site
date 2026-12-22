@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CYBR360 · protótipo v3</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&family=Oxanium:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* CYBR360 · protótipo v3 · rodada 3 · só escuro, identidade Sinal */
+:root{color-scheme:dark;
+--bg:#050506;--p1:#0B0D10;--p2:#11151A;--p3:#1A1F26;--ink:#F4F6F8;--soft:rgba(244,246,248,.78);--mut:#9CA2A8;--dim:#5B6168;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);
+--red:#FF3B40;--redt:#FF5A5F;--act:#E3262C;--sky:#6CC5F0;--skyt:#6CC5F0;--pur:#9A86F0;--purt:#B3A4F5;
+--ok:#6CC5F0;--okt:#6CC5F0;--amb:#9A86F0;--ambt:#B3A4F5;
+--redbg:rgba(255,59,64,.12);--skybg:rgba(108,197,240,.1);--okbg:rgba(108,197,240,.1);--ambbg:rgba(154,134,240,.13);--purbg:rgba(154,134,240,.13);
+--sans:"Nunito Sans",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--brand:"Oxanium","JetBrains Mono",sans-serif;
+--out:cubic-bezier(.16,1,.3,1);--inout:cubic-bezier(.77,0,.175,1);
+--cut:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));
+--cuts:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));
+--side:256px;--sideMini:76px;--topH:64px;--shadow:0 24px 60px rgba(0,0,0,.6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.c1{fill:var(--c1,#6CC5F0)}.c2{fill:var(--c2,#9A86F0)}.c3{fill:var(--c3,#FF3B40)}
+.mono{font-family:var(--mono)}
+.eyb{display:flex;align-items:center;gap:8px;font:500 11.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--skyt)}
+.eyb .fio{width:26px;height:9px;flex:none}
+.mut{color:var(--mut)}.red{color:var(--redt)}.okc{color:var(--skyt)}.amb{color:var(--purt)}.sky{color:var(--skyt)}.pur{color:var(--purt)}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.05;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
+h1 .sc,h2 .sc{font-family:var(--mono);font-weight:500;color:var(--sky);opacity:.8;font-style:normal}
+h2{font-size:clamp(20px,1.9vw,26px);line-height:1.12;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:16px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+p{text-wrap:pretty}
+.lead{font-size:16px;color:var(--soft);max-width:64ch;margin-top:8px}
+.sm{font-size:13.5px}.xs{font-size:12.5px}
+
+/* fundo de marca: grade de pontos discreta */
+.bgdots{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.06) 1.2px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse at 78% 0%,#000 0%,transparent 55%);mask-image:radial-gradient(ellipse at 78% 0%,#000 0%,transparent 55%)}
+.glow{position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(100px)}
+.glow.r{width:420px;height:300px;background:var(--red);opacity:.10;right:-160px;bottom:-180px}
+.glow.b{width:420px;height:300px;background:var(--sky);opacity:.08;left:180px;top:-200px}
+/* radar: só em telas de destaque */
+.radar{position:absolute;pointer-events:none;width:440px;height:440px;right:-210px;top:-220px;opacity:.4;z-index:0}
+.radar svg{width:100%;height:100%;display:block}
+.radar circle{fill:none;stroke:rgba(108,197,240,.16)}
+.radar .ax{stroke:rgba(108,197,240,.1)}
+.radar .sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(108,197,240,.22),rgba(108,197,240,0) 70deg,transparent 360deg);-webkit-mask:radial-gradient(circle,#000 0 70%,transparent 71%);mask:radial-gradient(circle,#000 0 70%,transparent 71%);animation:spin 9s linear infinite}
+.radar .bl{fill:var(--sky)}.radar .bl.r{fill:var(--red)}
+.hero{position:relative}
+.hero>*:not(.radar){position:relative;z-index:1}
+
+/* seta em três camadas (elemento) */
+.arw{display:block;overflow:visible}
+.arw path{transform-box:view-box}
+.arw.go .a3{animation:a3 .6s var(--out) both}
+.arw.go .a2{animation:a2 .7s .25s var(--out) both}
+.arw.go .a1{animation:a1 .7s .45s var(--out) both}
+.arw.loop .a3{animation:a3 .6s var(--out) both,fadeL 2.4s 1.4s infinite}
+.arw.loop .a2{animation:a2 .7s .25s var(--out) both,fadeL 2.4s 1.6s infinite}
+.arw.loop .a1{animation:a1 .7s .45s var(--out) both,fadeL 2.4s 1.8s infinite}
+@keyframes a3{from{opacity:0;transform:translateX(-30px)}}
+@keyframes a2{from{opacity:0;transform:translate(26px,24px)}}
+@keyframes a1{from{opacity:0;transform:translate(52px,48px)}}
+@keyframes fadeL{50%{opacity:.35}}
+
+/* ====== casca ====== */
+.app{position:relative;z-index:1;display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh}
+.app.recolhida{grid-template-columns:var(--sideMini) minmax(0,1fr)}
+.side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);padding:16px 12px 12px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#07080A,#050506);overflow-y:auto;overflow-x:hidden;scrollbar-width:none;z-index:20}
+.side::-webkit-scrollbar{display:none}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding:2px 6px;min-height:40px}
+.brand svg.sym{width:32px;height:32px;flex:none}
+.brand .wm{font:600 20px/1 var(--brand);letter-spacing:.02em;white-space:nowrap}
+.wm i{font-style:normal;color:var(--red)}
+.who{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--p1);clip-path:var(--cuts);text-align:left;transition:border-color .2s,background .2s;min-height:52px}
+.who:hover{border-color:var(--line2);background:var(--p2)}
+.who .tx{min-width:0;flex:1}
+.who b{display:block;font-size:13.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who small{display:block;font:500 10.5px/1.3 var(--mono);color:var(--mut);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who .sw2{width:16px;height:16px;stroke:var(--mut);fill:none;stroke-width:1.8;flex:none}
+.scope{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;line-height:1.5;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 8px}
+.scope b{color:var(--ink);font-weight:600}
+.scope i{width:6px;height:6px;background:var(--sky);flex:none;transform:rotate(45deg)}
+.av{width:32px;height:32px;display:grid;place-items:center;font:700 11px var(--mono);background:var(--p3);color:var(--skyt);flex:none;clip-path:var(--cuts)}
+.av.lg{width:44px;height:44px;font-size:14px}
+.av.ciso{color:var(--redt)}.av.admin{color:var(--purt)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.navg{font:500 10px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin:14px 12px 6px;white-space:nowrap}
+.nav a{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 12px;text-decoration:none;color:var(--mut);font-weight:700;font-size:14.5px;transition:color .15s,background .15s;white-space:nowrap}
+.nav a svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:square;stroke-linejoin:miter}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.03)}
+.nav a.on{color:var(--ink);background:linear-gradient(90deg,rgba(255,59,64,.14),rgba(255,59,64,0) 85%)}
+.nav a.on svg{stroke:var(--red)}
+.nav a.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+.nav .t{overflow:hidden;text-overflow:ellipsis}
+.nav .ct{margin-left:auto;font:600 11px var(--mono);color:#fff;background:var(--act);min-width:22px;height:20px;display:grid;place-items:center;padding:0 6px;clip-path:var(--cuts)}
+.nav .ct.z{background:var(--skybg);color:var(--skyt)}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid var(--line)}
+.proto summary{list-style:none;cursor:pointer;font:500 10px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;padding:8px 12px;display:flex;align-items:center;gap:8px}
+.proto summary::-webkit-details-marker{display:none}
+.proto summary::after{content:"+";margin-left:auto;font-size:13px}
+.proto[open] summary::after{content:"−"}
+.proto a{display:block;font-size:13px;color:var(--mut);text-decoration:none;padding:6px 12px;transition:color .15s}
+.proto a:hover{color:var(--ink)}
+.lc{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px 2px}
+.lc svg.lg27{width:120px;height:auto;color:var(--ink)}
+.lc small{font:500 9.5px var(--mono);letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
+.collapse{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line);color:var(--mut);flex:none;transition:color .15s,border-color .15s}
+.collapse:hover{color:var(--ink);border-color:var(--line2)}
+.collapse svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;transition:transform .25s var(--out)}
+.app.recolhida .collapse svg{transform:rotate(180deg)}
+/* lateral recolhida */
+.app.recolhida .side{padding:16px 10px 12px;align-items:center}
+.app.recolhida .brand .wm,.app.recolhida .who .tx,.app.recolhida .who .sw2,.app.recolhida .scope,.app.recolhida .nav .t,.app.recolhida .proto,.app.recolhida .lc .lgw{display:none}
+.app.recolhida .brand{padding:2px 0;justify-content:center}
+.app.recolhida .who{width:52px;padding:9px;justify-content:center}
+.app.recolhida .nav{width:100%}
+.app.recolhida .nav a{justify-content:center;padding:0}
+.app.recolhida .navg{height:1px;background:var(--line);margin:10px 8px;font-size:0}
+.app.recolhida .nav .ct{position:absolute;top:2px;right:4px;min-width:16px;height:15px;font-size:9.5px;padding:0 3px}
+.app.recolhida .nav a::after{content:attr(data-tip);position:fixed;left:84px;margin-top:0;background:var(--p2);border:1px solid var(--line2);padding:6px 10px;font-size:13px;color:var(--ink);opacity:0;pointer-events:none;transform:translateX(-4px);transition:opacity .12s,transform .12s;white-space:nowrap;z-index:90}
+.app.recolhida .nav a:hover::after{opacity:1;transform:none}
+.app.recolhida .lc{flex-direction:column;padding:4px 0}
+.app.recolhida .lc .ico27{display:block}
+.lc .ico27{display:none;width:28px;height:28px}
+
+/* barra de cima */
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:0 clamp(16px,2.2vw,32px);height:var(--topH);background:rgba(5,5,6,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:1px solid var(--line2);background:var(--p1);clip-path:var(--cuts);color:var(--mut);font-size:13.5px;width:min(340px,30vw);flex:none;transition:border-color .2s,color .2s}
+.search:hover{border-color:var(--sky);color:var(--ink)}
+.search kbd{margin-left:auto;font:500 10.5px var(--mono);border:1px solid var(--line2);padding:2px 6px;color:var(--mut)}
+.search svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;flex:none}
+.kpi-strip{display:flex;align-items:stretch;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;height:100%}
+.kpi-strip::-webkit-scrollbar{display:none}
+.kp{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:0 16px;border-left:1px solid var(--line);white-space:nowrap;cursor:pointer;transition:background .15s;position:relative}
+.kp:first-child{border-left:0}
+.kp:hover{background:rgba(255,255,255,.025)}
+.kp small{font:500 9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:6px}
+.kp b{font:700 15px var(--mono);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kp b em{font:500 11px var(--mono);font-style:normal;margin-left:6px}
+.kp.flash::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);animation:kflash 1s var(--out) forwards}
+.kp.flash b{animation:kb .8s var(--out)}
+@keyframes kflash{from{transform:scaleX(0);transform-origin:left}60%{transform:scaleX(1);opacity:1}to{opacity:0}}
+@keyframes kb{from{color:var(--red)}}
+.top .kp[data-k=fon]{display:none}
+.live{display:flex;align-items:center;gap:8px;font:500 11px var(--mono);color:var(--mut);white-space:nowrap;flex:none}
+.ib{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--line);background:var(--p1);flex:none;transition:border-color .15s}
+.ib:hover{border-color:var(--line2)}
+.ib svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:1.8}
+.mtop{display:none}
+
+.main{min-width:0;padding:26px clamp(16px,2.2vw,32px) 90px;position:relative}
+.view{animation:vin .22s var(--out)}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}}
+.rise>*{animation:rise .45s var(--out) both}
+.rise>*:nth-child(2){animation-delay:.04s}.rise>*:nth-child(3){animation-delay:.08s}.rise>*:nth-child(4){animation-delay:.12s}.rise>*:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.head h1{margin-top:8px}
+
+/* blocos */
+.pn{background:var(--p1);border:1px solid var(--line);clip-path:var(--cut);padding:20px;position:relative;overflow:hidden;transition:border-color .2s}
+.pn.hov{cursor:pointer}
+.pn.hov:hover{border-color:var(--line2)}
+.pn .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g21{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.mt{margin-top:14px}.mt2{margin-top:26px}.mt3{margin-top:40px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{flex:1}
+.big{font:900 clamp(44px,5.2vw,76px)/.95 var(--sans);letter-spacing:-.04em;margin:10px 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big small{font-size:.42em;letter-spacing:-.01em;font-weight:800;color:var(--soft);margin-left:4px}
+.mid{font:900 32px/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;align-items:center;gap:6px;font:600 12.5px var(--mono);padding:4px 9px;clip-path:var(--cuts);background:var(--skybg);color:var(--skyt)}
+.delta.up{background:var(--redbg);color:var(--redt)}
+.delta.nv{animation:novo .4s var(--out)}
+@keyframes novo{from{opacity:0;transform:translateY(6px)}}
+.sent{font-size:17px;line-height:1.45;color:var(--soft);margin-top:12px;max-width:54ch}
+.sent b{color:var(--ink)}
+.link{display:inline-flex;gap:6px;align-items:center;font:500 12px var(--mono);color:var(--skyt);text-decoration:none;border-bottom:1px dashed currentColor;cursor:pointer;padding:2px 0}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:18px}
+.trio>div{background:var(--p1);padding:11px 12px 6px}
+.trio small,.lbl{display:block;font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.trio b{font:800 18px var(--sans);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:800 14px var(--sans);min-height:40px;padding:0 16px;background:var(--act);color:#fff;clip-path:var(--cuts);text-decoration:none;position:relative;overflow:hidden;transition:transform .16s var(--out),filter .2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transform:skewX(-20deg);animation:shine 6s 1.5s infinite}
+@keyframes shine{0%{left:-60%}18%,100%{left:130%}}
+.btn .seta{display:inline-block}
+.btn:hover .seta{animation:passa .5s var(--out)}
+@keyframes passa{45%{transform:translateX(16px);opacity:0}46%{transform:translateX(-12px);opacity:0}to{transform:none;opacity:1}}
+.btn.gh{background:var(--p2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ok{background:var(--skybg);color:var(--skyt)}
+.btn.sm{font-size:13px;min-height:34px;padding:0 12px}
+.btn.xs{font-size:12px;min-height:30px;padding:0 10px}
+.onda{position:absolute;border-radius:50%;width:10px;height:10px;margin:-5px 0 0 -5px;background:rgba(255,255,255,.4);pointer-events:none;animation:onda .55s var(--out) forwards}
+.btn.gh .onda,.chip .onda,.seg .onda,.tabs .onda{background:rgba(108,197,240,.35)}
+@keyframes onda{to{transform:scale(36);opacity:0}}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{position:relative;overflow:hidden;display:inline-flex;align-items:center;font:700 12.5px var(--sans);min-height:32px;padding:0 11px;border:1px solid var(--line);color:var(--mut);background:var(--p1);text-decoration:none;transition:color .15s,border-color .15s}
+.chip:hover{color:var(--ink);border-color:var(--line2)}
+.chip.on{color:var(--ink);border-color:var(--red);background:rgba(255,59,64,.08)}
+.chip em{font:500 11px var(--mono);font-style:normal;margin-left:6px;color:var(--mut)}
+/* abas internas: sublinhado vermelho */
+.seg{display:inline-flex;gap:2px;border-bottom:1px solid var(--line);position:relative}
+.seg button{position:relative;overflow:hidden;font:700 13.5px var(--sans);min-height:38px;padding:0 12px;color:var(--mut);transition:color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button.on{color:var(--ink)}
+.seg button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--red);animation:tabin .25s var(--out)}
+@keyframes tabin{from{transform:scaleX(.3);opacity:0}}
+.tag{display:inline-flex;align-items:center;gap:5px;font:600 11px var(--mono);padding:2px 7px;border:1px solid var(--line2);color:var(--soft);white-space:nowrap}
+.tag.alto{border-color:rgba(255,59,64,.5);color:var(--redt);background:var(--redbg)}
+.tag.medio{border-color:rgba(154,134,240,.5);color:var(--purt);background:var(--purbg)}
+.tag.baixo,.tag.ok{border-color:rgba(108,197,240,.45);color:var(--skyt);background:var(--skybg)}
+.dot{width:7px;height:7px;background:var(--sky);display:inline-block;flex:none;transform:rotate(45deg);animation:pulse 2.4s infinite}
+.dot.r{background:var(--red);animation-name:pulseR}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(108,197,240,.55)}70%,100%{box-shadow:0 0 0 8px transparent}}
+@keyframes pulseR{0%{box-shadow:0 0 0 0 rgba(255,59,64,.55)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.treme{animation:treme .4s linear}
+@keyframes treme{20%{transform:translateX(-6px)}45%{transform:translateX(5px)}70%{transform:translateX(-3px)}88%{transform:translateX(2px)}}
+
+/* fila */
+.queue{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.task{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px 12px 8px;background:var(--p1);border:1px solid var(--line);clip-path:var(--cut);transition:opacity .4s,border-color .2s,background .2s;cursor:pointer;position:relative}
+.task:hover{border-color:var(--line2);background:var(--p2)}
+.task .ck{width:44px;height:44px;display:grid;place-items:center}
+.task .ck i{width:24px;height:24px;border:1.5px solid var(--line2);display:grid;place-items:center;clip-path:var(--cuts);transition:background .25s,border-color .25s}
+.task .ck svg{width:14px;height:14px;stroke:#050506;fill:none;stroke-width:3;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .35s .08s var(--out)}
+.task .ck:hover i{border-color:var(--sky)}
+.task.done .ck i{background:var(--sky);border-color:var(--sky)}
+.task.done .ck svg{stroke-dashoffset:0}
+.task h3{font-size:15px}
+.task p{font-size:13px;color:var(--mut);margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.task .r{display:flex;flex-direction:column;align-items:flex-end;gap:7px}
+.task .v{font:700 15px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.task.done{opacity:.5}
+.task.done h3{text-decoration:line-through;color:var(--mut)}
+.task.done .v{text-decoration:line-through}
+.task:not(:has(.ck)){grid-template-columns:minmax(0,1fr) auto;padding-left:14px}
+.task.one{grid-template-columns:minmax(0,1fr)!important}
+.task.one .r{flex-direction:row;justify-content:space-between;align-items:center}
+.prog{display:flex;align-items:center;gap:10px}
+.pb{flex:1;height:8px;background:var(--p3);position:relative}
+.pb i{display:block;height:100%;width:0;background:var(--sky);transition:width .8s var(--out);clip-path:polygon(0 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,0 100%)}
+.prog span{font:500 12px var(--mono);color:var(--mut);white-space:nowrap}
+.streak{display:flex;gap:5px;margin-top:12px}
+.streak i{width:26px;height:26px;clip-path:var(--cuts);background:var(--p3);display:grid;place-items:center;font:600 10px var(--mono);font-style:normal;color:var(--mut);transition:background .3s,color .3s}
+.streak i.y{background:var(--skybg);color:var(--skyt)}
+
+/* tabelas */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut);text-align:left;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th.s{cursor:pointer}.tbl th.s:hover{color:var(--ink)}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tbody tr.cl{cursor:pointer}
+.tbl tbody tr.cl:hover td{background:var(--p2)}
+.tbl .num,.tbl th.num{text-align:right;font-family:var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl b{font-weight:800}
+.tbl .sub{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.mini{display:inline-block;width:70px;height:6px;background:var(--p3);vertical-align:middle;position:relative;overflow:hidden}
+.mini i{position:absolute;inset:0 auto 0 0;background:var(--red);width:0;transition:width .9s var(--out)}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.inp{height:40px;padding:0 12px;border:1px solid var(--line);background:var(--p1);clip-path:var(--cuts);font-size:13.5px;min-width:200px;transition:border-color .15s}
+.inp:focus{outline:none;border-color:var(--sky)}
+select.inp{min-width:150px}
+textarea.inp{height:auto}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:36px 20px}
+.empty .arw{width:110px;height:auto;margin-bottom:6px}
+
+/* barras */
+.areas{display:flex;flex-direction:column;gap:6px}
+.ar{display:grid;grid-template-columns:170px minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:14px;cursor:pointer;padding:6px;margin:0 -6px;transition:background .15s;min-height:40px}
+.ar:hover{background:var(--p2)}
+.ar span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .bar{height:12px;background:var(--p3);position:relative;overflow:hidden;display:flex}
+.ar .bar i{height:100%;width:0;transition:width 1s var(--out)}
+.ar .bar i.res{background:var(--red)}
+.ar .bar i.red{background:repeating-linear-gradient(-45deg,rgba(108,197,240,.55) 0 3px,rgba(108,197,240,.18) 3px 7px)}
+.ar em{font:600 13px var(--mono);font-style:normal;text-align:right}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font:500 11.5px var(--mono);color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+
+/* gráficos */
+.chart{position:relative;width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ln{fill:none;stroke-width:2.4;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:var(--L);stroke-dashoffset:var(--L);animation:draw 1.4s var(--out) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart .ar1{opacity:0;animation:fade .8s .5s forwards}
+@keyframes fade{to{opacity:1}}
+.chart .gl{stroke:var(--line);stroke-width:1}
+.chart text{font:500 11px var(--mono);fill:var(--mut)}
+.chart .cross{stroke:var(--line2);stroke-dasharray:3 3;opacity:0;transition:opacity .12s}
+.chart .hdot{opacity:0;transition:opacity .12s}
+.chart.hv .cross,.chart.hv .hdot{opacity:1}
+.tip{position:absolute;pointer-events:none;background:var(--p1);border:1px solid var(--line2);padding:8px 10px;font:500 12px var(--mono);white-space:nowrap;box-shadow:var(--shadow);opacity:0;transition:opacity .12s;z-index:5;clip-path:var(--cuts)}
+.chart.hv .tip{opacity:1}
+.tip b{display:block;font:800 14px var(--sans)}
+.ring{width:136px;height:136px;flex:none}
+.ring circle{fill:none;stroke-width:10}
+.ring .bgc{stroke:var(--p3)}
+.ring .fg{stroke:var(--sky);stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s var(--out);transform:rotate(-90deg);transform-origin:center}
+.ring.go .fg{stroke-dashoffset:var(--off)}
+.ring text{fill:var(--ink)}
+.stack{display:flex;height:14px;overflow:hidden;gap:2px}
+.stack i{height:100%;width:0;transition:width 1.1s var(--out);cursor:pointer}
+.wf{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:end;height:170px;padding-top:10px}
+.wf>div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.wf .col{width:100%;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s var(--out);clip-path:var(--cuts)}
+.wf.go .col{transform:none}
+.wf .lb{font:500 10.5px var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:8px}
+.wf .vl{font:700 15px var(--mono);margin-bottom:6px;white-space:nowrap}
+.grade{display:flex;gap:4px}
+.grade span{flex:1;text-align:center;font:800 13px var(--mono);padding:9px 0;background:var(--p3);color:var(--mut);clip-path:var(--cuts)}
+.grade span.on{background:var(--skybg);color:var(--skyt);box-shadow:inset 0 0 0 2px var(--sky)}
+
+/* fluxo: fontes -> motor -> reais */
+.flow{width:100%;max-width:760px;height:auto;display:block;margin:0 auto}
+.flow .fl{fill:none;stroke:var(--sky);stroke-opacity:.5;stroke-width:2;stroke-dasharray:5 9;animation:flui 1.2s linear infinite}
+@keyframes flui{to{stroke-dashoffset:-14}}
+.flow .nd rect{fill:var(--p2);stroke:var(--line2)}
+.flow .nd text{font:700 12px var(--sans);fill:var(--ink)}
+.flow .nd.off rect{stroke-dasharray:4 4}
+.flow .nd.off text{fill:var(--mut)}
+.flow .core{fill:var(--p1);stroke:var(--red);stroke-width:2}
+.flow .moeda{animation:moeda 3s linear infinite}
+.flow .moeda circle{fill:var(--bg);stroke:var(--sky);stroke-width:2}
+@keyframes moeda{0%{offset-distance:0%;opacity:0}8%,90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.flow .out{font:900 28px var(--sans);fill:var(--ink)}
+
+/* gaveta */
+.scrim{position:fixed;inset:0;background:rgba(5,5,6,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);z-index:61;background:#07090B;border-left:1px solid var(--line2);transform:translateX(102%);transition:transform .32s var(--out);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.db{padding:18px 20px 30px;overflow-y:auto;flex:1}
+.df{padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;background:var(--p1)}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-top:12px}
+.kv>div{background:#07090B;padding:10px 12px}
+.kv b{display:block;font-size:14px;margin-top:2px}
+.tl{list-style:none;margin-top:10px;border-left:1px solid var(--line2);padding-left:14px;display:grid;gap:10px}
+.tl li{position:relative;font-size:13.5px}
+.tl li::before{content:"";position:absolute;left:-18px;top:6px;width:7px;height:7px;background:var(--sky);transform:rotate(45deg)}
+.tl li small{display:block;font:500 11px var(--mono);color:var(--mut)}
+.calc{display:grid;gap:6px;margin-top:10px}
+.calc>div{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;background:var(--p1);border:1px solid var(--line);font-size:13.5px}
+.calc>div b{font-family:var(--mono);white-space:nowrap}
+/* folha (celular) */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:62;background:#07090B;border-top:1px solid var(--line2);max-height:86vh;overflow-y:auto;transform:translateY(102%);transition:transform .3s var(--out);padding:8px 14px calc(20px + env(safe-area-inset-bottom));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}
+.sheet.on{transform:none}
+.sheet .grab{width:44px;height:4px;background:var(--line2);margin:6px auto 10px}
+.sheet .nav a{height:48px;font-size:15.5px}
+.sheet .who{margin-top:6px}
+
+/* toast */
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{display:flex;align-items:center;gap:10px;padding:11px 16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px;clip-path:var(--cuts);box-shadow:var(--shadow);animation:tin .3s var(--out)}
+.toast::before{content:"";width:8px;height:8px;background:var(--red);transform:rotate(45deg);flex:none}
+.toast.out{animation:tout .25s forwards}
+.toast b{font-family:var(--mono);margin:0 2px}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+@keyframes tout{to{opacity:0;transform:translateY(8px)}}
+
+/* paleta ⌘K */
+.pal{position:fixed;inset:0;z-index:70;display:none;align-items:flex-start;justify-content:center;padding-top:12vh;background:rgba(5,5,6,.6);backdrop-filter:blur(4px)}
+.pal.on{display:flex}
+.pal .bx{width:min(640px,94vw);background:#07090B;border:1px solid var(--line2);box-shadow:var(--shadow);clip-path:var(--cut);animation:tin .25s var(--out)}
+.pal .ih{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal .ih svg{width:18px;height:18px;stroke:var(--sky);fill:none;stroke-width:1.8;flex:none}
+.pal input{width:100%;border:0;background:transparent;padding:16px 0;font-size:17px;outline:none}
+.pal ul{list-style:none;max-height:52vh;overflow:auto;padding:6px}
+.pal li{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;cursor:pointer;font-size:14px}
+.pal li.on,.pal li:hover{background:var(--p2);box-shadow:inset 2px 0 0 var(--red)}
+.pal li small{margin-left:auto;font:500 11px var(--mono);color:var(--mut);white-space:nowrap}
+.pal .hint{display:flex;gap:14px;padding:8px 16px;border-top:1px solid var(--line);font:500 10.5px var(--mono);color:var(--dim)}
+
+/* troca de login */
+.menu{position:fixed;z-index:72;background:#07090B;border:1px solid var(--line2);box-shadow:var(--shadow);padding:6px;width:300px;display:none;clip-path:var(--cut);animation:tin .2s var(--out)}
+.menu.on{display:block}
+.menu .mh{font:500 10px var(--mono);letter-spacing:.12em;color:var(--dim);text-transform:uppercase;padding:8px 10px 4px}
+.menu button{display:flex;gap:10px;align-items:center;width:100%;min-height:52px;padding:8px 10px;text-align:left}
+.menu button:hover,.menu button.on{background:var(--p2)}
+.menu button.on{box-shadow:inset 2px 0 0 var(--red)}
+.menu b{font-size:13.5px;display:block}
+.menu small{display:block;color:var(--mut);font-size:12px}
+.menu em{margin-left:auto;font:600 12px var(--mono);font-style:normal;color:var(--soft);white-space:nowrap}
+
+/* entrada */
+.login{min-height:100vh;display:grid;place-items:center;padding:40px 18px;position:relative;z-index:1;overflow:hidden}
+.login .radar{width:720px;height:720px;right:-200px;top:-220px;opacity:.6}
+.login .wrap{max-width:1080px;width:100%;position:relative;z-index:1}
+.lockup{display:flex;align-items:center;gap:14px}
+.lockup .sym{width:44px;height:44px}
+.lockup .wm{font:600 26px/1 var(--brand);letter-spacing:.02em}
+.lockup .by{display:flex;align-items:center;gap:10px;padding-left:14px;margin-left:4px;border-left:1px solid var(--line2);font:500 10.5px var(--mono);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.lockup .by svg{width:132px;height:auto;color:var(--ink)}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.role{text-align:left;padding:20px;border:1px solid var(--line);background:var(--p1);clip-path:var(--cut);transition:border-color .2s,background .2s;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.role:hover{border-color:var(--line2);background:var(--p2)}
+.role::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--out)}
+.role:hover::before{transform:none}
+.role p{font-size:13.5px;color:var(--mut)}
+.role ul{list-style:none;font:500 11.5px var(--mono);color:var(--skyt);display:grid;gap:3px;margin-top:4px}
+.role .go{margin-top:auto;font:800 13px var(--sans);color:var(--redt);display:flex;gap:6px;align-items:center}
+.role:hover .go .seta{animation:passa .5s var(--out)}
+
+/* primeiro acesso */
+.ob{max-width:920px;margin:0 auto;padding:36px 18px 60px;position:relative;z-index:1}
+.dots3{display:flex;gap:6px;align-items:center}
+.dots3 i{width:28px;height:4px;background:var(--p3);transition:background .3s}
+.dots3 i.on{background:var(--red)}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.src{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);background:var(--p1);clip-path:var(--cuts);text-align:left;transition:border-color .2s;position:relative;overflow:hidden;min-height:60px}
+.src .st{margin-left:auto;font:600 11px var(--mono);color:var(--mut)}
+.src.on{border-color:rgba(108,197,240,.5)}
+.src.on .st{color:var(--skyt)}
+.src .sq{width:32px;height:32px;display:grid;place-items:center;background:var(--p3);flex:none}
+.src .sq svg{width:17px;height:17px;stroke:var(--soft);fill:none;stroke-width:1.6}
+.src small{display:block;color:var(--mut);font-size:12px}
+.reading{margin-top:18px;font:500 13px var(--mono);color:var(--mut)}
+.reading .ln{display:flex;gap:10px;align-items:center;padding:5px 0;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s var(--out)}
+.reading .ln.on{opacity:1;transform:none}
+.reading .ln b{color:var(--skyt);font-weight:600}
+.loader{display:flex;align-items:center;gap:14px;margin-top:20px;font:500 12px var(--mono);color:var(--mut)}
+.loader .arw{width:90px;height:auto}
+
+/* e-mail e whatsapp */
+.mailwrap{background:#E9ECEF;padding:26px 14px;clip-path:var(--cut);color:#0B0D10}
+.mail{max-width:600px;margin:0 auto;background:#fff;font:400 15px/1.5 var(--sans);color:#14171C}
+.mail .mh{background:#050506;color:#F4F6F8;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mail .mb{padding:24px}
+.mail .mnum{font:900 44px/1 var(--sans);letter-spacing:-.03em;color:#050506;margin:12px 0 4px}
+.mail .tr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #E5E8EB;font-size:14.5px}
+.mail .tr b{font-family:var(--mono);font-weight:500;text-align:right}
+.mail .mbtn{display:inline-block;background:#E3262C;color:#fff;text-decoration:none;font-weight:800;padding:12px 20px;margin-top:18px;clip-path:var(--cuts)}
+.mail .mf{padding:14px 24px;border-top:1px solid #E5E8EB;font-size:12px;color:#5B6168}
+.mailmeta{max-width:600px;margin:0 auto 12px;font:500 12.5px var(--mono);color:#3D444B;display:grid;gap:3px;overflow-wrap:anywhere}
+.phone{width:340px;max-width:100%;margin:0 auto;border:10px solid #1B1F25;border-radius:44px;background:#0B141A;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.ph-top{background:#1F2C34;padding:14px 16px;display:flex;align-items:center;gap:10px;color:#E9EDEF}
+.ph-top small{display:block;font-size:11.5px;color:rgba(255,255,255,.6)}
+.chat{padding:16px 12px 20px;min-height:460px;background:#0B141A;display:flex;flex-direction:column;gap:8px}
+.day{align-self:center;font-size:11.5px;background:#1F2C34;color:rgba(255,255,255,.7);padding:4px 10px;border-radius:8px}
+.bub{max-width:88%;background:#1F2C34;padding:9px 11px 6px;border-radius:0 10px 10px 10px;font-size:14px;line-height:1.42;color:#E9EDEF;animation:tin .4s var(--out) both}
+.bub:nth-of-type(2){animation-delay:.3s}.bub:nth-of-type(3){animation-delay:.9s}.bub:nth-of-type(4){animation-delay:1.6s}.bub:nth-of-type(5){animation-delay:2.2s}
+.bub.me{align-self:flex-end;background:#005C4B;border-radius:10px 0 10px 10px}
+.bub time{display:block;text-align:right;font-size:10.5px;color:rgba(255,255,255,.55);margin-top:2px}
+.bub a{color:#53BDEB}
+.bub .card{background:rgba(0,0,0,.25);padding:8px 10px;margin:6px 0;border-left:3px solid #FF3B40}
+.typing{align-self:flex-start;background:#1F2C34;border-radius:10px;padding:10px 12px;display:flex;gap:4px;animation:tin .3s 2.8s both}
+.typing i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);animation:tp 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{opacity:.3}}
+.concept{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);color:var(--purt);border:1px solid rgba(154,134,240,.5);background:var(--purbg);padding:5px 10px;clip-path:var(--cuts)}
+
+/* marca */
+.lgbox{display:grid;place-items:center;min-height:200px;background:var(--p1);border:1px solid var(--line);clip-path:var(--cut);padding:24px;position:relative;overflow:hidden}
+.lgbox .cap{position:absolute;left:14px;bottom:10px;font:500 11px var(--mono);color:var(--mut)}
+.apl{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.2fr);border-top:1px solid var(--line)}
+.apl>div{padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+.apl .h{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.apl b{font-weight:800}
+
+/* o que mudou */
+.dec{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line)}
+.dec>div{padding:14px 12px;border-bottom:1px solid var(--line);font-size:14px}
+.dec .h{font:500 10.5px var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.dec .i{font:700 13px var(--mono);color:var(--redt)}
+.dec b{display:block;font-size:15px;margin-bottom:3px}
+.dec q{display:block;color:var(--soft);font-style:italic}
+.dec cite{display:block;font:600 11px var(--mono);color:var(--skyt);font-style:normal;margin-top:5px}
+.dec a{color:var(--skyt);font-family:var(--mono);font-size:12px}
+
+/* orçamento */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.step{padding:12px;border:1px solid var(--line);clip-path:var(--cuts);background:var(--p1);font-weight:800;font-size:13.5px;text-align:left;transition:border-color .15s,background .15s;position:relative;overflow:hidden;min-height:56px}
+.step small{display:block;font:500 10.5px var(--mono);color:var(--mut);margin-bottom:3px}
+.step.feito small{color:var(--skyt)}
+.step.agora{border-color:var(--red)}
+.step.on{background:var(--p2);box-shadow:inset 0 -2px 0 var(--red)}
+.opt{display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.opt.rec{border-color:rgba(255,59,64,.55)}
+.opt.sel{box-shadow:inset 0 0 0 2px var(--red)}
+.perm td{text-align:center}
+.perm td:first-child{text-align:left}
+.yes{color:var(--skyt);font-weight:800}.no{color:var(--dim)}
+.drop{border:1.5px dashed var(--line2);padding:30px;text-align:center;clip-path:var(--cut);transition:border-color .15s,background .15s;cursor:pointer}
+.drop:hover{border-color:var(--sky);background:var(--skybg)}
+.tg{position:relative;display:inline-block;width:50px;height:30px;flex:none;vertical-align:middle}
+.tg::before{content:"";position:absolute;left:2px;right:2px;top:50%;height:24px;margin-top:-12px;border:1px solid var(--line2);background:var(--p2);transition:border-color .2s}
+.tg i{position:absolute;top:50%;left:7px;width:16px;height:16px;margin-top:-8px;background:var(--mut);transition:transform .2s var(--out),background .2s}
+.tg.on::before{border-color:rgba(108,197,240,.6)}
+.tg.on i{transform:translateX(20px);background:var(--sky)}
+.tabbar{display:none}
+
+/* ====== larguras ====== */
+@media (max-width:1400px){.search{width:44px;padding:0;justify-content:center}.search span,.search kbd{display:none}}
+@media (max-width:1180px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g21,.g12{grid-template-columns:1fr}.roles{grid-template-columns:repeat(2,1fr)}.live{display:none}}
+@media (max-width:860px){
+ .app,.app.recolhida{grid-template-columns:1fr}
+ .side,.top{display:none}
+ .mtop{display:flex;position:sticky;top:0;z-index:30;flex-direction:column;background:rgba(5,5,6,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+ .mtop .r1{display:flex;align-items:center;gap:8px;padding:8px 12px;height:60px}
+ .mtop .brand{padding:0;min-height:44px}
+ .mtop .brand .wm{font-size:18px}
+ .mtop .brand svg.sym{width:28px;height:28px}
+ .mtop .sc2{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}
+ .mtop .ib{width:44px;height:44px}
+ .mtop .acc{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 4px;border:1px solid var(--line);background:var(--p1);min-width:0}
+ .mtop .acc small{font:500 10.5px var(--mono);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26vw;text-transform:uppercase;letter-spacing:.04em}
+ .mtop .acc .av{width:30px;height:30px}
+ .mtop .kpi-strip{height:52px;border-top:1px solid var(--line)}
+ .mtop .kp{padding:0 14px;min-height:52px}
+ .tg{height:44px}
+ .main{padding:20px 14px 120px}
+ .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .srcs{grid-template-columns:repeat(2,1fr)}
+ .dec{grid-template-columns:1fr}.dec .h{display:none}.dec>div{border-bottom:0;padding:6px 2px}.dec>div.i{padding-top:18px;border-top:1px solid var(--line)}
+ .apl{grid-template-columns:1fr}.apl .h{display:none}.apl>div{border-bottom:0;padding:4px 2px}.apl>div:first-child,.apl>div:nth-child(3n+4){padding-top:16px;border-top:1px solid var(--line)}
+ .drawer{top:0;width:100vw;height:100dvh;border-left:0;transform:translateY(102%)}
+ .drawer.on{transform:none}
+ .dh .ib{width:44px;height:44px}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(7,9,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;font:700 11px var(--sans);color:var(--mut);text-decoration:none;position:relative}
+ .tabbar svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:square}
+ .tabbar .on{color:var(--ink)}
+ .tabbar .on svg{stroke:var(--red)}
+ .tabbar .on::before{content:"";position:absolute;top:-4px;left:28%;right:28%;height:2px;background:var(--red)}
+ .tabbar .ct{position:absolute;top:6px;left:calc(50% + 6px);font:700 9.5px var(--mono);background:var(--act);color:#fff;padding:1px 4px;min-width:16px;text-align:center}
+ .tabbar span.t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+ .toasts{bottom:92px}
+ .btn,.btn.sm,.btn.xs{min-height:44px}
+ .chip,.seg button{min-height:44px}
+ .inp{height:44px}
+ .ar{min-height:44px}
+ .menu{left:12px!important;right:12px;width:auto;top:auto!important;bottom:84px}
+ .radar{width:300px;height:300px;right:-110px;top:-110px;opacity:.4}
+}
+@media (max-width:600px){
+ .g2,.g3,.srcs,.roles{grid-template-columns:1fr!important}
+ .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .g4 .mid{font-size:24px}
+ .trio b{font-size:14.5px}.trio>div{padding:9px 8px 4px}.trio small{font-size:9px}
+ .ar{grid-template-columns:108px minmax(0,1fr) 62px;font-size:13px;gap:8px}
+ .task{grid-template-columns:44px minmax(0,1fr);gap:8px}
+ .task .ck~.r{grid-column:2}
+ .task .r{flex-direction:row;justify-content:space-between;align-items:center}
+ .task:not(:has(.ck)){grid-template-columns:minmax(0,1fr)}
+ .task:not(:has(.ck)) .r{grid-column:1}
+ .big{font-size:54px}
+ .wf{height:140px}.wf .vl{font-size:12.5px}
+ .inp,select.inp{min-width:0;flex:1 1 140px}
+ .fbar .seg{width:100%}
+ .head{margin-bottom:16px}
+ .lockup{flex-wrap:wrap}.lockup .by{border-left:0;padding-left:0;margin-left:0;width:100%}
+ .login .radar{width:420px;height:420px;right:-200px;top:-140px}
+ /* tabelas viram cartões */
+ .tbl:not(.perm):not(.plain) thead{display:none}
+ .tbl:not(.perm):not(.plain) tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 2px;border-bottom:1px solid var(--line)}
+ .tbl:not(.perm):not(.plain) td{display:block;border:0;padding:0}
+ .tbl:not(.perm):not(.plain) td:first-child{grid-column:1}
+ .tbl:not(.perm):not(.plain) td.num:last-child{grid-column:2;grid-row:1;align-self:start}
+ .tbl:not(.perm):not(.plain) td:not(:first-child):not(.num:last-child){grid-column:1/-1;font-size:13px;color:var(--soft);text-align:left}
+ .tbl:not(.perm):not(.plain) td:not(:first-child):not(.num:last-child)[data-l]::before{content:attr(data-l);font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-right:8px}
+ .tbl:not(.perm):not(.plain) td[colspan]{grid-column:1/-1}
+ .tbl .hm{display:none!important}
+ .tbl .mini{display:none}
+ .kv{grid-template-columns:1fr 1fr}
+ .mail .mb{padding:18px}.mail .mnum{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .chart .ln{stroke-dashoffset:0}.chart .ar1{opacity:1}
+ .ring .fg{stroke-dashoffset:var(--off)}.wf .col{transform:none}
+ .reading .ln{opacity:1;transform:none}
+ .flow .moeda,.radar .sw{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="lgw" viewBox="40 20 3780 900"><g fill="currentColor"><g transform="translate(0,1100) scale(.1,-.1)"><path d="M1593 5473 c4 -2691 -1 -2502 63 -2733 112 -406 389 -668 807 -765 83 -19 303 -45 384 -45 l63 0 0 333 0 333 -91 17 c-201 38 -333 131 -400 281 -51 116 -49 17 -49 2612 l0 2414 -390 0 -391 0 4 -2447z M14830 7051 l0 -869 -837 -5 c-857 -5 -895 -7 -1068 -46 -439 -100 -696 -386 -781 -871 -28 -155 -29 -2189 -2 -2340 86 -478 321 -750 749 -865 198 -53 243 -55 1531 -55 l1188 0 0 2960 0 2960 -390 0 -390 0 0 -869z m0 -2966 l0 -1406 -797 3 -798 3 -69 25 c-116 41 -191 112 -238 227 l-23 58 -3 1065 c-2 710 1 1081 8 1115 33 157 127 257 280 297 58 15 145 17 853 17 l787 1 0 -1405z M4655 6169 c-623 -38 -956 -317 -1072 -899 -21 -108 -33 -2043 -13 -2237 53 -521 288 -836 720 -967 202 -61 185 -60 1255 -63 l981 -4 182 137 182 137 0 203 0 203 -1107 3 -1108 3 -69 25 c-116 41 -191 112 -238 227 -22 57 -23 66 -26 461 l-3 402 1355 0 1356 0 0 598 c0 725 -10 866 -72 1062 -142 450 -474 675 -1049 710 -189 11 -1081 11 -1274 -1z m1318 -695 c123 -32 200 -90 246 -188 47 -100 51 -140 51 -521 l0 -355 -965 0 -965 0 0 363 c0 290 3 374 15 420 40 153 125 240 275 279 95 25 1248 27 1343 2z M8408 6046 l-183 -134 -3 -211 -2 -211 932 -2 933 -3 57 -23 c110 -44 182 -121 224 -237 16 -44 19 -93 22 -412 l3 -361 -773 -5 c-839 -4 -868 -6 -1066 -63 -517 -150 -761 -556 -739 -1229 9 -262 44 -421 132 -600 155 -315 428 -487 855 -540 105 -13 301 -15 1247 -15 l1123 0 0 1498 c0 1491 -3 1653 -36 1817 -89 455 -363 733 -814 825 -154 31 -381 40 -1082 40 l-646 0 -184 -134z m1982 -2786 l0 -580 -702 0 c-746 0 -777 2 -882 49 -99 43 -175 143 -207 271 -18 72 -19 442 -1 519 28 121 111 231 205 271 109 47 130 48 880 49 l707 1 0 -580z M17673 6169 c-672 -43 -1022 -392 -1074 -1073 -15 -203 -7 -2044 10 -2145 99 -591 417 -885 1021 -940 70 -7 432 -11 922 -11 l808 0 185 137 185 137 0 203 0 203 -982 0 c-1064 0 -1060 0 -1167 55 -111 56 -178 151 -201 285 -7 46 -10 377 -8 1110 3 987 4 1048 21 1095 44 117 115 193 225 237 l57 23 1025 5 1025 5 2 205 3 205 -188 137 -187 137 -780 -1 c-429 0 -835 -4 -902 -9z M21552 6169 c-615 -39 -953 -312 -1065 -863 l-22 -111 0 -1105 c0 -1238 -3 -1175 74 -1405 101 -303 315 -513 621 -609 232 -74 308 -78 1150 -73 676 4 721 5 825 25 432 83 690 298 815 683 67 205 65 158 65 1379 l0 1105 -22 111 c-103 503 -380 763 -908 851 -114 19 -1282 28 -1533 12z m1453 -708 c82 -33 173 -124 203 -203 41 -110 43 -174 40 -1223 -4 -1113 -1 -1058 -72 -1175 -39 -63 -120 -125 -206 -155 -76 -27 -1277 -36 -1399 -11 -174 36 -263 113 -317 276 -18 52 -19 115 -22 1075 -2 673 1 1043 8 1087 29 187 122 296 293 343 43 12 170 14 732 12 l680 -2 60 -24z M25010 4090 l0 -2090 385 0 385 0 0 1745 0 1745 910 0 910 0 0 -1745 0 -1745 390 0 390 0 0 1745 0 1745 731 0 c783 0 792 0 891 -51 54 -27 113 -89 143 -150 56 -110 55 -54 55 -1736 l0 -1553 390 0 390 0 0 1463 c0 1459 -5 1687 -36 1842 -98 491 -372 756 -879 848 l-120 21 -2467 4 -2468 3 0 -2091z M31997 6173 c-4 -3 -7 -944 -7 -2090 l0 -2083 390 0 390 0 0 1745 0 1745 905 0 905 0 0 -1745 0 -1745 395 0 395 0 0 1745 0 1746 753 -3 752 -3 56 -23 c111 -45 176 -110 221 -221 l23 -56 3 -1592 2 -1593 390 0 391 0 -4 1593 c-4 1744 0 1629 -62 1848 -131 460 -469 693 -1056 729 -183 11 -4831 14 -4842 3z"/></g></g><path class="c1" transform="translate(-104.2 -94.7)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c2" transform="translate(-52.1 -47.4)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c3" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/></symbol>
+<symbol id="st" viewBox="1490 30 2320 352"><path class="c1" transform="translate(-104.2 -94.7)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c2" transform="translate(-52.1 -47.4)" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/><path class="c3" d="M1605 372.5L3060 288.7V135.7L3800 372.5Z"/></symbol>
+<symbol id="ico" viewBox="0 0 64 64"><path fill="#050506" d="M0 0h50l14 14v50H14L0 50z"/><path class="c1" transform="translate(-6 -10)" d="M8 46L39 41.5V27L60 46Z"/><path class="c2" transform="translate(-3 -5)" d="M8 46L39 41.5V27L60 46Z"/><path class="c3" d="M8 46L39 41.5V27L60 46Z"/></symbol>
+</svg>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cyA" viewBox="0 0 64 64">
+  <path fill="#0B0D10" d="M0 0h52l12 12v52H12L0 52z"/>
+  <g fill="none" stroke-width="5">
+   <g><circle cx="32" cy="32" r="22" stroke="#6CC5F0" stroke-dasharray="104 34.2"/><animateTransform attributeName="transform" type="rotate" from="0 32 32" to="-360 32 32" dur="20s" repeatCount="indefinite"/></g>
+   <g><circle cx="32" cy="32" r="14" stroke="#9A86F0" stroke-dasharray="66 22"/><animateTransform attributeName="transform" type="rotate" from="140 32 32" to="500 32 32" dur="14s" repeatCount="indefinite"/></g>
+  </g>
+  <circle class="blink" cx="32" cy="32" r="5.5" fill="#FF3B40"/>
+ </symbol>
+ <symbol id="cyB" viewBox="0 0 64 64">
+  <path fill="#0B0D10" d="M0 0h52l12 12v52H12L0 52z"/>
+  <circle cx="32" cy="32" r="20" fill="none" stroke="rgba(244,246,248,.9)" stroke-width="3.5" stroke-dasharray="100 25.7" transform="rotate(-20 32 32)"/>
+  <path fill="#6CC5F0" transform="translate(-4 -6)" d="M14 44L36 41V31L52 44Z"/><path fill="#9A86F0" transform="translate(-2 -3)" d="M14 44L36 41V31L52 44Z"/><path fill="#FF3B40" d="M14 44L36 41V31L52 44Z"/>
+ </symbol>
+ <symbol id="i-hoje" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-painel" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+ <symbol id="i-riscos" viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
+ <symbol id="i-orc" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13"/><path d="M3 10h18M7 15h4"/></symbol>
+ <symbol id="i-normas" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12l2 2 4-4"/></symbol>
+ <symbol id="i-rel" viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></symbol>
+ <symbol id="i-acoes" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+ <symbol id="i-ativos" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6"/><rect x="3" y="14" width="18" height="6"/><path d="M7 7h.5M7 17h.5"/></symbol>
+ <symbol id="i-equipe" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.5 5 4"/></symbol>
+ <symbol id="i-proj" viewBox="0 0 24 24"><path d="M3 7h18v13H3zM8 7V4h8v3"/></symbol>
+ <symbol id="i-pedido" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+ <symbol id="i-fontes" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-estr" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="5"/><rect x="2" y="17" width="6" height="5"/><rect x="16" y="17" width="6" height="5"/><path d="M12 7v5M5 17v-5h14v5"/></symbol>
+ <symbol id="i-modelo" viewBox="0 0 24 24"><path d="M4 20l5-8 4 4 7-11"/><circle cx="20" cy="5" r="1.5"/></symbol>
+ <symbol id="i-pessoas" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+ <symbol id="i-imp" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+ <symbol id="i-param" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+ <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 3"/></symbol>
+ <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></symbol>
+ <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></symbol>
+ <symbol id="i-troca" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+ <symbol id="i-col" viewBox="0 0 24 24"><path d="M11 6l-6 6 6 6M19 6l-6 6 6 6"/></symbol>
+ <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+ <symbol id="i-id" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+ <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12"/><path d="M8 20h8M12 16v4"/></symbol>
+ <symbol id="i-fw" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 12h18M9 5v7M15 12v7"/></symbol>
+ <symbol id="i-cl" viewBox="0 0 24 24"><path d="M7 18a4 4 0 010-8 6 6 0 0111.5 1.5A3.5 3.5 0 0118 18z"/></symbol>
+ <symbol id="i-ml" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></symbol>
+ <symbol id="i-ap" viewBox="0 0 24 24"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8"/></symbol>
+ <symbol id="i-cs" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+ <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+</svg>
+
+<div class="bgdots"></div><div class="glow r"></div><div class="glow b"></div>
+<div id="root"></div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Detalhe"></aside>
+<div class="pal" id="pal" role="dialog" aria-label="Busca"><div class="bx"><div class="ih"><svg aria-hidden="true"><use href="#i-busca"/></svg><input id="palin" placeholder="Buscar risco, ativo, projeto, norma ou tela" aria-label="Buscar"></div><ul id="pallist"></ul><div class="hint"><span>↑↓ escolher</span><span>enter abrir</span><span>esc fechar</span></div></div></div>
+<div class="menu" id="menu" role="menu"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu"></aside>
+<div class="toasts" id="toasts"></div>
+
+<script>
+(function(){
+'use strict';
+var RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(RM)document.querySelectorAll('animateTransform').forEach(function(a){a.remove()});
+var LS={get:function(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ===================== DADOS (fictícios, uma fonte só) ===================== */
+var EMP='Aurora Financeira';
+var UN={ob:'Operações Bancárias',cd:'Canais Digitais',co:'Corporativo'};
+var AREAS=[
+ {id:'pix',n:'Pix e Pagamentos',u:'ob',ine:88.0,cauda:{n:14,v:16.7},sem:-4.1,cmm:3,dono:'Marina Okada',cef:{ind:22.4,vaz:38.0,reg:12.0,resp:11.6,marca:4.0}},
+ {id:'car',n:'Cartões',u:'ob',ine:41.0,cauda:{n:11,v:7.9},sem:-0.6,cmm:3,dono:'Rafael Lima',cef:{ind:6.2,vaz:21.0,reg:6.4,resp:5.1,marca:2.3}},
+ {id:'app',n:'App e Internet Banking',u:'cd',ine:70.5,cauda:{n:19,v:23.8},sem:-1.9,cmm:3,dono:'Luiza Prado',cef:{ind:14.0,vaz:33.5,reg:9.0,resp:9.8,marca:4.2}},
+ {id:'cen',n:'Central de Atendimento',u:'cd',ine:49.0,cauda:{n:15,v:19.0},sem:+1.8,cmm:2,dono:'Luiza Prado',cef:{ind:9.1,vaz:22.6,reg:7.3,resp:6.5,marca:3.5}},
+ {id:'dad',n:'Dados e BI',u:'co',ine:37.5,cauda:{n:12,v:10.0},sem:-0.9,cmm:2,dono:'Tiago Moura',cef:{ind:3.2,vaz:24.1,reg:5.5,resp:3.6,marca:1.1}},
+ {id:'tes',n:'Tesouraria',u:'co',ine:26.0,cauda:{n:8,v:8.2},sem:-0.5,cmm:3,dono:'Tiago Moura',cef:{ind:9.8,vaz:6.0,reg:5.0,resp:4.1,marca:1.1}}
+];
+var A={};AREAS.forEach(function(a){A[a.id]=a});
+var PEOPLE={
+ 'Marina Okada':{ini:'MO',cargo:'Analista de risco',perfil:'Analista'},
+ 'Rafael Lima':{ini:'RL',cargo:'Analista de risco',perfil:'Analista'},
+ 'Paulo Reis':{ini:'PR',cargo:'Gerente de risco',perfil:'Gerente'},
+ 'Luiza Prado':{ini:'LP',cargo:'Gerente de risco',perfil:'Gerente'},
+ 'Tiago Moura':{ini:'TM',cargo:'Analista de risco',perfil:'Analista'},
+ 'Helena Duarte':{ini:'HD',cargo:'CISO',perfil:'CISO e diretoria'},
+ 'Bruno Teles':{ini:'BT',cargo:'Administrador',perfil:'Administrador'},
+ 'Carla Nunes':{ini:'CN',cargo:'Auditoria interna',perfil:'Auditoria (leitura)'}
+};
+// riscos listados; o resto de cada área entra como "cauda" (riscos menores agrupados)
+var RISKS=[
+ {id:'R-101',a:'pix',t:'Senha fixa no código do serviço de Pix',v:8.4,f:'Aplicações',at:'SVC-PIX-01',c:'IAC-10',p:'Provável',tr:'Mitigar',r:'Marina Okada',ac:'Abrir chamado',d:3},
+ {id:'R-102',a:'pix',t:'Chave de API do parceiro sem rotação',v:5.9,f:'Identidade',at:'API-PIX-02',c:'IAC-15',p:'Possível',tr:'Mitigar',r:'Marina Okada',ac:'Pedir rotação',d:6},
+ {id:'R-103',a:'pix',t:'Antifraude sem sinal de comportamento',v:9.6,f:'Aplicações',at:'APP-PIX-03',c:'MON-01',p:'Provável',tr:'Mitigar',r:'Paulo Reis',ac:'Projeto PR-21',d:40,pj:'PR-21'},
+ {id:'R-104',a:'pix',t:'Liquidação sem réplica quente',v:7.2,f:'Nuvem',at:'DB-PIX-04',c:'BCD-01',p:'Possível',tr:'Mitigar',r:'Paulo Reis',ac:'Projeto PR-22',d:55,pj:'PR-22'},
+ {id:'R-105',a:'pix',t:'Log do gateway fora do monitoramento',v:3.1,f:'Firewall',at:'GW-PIX-05',c:'MON-03',p:'Possível',tr:'Mitigar',r:'Marina Okada',ac:'Conectar o log',d:2},
+ {id:'R-106',a:'pix',t:'Certificado do gateway vence em 20 dias',v:1.4,f:'Firewall',at:'GW-PIX-05',c:'CRY-03',p:'Quase certo',tr:'Mitigar',r:'Marina Okada',ac:'Renovar',d:1},
+ {id:'R-201',a:'car',t:'Administrador sem segundo fator no autorizador',v:4.7,f:'Identidade',at:'SRV-CAR-01',c:'IAC-06',p:'Provável',tr:'Mitigar',r:'Rafael Lima',ac:'Pedir ajuste',d:4},
+ {id:'R-202',a:'car',t:'Sem cofre de senhas para administradores',v:5.6,f:'Identidade',at:'SRV-CAR-01',c:'IAC-21',p:'Possível',tr:'Mitigar',r:'Helena Duarte',ac:'Decisão: PR-23',d:12,pj:'PR-23',dec:1},
+ {id:'R-203',a:'car',t:'Dados de cartão em planilha compartilhada',v:3.3,f:'Endpoint',at:'WS-CAR-07',c:'DCH-01',p:'Possível',tr:'Mitigar',r:'Rafael Lima',ac:'Remover e bloquear',d:9},
+ {id:'R-204',a:'car',t:'Correção atrasada no autorizador',v:2.6,f:'Endpoint',at:'SRV-CAR-01',c:'VPM-05',p:'Possível',tr:'Mitigar',r:'Rafael Lima',ac:'Agendar janela',d:15},
+ {id:'R-301',a:'app',t:'API do app devolve dados demais',v:6.1,f:'Aplicações',at:'API-APP-01',c:'WEB-02',p:'Provável',tr:'Mitigar',r:'Luiza Prado',ac:'Projeto PR-24',d:8,pj:'PR-24'},
+ {id:'R-302',a:'app',t:'Biometria contornável em aparelho modificado',v:5.2,f:'Aplicações',at:'APP-APP-02',c:'END-04',p:'Possível',tr:'Mitigar',r:'Luiza Prado',ac:'Projeto PR-29',d:21,pj:'PR-29'},
+ {id:'R-303',a:'app',t:'Sessão do internet banking não expira',v:3.9,f:'Aplicações',at:'WEB-APP-03',c:'IAC-25',p:'Possível',tr:'Mitigar',r:'Luiza Prado',ac:'Pedir ajuste',d:5},
+ {id:'R-304',a:'app',t:'Biblioteca vulnerável no app',v:2.8,f:'Aplicações',at:'APP-APP-02',c:'TDA-17',p:'Possível',tr:'Transferir',r:'Luiza Prado',ac:'Cobrar fornecedor',d:11},
+ {id:'R-401',a:'cen',t:'Fornecedor novo com acesso amplo',v:4.4,f:'Identidade',at:'VM-CEN-04',c:'TPM-06',p:'Provável',tr:'Mitigar',r:'Luiza Prado',ac:'Reduzir acesso',d:2,novo:1},
+ {id:'R-402',a:'cen',t:'Gravações de chamadas sem criptografia',v:3.8,f:'Nuvem',at:'DB-CEN-02',c:'CRY-05',p:'Possível',tr:'Mitigar',r:'Luiza Prado',ac:'Projeto PR-25',d:30,pj:'PR-25'},
+ {id:'R-403',a:'cen',t:'Golpe por voz sintética na URA',v:6.3,f:'Aplicações',at:'SVC-CEN-01',c:'IAC-03',p:'Possível',tr:'Mitigar',r:'Luiza Prado',ac:'Projeto PR-26',d:18,pj:'PR-26'},
+ {id:'R-501',a:'dad',t:'Alerta sem triagem no banco de BI',v:1.2,f:'Nuvem',at:'DB-DAD-01',c:'MON-01',p:'Possível',tr:'Mitigar',r:'',ac:'Triar',d:1},
+ {id:'R-502',a:'dad',t:'Dados pessoais sem máscara no data lake',v:5.4,f:'Nuvem',at:'LK-DAD-02',c:'DCH-02',p:'Possível',tr:'Mitigar',r:'Tiago Moura',ac:'Projeto PR-27',d:25,pj:'PR-27'},
+ {id:'R-503',a:'dad',t:'Cópia de segurança nunca testada',v:3.0,f:'Nuvem',at:'LK-DAD-02',c:'BCD-11',p:'Possível',tr:'Aceitar',r:'Tiago Moura',ac:'Teste no trimestre',d:33},
+ {id:'R-601',a:'tes',t:'Sistema sem suporte do fabricante',v:2.9,f:'Endpoint',at:'SRV-TES-01',c:'TDA-17',p:'Possível',tr:'Aceitar',r:'Helena Duarte',ac:'Decisão: aceitar até março',d:14,pj:'PR-28',dec:1},
+ {id:'R-602',a:'tes',t:'Acesso remoto de terceiros sem registro',v:2.2,f:'Identidade',at:'VPN-TES-02',c:'TPM-02',p:'Possível',tr:'Evitar',r:'Tiago Moura',ac:'Desligar acesso',d:7}
+];
+var R={};RISKS.forEach(function(r){R[r.id]=r});
+var PROJ=[
+ {id:'PR-21',a:'pix',t:'Antifraude com comportamento',c:1.80,risk:'R-103',tier:'Obrigatório',st:'Em execução',prog:62,cust:[['Aquisição','Motor de comportamento',1.35,'Único'],['Serviço','Calibragem e testes',0.45,'Único']],prem:'Fraude com conta de terceiro cai quando o sinal de comportamento entra antes da liquidação.'},
+ {id:'PR-22',a:'pix',t:'Réplica quente da liquidação',c:1.66,risk:'R-104',tier:'Obrigatório',st:'Proposto',prog:0,cust:[['Aquisição','Infraestrutura da réplica',1.40,'Único'],['Serviço','Testes de troca',0.26,'Único']],prem:'Parada longa no Pix tem multa e dano de marca no mesmo dia.'},
+ {id:'PR-23',a:'car',t:'Cofre de senhas para administradores',c:0.42,risk:'R-202',tier:'Obrigatório',st:'Aguardando decisão',prog:0,cust:[['Licença','Cofre de senhas',0.30,'Anual'],['Serviço','Implantação',0.12,'Único']],prem:'Senha de administrador guardada em cofre fecha o caminho mais usado em ataque.'},
+ {id:'PR-24',a:'app',t:'Proteção de APIs',c:1.00,risk:'R-301',tier:'Obrigatório',st:'Em execução',prog:35,cust:[['Licença','Proteção de API',0.70,'Anual'],['Serviço','Implantação',0.30,'Único']],prem:'API que devolve dado demais é o vazamento mais comum em app bancário.'},
+ {id:'PR-25',a:'cen',t:'Criptografia das gravações',c:0.30,risk:'R-402',tier:'Recomendado',st:'Proposto',prog:0,cust:[['Serviço','Criptografia em repouso',0.30,'Único']],prem:'Gravação com dado pessoal exposta vira caso regulatório.'},
+ {id:'PR-26',a:'cen',t:'Verificação de voz na URA',c:0.70,risk:'R-403',tier:'Recomendado',st:'Proposto',prog:0,cust:[['Licença','Detector de voz sintética',0.55,'Anual'],['Serviço','Integração',0.15,'Único']],prem:'Golpe com voz sintética cresce em canais de atendimento.'},
+ {id:'PR-27',a:'dad',t:'Máscara de dados no data lake',c:0.57,risk:'R-502',tier:'Recomendado',st:'Proposto',prog:0,cust:[['Serviço','Máscara dinâmica',0.57,'Único']],prem:'Dado pessoal aberto no lake pesa na LGPD.'},
+ {id:'PR-28',a:'tes',t:'Troca do sistema da tesouraria',c:0.77,risk:'R-601',tier:'Desejável',st:'Proposto',prog:0,cust:[['Aquisição','Sistema novo',0.62,'Único'],['Serviço','Migração',0.15,'Único']],prem:'Sistema sem suporte não recebe correção.'},
+ {id:'PR-29',a:'app',t:'Endurecimento do app',c:0.70,risk:'R-302',tier:'Desejável',st:'Proposto',prog:0,cust:[['Licença','Proteção do app',0.70,'Anual']],prem:'App modificado contorna a biometria.'}
+];
+var P={};PROJ.forEach(function(p){P[p.id]=p});
+var CLAIMS={pix:'enviado',car:'enviado',app:'rascunho',cen:'enviado',dad:'devolvido',tes:'rascunho'};
+var NORMAS=[
+ {id:'bcb538',n:'Res. BCB 538',full:'Resolução BCB 538 (controles detalhados)',cov:66,gaps:15,req:45,aud:'jul/26',prox:'jul/27',st:'lacunas',sem:+4,areas:['pix','car','app']},
+ {id:'cmn5274',n:'Res. CMN 5.274',full:'Resolução CMN 5.274',cov:64,gaps:16,req:45,aud:'dez/25',prox:'a marcar',st:'lacunas',sem:0,areas:['pix','car','tes']},
+ {id:'lgpd',n:'LGPD',full:'Lei Geral de Proteção de Dados',cov:77,gaps:48,req:209,aud:'nov/25',prox:'a marcar',st:'lacunas',sem:+1,areas:['app','cen','dad']},
+ {id:'pci',n:'PCI DSS 4.0',full:'PCI DSS 4.0.1',cov:100,gaps:0,req:351,aud:'ago/26',prox:'ago/27',st:'atestada',sem:0,areas:['car']},
+ {id:'iso27001',n:'ISO 27001',full:'ISO/IEC 27001:2022',cov:100,gaps:0,req:148,aud:'mai/26',prox:'mai/27',st:'atestada',sem:0,areas:['pix','car','app','cen','dad','tes']},
+ {id:'iso22301',n:'ISO 22301',full:'ISO 22301 (continuidade)',cov:57,gaps:111,req:259,aud:'sem auditoria',prox:'a marcar',st:'lacunas',sem:+2,areas:['pix','tes']},
+ {id:'pol',n:'Política interna',full:'Política interna de segurança',cov:46,gaps:8,req:15,aud:'sem auditoria',prox:'a marcar',st:'lacunas',sem:0,areas:['pix','car','app','cen','dad','tes']}
+];
+var EMERG=[
+ ['Golpe com voz sintética','Ligações com voz clonada para induzir transferência. Ligado ao R-403.','cen'],
+ ['Rosto falso na prova de vida','Vídeo manipulado no cadastro remoto. Monitorado pelo comitê.','app'],
+ ['Sequestro de dados contra financeiras','Grupos que entram por acesso de fornecedor. Ligado ao R-602.','tes'],
+ ['Vazamento por API de parceiro','Autorização fraca em APIs abertas. Ligado ao R-301.','app']
+];
+var SOURCES=[
+ {id:'idt',n:'Identidade',d:'logins e acessos',ev:'18.420 logins hoje',on:1,ic:'i-id'},{id:'end',n:'Endpoint',d:'estações e servidores',ev:'1.312 ativos',on:1,ic:'i-pc'},
+ {id:'fw',n:'Firewall',d:'rede e borda',ev:'6 regras',on:1,ic:'i-fw'},{id:'nuv',n:'Nuvem',d:'contas e serviços',ev:'3 contas',on:1,ic:'i-cl'},
+ {id:'apl',n:'Aplicações',d:'código e APIs',ev:'41 APIs',on:1,ic:'i-ap'},{id:'eml',n:'E-mail',d:'phishing e anexos',ev:'',on:0,ic:'i-ml'}
+];
+var ASSETS=[
+ ['SVC-PIX-01','pix','Serviço','sim','sim',''],['API-PIX-02','pix','API','sim','sim',''],['APP-PIX-03','pix','Aplicação','não','sim',''],['DB-PIX-04','pix','Banco de dados','não','sim',''],['GW-PIX-05','pix','Gateway','sim','sim',''],
+ ['SRV-CAR-01','car','Servidor','não','sim',''],['WS-CAR-07','car','Estação','não','não','TI paralela'],
+ ['API-APP-01','app','API','sim','sim',''],['APP-APP-02','app','Aplicativo','sim','sim',''],['WEB-APP-03','app','Site','sim','sim',''],
+ ['SVC-CEN-01','cen','Serviço','sim','sim',''],['DB-CEN-02','cen','Banco de dados','não','sim',''],['VM-CEN-04','cen','Servidor virtual','não','não','aguardando aprovação'],
+ ['DB-DAD-01','dad','Banco de dados','não','sim',''],['LK-DAD-02','dad','Data lake','não','sim',''],
+ ['SRV-TES-01','tes','Servidor','não','sim',''],['VPN-TES-02','tes','Acesso remoto','sim','sim','']
+];
+var HIST8=[214.0,210.2,207.5,201.3,197.9,194.0,190.8];// semanas anteriores; a última é calculada
+var MES12={ine:[318,316,316,315,314,314,313,313,312,312,312],res:[236.0,231.4,228.2,221.9,217.0,212.6,207.1,201.3,196.0,192.1,190.8]};
+var MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var TRAT_BASE={Aceitar:38.1,Transferir:21.6,Evitar:12.6};// Mitigar = o resto, calculado
+var INVEST={inv:9.8,evit:31.4};
+
+/* ===================== ESTADO ===================== */
+var ST=LS.get('c360v3')||{res:[],dis:[],sim:0,tr:{},claimSent:0,approved:0,keys:0,opt:'Recomendado'};
+function save(){LS.set('c360v3',ST)}
+function isOpen(r){return ST.res.indexOf(r.id)<0&&ST.dis.indexOf(r.id)<0}
+function allRisks(){var l=RISKS.slice();if(ST.sim)l.push(SIMR);return l}
+var SIMR={id:'R-107',a:'pix',t:'Login suspeito no painel do parceiro de Pix',v:2.3,f:'Identidade',at:'API-PIX-02',c:'IAC-01',p:'Provável',tr:'Mitigar',r:'Marina Okada',ac:'Bloquear e investigar',d:0,novo:1};
+function trOf(r){return ST.tr[r.id]||r.tr}
+
+/* ===================== CONTAS (a mesma régua em toda tela) ===================== */
+function sum(a){return a.reduce(function(s,x){return s+x},0)}
+function r1(x){return Math.round(x*10)/10}
+function r2(x){return Math.round(x*100)/100}
+function areaRes(id){var a=A[id];return r1(a.cauda.v+sum(allRisks().filter(function(r){return r.a===id&&isOpen(r)}).map(function(r){return r.v})))}
+function areaBase(id){var a=A[id];return r1(a.cauda.v+sum(RISKS.filter(function(r){return r.a===id}).map(function(r){return r.v})))}
+function areaLast(id){return r1(areaBase(id)-A[id].sem)}
+function areaN(id){return A[id].cauda.n+allRisks().filter(function(r){return r.a===id&&isOpen(r)}).length}
+function scopeRes(ids){return r1(sum(ids.map(areaRes)))}
+function scopeIne(ids){return r1(sum(ids.map(function(i){return A[i].ine})))}
+function scopeLast(ids){return r1(sum(ids.map(areaLast)))}
+function scopeN(ids){return sum(ids.map(areaN))}
+function grav(v){return v>=4?'alto':v>=1.5?'medio':'baixo'}
+var GRV={alto:'alto',medio:'médio',baixo:'baixo'};
+function brl(v,d){if(v==null)return'';var neg=v<0;v=Math.abs(v);var s;if(v<1&&v>0)s='R$ '+Math.round(v*1000)+' mil';else s='R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})+' mi';return(neg?'−':'')+s}
+function num(v,d){return v.toLocaleString('pt-BR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function sgn(v){return v>0?'+':v<0?'−':''}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ALL=AREAS.map(function(a){return a.id});
+
+/* ===================== PAPÉIS ===================== */
+var ROLES={
+ analista:{nome:'Marina Okada',cargo:'Analista de risco',escopo:['pix'],esc:'Pix e Pagamentos',home:'hoje',
+  menu:[['hoje','Hoje','i-hoje','Trabalho',1],['riscos','Meus riscos','i-riscos','Trabalho',1],['acoes','Ações em andamento','i-acoes','Trabalho',1],['ativos','Ativos da área','i-ativos','Contexto',1],['normas','Normas da área','i-normas','Contexto']]},
+ gerente:{nome:'Paulo Reis',cargo:'Gerente de risco',escopo:['pix','car'],esc:'Operações Bancárias',home:'semana',
+  menu:[['semana','Semana','i-painel','Acompanhar',1],['riscos','Riscos da unidade','i-riscos','Acompanhar',1],['equipe','Equipe','i-equipe','Acompanhar',1],['pedido','Pedido de orçamento','i-pedido','Orçamento',1],['projetos','Projetos','i-proj','Orçamento'],['normas','Normas','i-normas','Prestar contas'],['relatorios','Relatórios','i-rel','Prestar contas']]},
+ ciso:{nome:'Helena Duarte',cargo:'CISO',escopo:ALL,esc:'Empresa inteira',home:'painel',
+  menu:[['painel','Painel','i-painel','Decidir',1],['riscos','Riscos','i-riscos','Decidir',1],['orcamento','Orçamento','i-orc','Decidir',1],['projetos','Projetos','i-proj','Executar'],['normas','Normas e auditorias','i-normas','Prestar contas'],['relatorios','Relatórios','i-rel','Prestar contas',1]]},
+ admin:{nome:'Bruno Teles',cargo:'Administrador',escopo:ALL,esc:'Configuração',home:'fontes',
+  menu:[['fontes','Fontes e chaves','i-fontes','Dados',1],['importar','Importar riscos','i-imp','Dados'],['estrutura','Estrutura e ativos','i-estr','Estrutura',1],['modelo','Modelo de exposição','i-modelo','Estrutura'],['catalogo','Catálogo de normas','i-normas','Estrutura'],['pessoas','Pessoas e perfis','i-pessoas','Acesso',1],['parametros','Parâmetros','i-param','Acesso'],['historico','Histórico','i-hist','Acesso',1]]}
+};
+var role=LS.get('c360v3-role')||null;
+function RL(){return ROLES[role]}
+
+/* ===================== UTIL DE UI ===================== */
+var root=document.getElementById('root');
+function svgi(id,cls){return '<svg'+(cls?' class="'+cls+'"':'')+' aria-hidden="true"><use href="#'+id+'"/></svg>'}
+function brand(){return '<a class="brand" href="#/'+(role?role+'/'+RL().home:'entrar')+'" aria-label="CYBR360, início"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#cyA"/></svg><span class="wm">CYBR<i>360</i></span></a>'}
+function lockup(){return '<div class="lockup"><svg class="sym" viewBox="0 0 64 64" aria-hidden="true"><use href="#cyA"/></svg><span class="wm">CYBR<i>360</i></span><span class="by">por <svg viewBox="40 20 3780 900" role="img" aria-label="Leadcomm"><use href="#lgw"/></svg></span></div>'}
+var AP='M1605 372.5L3060 288.7V135.7L3800 372.5Z';
+function arrow(cls){return '<svg class="arw '+(cls||'')+'" viewBox="1490 30 2320 352" aria-hidden="true"><g class="a1"><path class="c1" transform="translate(-104.2 -94.7)" d="'+AP+'"/></g><g class="a2"><path class="c2" transform="translate(-52.1 -47.4)" d="'+AP+'"/></g><g class="a3"><path class="c3" d="'+AP+'"/></g></svg>'}
+function radar(){return '<div class="radar" aria-hidden="true"><div class="sw"></div><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="42"/><circle cx="100" cy="100" r="14"/><line class="ax" x1="100" y1="2" x2="100" y2="198"/><line class="ax" x1="2" y1="100" x2="198" y2="100"/><rect class="bl" x="128" y="58" width="4" height="4"/><rect class="bl" x="150" y="130" width="3" height="3"/><rect class="bl" x="84" y="40" width="3" height="3"/></svg></div>'}
+var GL='<>/[]{}=+*#01XZ_-';
+function decifra(n,dur){if(RM||!n||n.children.length)return;var txt=n.textContent;n.setAttribute('aria-label',txt);var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/dur),k=Math.floor(p*txt.length);if(p>=1){n.textContent=txt;n.removeAttribute('aria-label');return}n.textContent=txt.slice(0,k);var i=document.createElement('i');i.className='sc';i.setAttribute('aria-hidden','true');i.textContent=txt.slice(k).split('').map(function(c){return c===' '?c:GL[Math.random()*GL.length|0]}).join('');n.appendChild(i);requestAnimationFrame(f)})(t0)}
+function toast(html){var t=document.createElement('div');t.className='toast';t.innerHTML=html;document.getElementById('toasts').appendChild(t);setTimeout(function(){t.classList.add('out');setTimeout(function(){t.remove()},320)},2800)}
+function countUp(el){var to=+el.dataset.to,d=+(el.dataset.d||1),from=+(el.dataset.from||0);if(RM){el.textContent=num(to,d);return}var t0=null,D=1100;(function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=num(from+(to-from)*e,d);if(p<1)requestAnimationFrame(f)})(performance.now());requestAnimationFrame(function f(t){})}
+function animateIn(scope){scope.querySelectorAll('[data-to]').forEach(countUp);requestAnimationFrame(function(){requestAnimationFrame(function(){scope.querySelectorAll('[data-w]').forEach(function(e){e.style.width=e.dataset.w});scope.querySelectorAll('.ring,.wf').forEach(function(e){e.classList.add('go')})})})}
+function bn(v,cls){return '<span class="'+(cls||'')+'">R$ <span data-to="'+v+'" data-d="1">'+num(v,1)+'</span><small>mi</small></span>'}
+function deltaTag(d,txt){var up=d>0;return '<span class="delta nv'+(up?' up':'')+'">'+(up?'↑ ':'↓ ')+brl(Math.abs(d))+' '+(txt||'na semana')+'</span>'}
+function tagG(v){var g=grav(v);return '<span class="tag '+g+'">'+GRV[g]+'</span>'}
+function av(n,c){var p=PEOPLE[n];return '<span class="av'+(c?' '+c:'')+'" aria-hidden="true">'+(p?p.ini:'?')+'</span>'}
+
+/* ===================== GRÁFICOS ===================== */
+function areaChart(series,labels,opt){opt=opt||{};var M=innerWidth<600,W=M?360:640,H=Math.round((opt.h||200)*(M?1.1:1)),pl=M?34:46,pr=10,pt=12,pb=26;var all=[].concat.apply([],series.map(function(s){return s.v}));var mx=opt.max||Math.ceil(Math.max.apply(0,all)/50)*50,mn=opt.min!=null?opt.min:0;
+ var n=labels.length,x=function(i){return pl+(W-pl-pr)*i/(n-1)},y=function(v){return pt+(H-pt-pb)*(1-(v-mn)/(mx-mn))};
+ var g='';for(var k=0;k<=4;k++){var vv=mn+(mx-mn)*k/4,yy=y(vv);g+='<line class="gl" x1="'+pl+'" x2="'+(W-pr)+'" y1="'+yy+'" y2="'+yy+'"/><text x="'+(pl-8)+'" y="'+(yy+4)+'" text-anchor="end">'+Math.round(vv)+'</text>'}
+ labels.forEach(function(l,i){if((n<=8||i%2===0)&&!(M&&n>8&&i%3!==0&&i!==n-1))g+='<text x="'+x(i)+'" y="'+(H-6)+'" text-anchor="middle">'+l+'</text>'});
+ var p='',id='g'+Math.random().toString(36).slice(2,7);
+ series.forEach(function(s,si){var d=s.v.map(function(v,i){return(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)}).join(' ');var L=Math.round(s.v.length*80);
+  if(s.fill)p+='<defs><linearGradient id="'+id+si+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+s.c+'" stop-opacity=".28"/><stop offset="1" stop-color="'+s.c+'" stop-opacity="0"/></linearGradient></defs><path class="ar1" d="'+d+' L'+x(n-1)+' '+y(mn)+' L'+x(0)+' '+y(mn)+'Z" fill="url(#'+id+si+')"/>';
+  p+='<path class="ln" style="--L:'+L+'" d="'+d+'" stroke="'+s.c+'"'+(s.dash?' stroke-dasharray="5 5"':'')+'/>';
+  p+='<circle class="hdot" data-s="'+si+'" r="4.5" fill="'+s.c+'" cx="'+x(n-1)+'" cy="'+y(s.v[n-1])+'"/>'});
+ var data=JSON.stringify({s:series.map(function(s){return{n:s.n,v:s.v,c:s.c}}),l:labels,pl:pl,pr:pr,pt:pt,pb:pb,W:W,H:H,mx:mx,mn:mn,u:opt.u||'mi'});
+ return '<div class="chart" data-chart=\''+data.replace(/'/g,'&#39;')+'\'><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(opt.aria||'gráfico')+'">'+g+p+'<line class="cross" x1="0" x2="0" y1="'+pt+'" y2="'+(H-pb)+'"/></svg><div class="tip"></div></div>'}
+function hookCharts(scope){scope.querySelectorAll('.chart').forEach(function(ch){var D=JSON.parse(ch.dataset.chart),svg=ch.querySelector('svg'),tip=ch.querySelector('.tip'),cr=ch.querySelector('.cross'),dots=ch.querySelectorAll('.hdot');var n=D.l.length;
+ function at(ev){var b=svg.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-b.left,sx=cx*D.W/b.width;var i=Math.round((sx-D.pl)/((D.W-D.pl-D.pr)/(n-1)));i=Math.max(0,Math.min(n-1,i));var X=D.pl+(D.W-D.pl-D.pr)*i/(n-1);
+  cr.setAttribute('x1',X);cr.setAttribute('x2',X);dots.forEach(function(d){var s=D.s[+d.dataset.s];var Y=D.pt+(D.H-D.pt-D.pb)*(1-(s.v[i]-D.mn)/(D.mx-D.mn));d.setAttribute('cx',X);d.setAttribute('cy',Y)});
+  tip.innerHTML='<span class="mut">'+D.l[i]+'</span>'+D.s.map(function(s){return '<div style="color:'+s.c+'">'+s.n+': <b style="display:inline;color:var(--ink)">'+(D.u==='mi'?brl(s.v[i]):s.v[i])+'</b></div>'}).join('');
+  var px=X*b.width/D.W;tip.style.left=Math.max(0,Math.min(b.width-tip.offsetWidth,px+12))+'px';tip.style.top='6px';ch.classList.add('hv')}
+ ch.addEventListener('mousemove',at);ch.addEventListener('touchstart',at,{passive:true});ch.addEventListener('touchmove',at,{passive:true});ch.addEventListener('mouseleave',function(){ch.classList.remove('hv')})})}
+function ring(pct,label){var L=2*Math.PI*52;return '<svg class="ring" viewBox="0 0 124 124" style="--len:'+L.toFixed(0)+';--off:'+(L*(1-pct/100)).toFixed(0)+'" role="img" aria-label="'+pct+'% '+label+'"><circle class="bgc" cx="62" cy="62" r="52"/><circle class="fg" cx="62" cy="62" r="52"/><text x="62" y="60" text-anchor="middle" font-family="Nunito Sans" font-weight="900" font-size="25">'+pct+'%</text><text x="62" y="78" text-anchor="middle" fill="currentColor" style="fill:var(--mut)" font-family="JetBrains Mono" font-size="8.5">'+label+'</text></svg>'}
+function spark(vals){var mx=Math.max.apply(0,vals),mn=Math.min.apply(0,vals)-5,W=600,H=84;var d=vals.map(function(v,i){return(i?'L':'M')+(W*i/(vals.length-1)).toFixed(1)+' '+(6+(H-12)*(1-(v-mn)/(mx-mn))).toFixed(1)}).join(' ');return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="tendência"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B40" stop-opacity=".3"/><stop offset="1" stop-color="#FF3B40" stop-opacity="0"/></linearGradient></defs><path d="'+d+' L'+W+' '+H+' L0 '+H+'Z" fill="url(#sg)" class="ar1" style="opacity:.8"/><path class="l" d="'+d+'"/></svg>'}
+function flow(srcs,out,lbl){var h=Math.max(260,srcs.length*44+30),cy=h/2;var s='<svg class="flow" viewBox="0 0 720 '+h+'" role="img" aria-label="Fontes lidas viram risco em reais">';
+ srcs.forEach(function(x,i){var y=24+i*((h-48)/(srcs.length-1||1)),path='M150 '+y+' C 250 '+y+', 260 '+cy+', 330 '+cy;s+='<path class="fl" d="'+path+'"'+(x.on?'':' style="opacity:.25"')+'/><g class="nd'+(x.on?'':' off')+'"><rect x="10" y="'+(y-15)+'" width="140" height="30" rx="2"/><text x="24" y="'+(y+4)+'">'+x.n+(x.on?'':' · conectar')+'</text></g>'+(x.on?'<g class="moeda" style="offset-path:path(\''+path+'\');animation-delay:'+(-i*0.55)+'s"><circle r="6"/></g>':'')});
+ s+='<path class="fl" d="M430 '+cy+' L540 '+cy+'"/><g class="moeda" style="offset-path:path(\'M430 '+cy+' L540 '+cy+'\');animation-duration:1.6s"><circle r="6"/></g>';
+ s+='<g><rect class="core" x="330" y="'+(cy-40)+'" width="100" height="80"/><text x="380" y="'+(cy-4)+'" text-anchor="middle" style="font:600 14px Oxanium;fill:var(--ink)">CYBR</text><text x="380" y="'+(cy+16)+'" text-anchor="middle" style="font:600 14px Oxanium;fill:#FF3B40">360</text></g>';
+ s+='<text x="552" y="'+(cy-14)+'" style="font:500 10px JetBrains Mono;fill:var(--mut);letter-spacing:.08em">'+(lbl||'RISCO QUE SOBROU')+'</text><text class="out" x="552" y="'+(cy+18)+'">'+out+'</text></svg>';return s}
+
+/* ===================== CASCA ===================== */
+function topKpis(){var r=RL(),sc=r.escopo;var res=scopeRes(sc),d=r1(res-scopeLast(sc));var items=[];
+ items.push(['risco','Risco que sobrou'+(role==='analista'?' · Pix':role==='gerente'?' · unidade':''),'<span class="kres">'+brl(res)+'</span><em class="'+(d>0?'red':'okc')+'">'+(d>0?'↑':'↓')+brl(Math.abs(d)).replace('R$ ','')+'</em>','riscos']);
+ if(role==='analista'){var q=queue().filter(isOpen);items.push(['fila','Fila de hoje',q.length?q.length+' itens · '+brl(r1(sum(q.map(function(x){return x.v})))):'<span class="okc">zerada</span>','hoje'])}
+ if(role==='gerente'){items.push(['eq','Pedido 2027',ST.claimSent?'<span class="okc">enviado</span>':'<span class="pur">rascunho</span>','pedido'])}
+ if(role==='ciso'){var nd=allRisks().filter(function(x){return x.dec&&isOpen(x)&&!(x.id==='R-202'&&ST.approved)}).length;items.push(['dec','Decisões suas',nd?'<span class="red">'+nd+' paradas</span>':'<span class="okc">nenhuma</span>','painel']);items.push(['ret','Retorno','3,2×','painel'])}
+ if(role!=='admin'){var ns=NORMAS.filter(function(n){return n.areas.some(function(a){return sc.indexOf(a)>=0})&&n.st==='lacunas'}).sort(function(a,b){return a.cov-b.cov});items.push(['nor','Norma mais baixa',ns[0].n+' '+ns[0].cov+'%','normas'])}
+ var on=SOURCES.filter(function(s){return s.on}).length;items.push(['fon','Fontes lendo',on+' de '+SOURCES.length,role==='admin'?'fontes':'']);
+ return items.map(function(i){return '<div class="kp" data-k="'+i[0]+'"'+(i[3]?' data-go="'+i[3]+'" role="link" tabindex="0"':'')+'><small>'+i[1]+'</small><b>'+i[2]+'</b></div>'}).join('')}
+var MINI=!!LS.get('c360v3-mini');
+function navHTML(v,sheet){var r=RL(),cnt=queue().filter(isOpen).length,g='',out='';r.menu.forEach(function(m){if(m[3]!==g){g=m[3];out+='<div class="navg">'+g+'</div>'}
+  out+='<a href="#/'+role+'/'+m[0]+'" data-tip="'+m[1]+'"'+(v===m[0]?' class="on" aria-current="page"':'')+'>'+svgi(m[2])+'<span class="t">'+m[1]+'</span>'+(m[0]==='hoje'?'<span class="ct'+(cnt?'':' z')+'"'+(sheet?'':' id="navct"')+'>'+(cnt||'✓')+'</span>':'')+'</a>'});
+ return '<nav class="nav" aria-label="Menu de '+r.cargo+'">'+out+'</nav>'}
+function protoLinks(){return '<a href="#/boas-vindas">Primeiro acesso</a><a href="#/'+role+'/email">E-mail semanal</a><a href="#/'+role+'/whatsapp">Resumo no WhatsApp</a><a href="#/'+role+'/marca">Marca do produto</a><a href="#/'+role+'/mudou">O que mudou e por quê</a><a href="#" data-act="sim">Simular sinal novo</a><a href="#" data-act="reset">Reiniciar demonstração</a>'}
+function scopeHTML(){var r=RL();return '<div class="scope"><i></i>'+(role==='admin'?'Configura <b>a empresa</b>':'Números de <b>'+r.esc+'</b>')+'</div>'}
+function whoBtn(){var r=RL();return '<button class="who" data-act="menu" aria-haspopup="true" aria-label="'+r.nome+', '+r.cargo+'. Trocar de login">'+av(r.nome,role)+'<span class="tx"><b>'+r.nome+'</b><small>'+r.cargo+'</small></span><svg class="sw2" aria-hidden="true"><use href="#i-troca"/></svg></button>'}
+function loginsHTML(){return '<div class="mh">Entrar como</div>'+Object.keys(ROLES).map(function(k){var x=ROLES[k];return '<button data-login="'+k+'" class="'+(k===role?'on':'')+'">'+av(x.nome,k)+'<span><b>'+x.nome+'</b><small>'+x.cargo+' · '+x.esc+'</small></span><em>'+(k==='admin'?'':brl(scopeRes(x.escopo)))+'</em></button>'}).join('')+'<button data-act="sair"><span class="av" aria-hidden="true">↩</span><span><b>Tela de entrada</b><small>ver os quatro logins</small></span></button>'}
+function shell(id,view){var r=RL();var cnt=queue().filter(isOpen).length;
+ var tabs=r.menu.filter(function(m){return m[4]});
+ var tb=tabs.map(function(m){return '<a href="#/'+role+'/'+m[0]+'"'+(id===m[0]?' class="on" aria-current="page"':'')+'>'+svgi(m[2])+'<span class="t">'+m[1].split(' ')[0]+'</span>'+(m[0]==='hoje'&&cnt?'<span class="ct">'+cnt+'</span>':'')+'</a>'}).join('')+'<button data-act="mais" aria-haspopup="dialog"'+(tabs.some(function(m){return m[0]===id})?'':' class="on"')+'>'+svgi('i-mais')+'<span class="t">Mais</span></button>';
+ return '<div class="app'+(MINI?' recolhida':'')+'" id="app"><aside class="side" id="side">'+brand()+whoBtn()+scopeHTML()+navHTML(id)+
+ '<div class="foot"><details class="proto"><summary>Protótipo</summary>'+protoLinks()+'</details><div class="lc"><svg class="lg27 lgw" viewBox="40 20 3780 900" role="img" aria-label="Leadcomm"><use href="#lgw"/></svg><svg class="ico27" viewBox="0 0 64 64" role="img" aria-label="Leadcomm"><use href="#ico"/></svg><button class="collapse" data-act="mini" aria-label="'+(MINI?'Abrir':'Recolher')+' menu" title="'+(MINI?'Abrir':'Recolher')+' menu">'+svgi('i-col')+'</button></div></div></aside>'+
+ '<div style="min-width:0"><header class="top"><button class="search" data-act="pal" aria-label="Buscar">'+svgi('i-busca')+'<span>Buscar risco, ativo, norma ou tela</span><kbd>⌘K</kbd></button><div class="kpi-strip" id="kpis">'+topKpis()+'</div><div class="live"><span class="dot"></span>'+SOURCES.filter(function(x){return x.on}).length+' de '+SOURCES.length+' fontes · <span class="kago">há 12 s</span></div></header>'+
+ '<header class="mtop"><div class="r1">'+brand()+'<div class="sc2"><button class="ib" data-act="pal" aria-label="Buscar">'+svgi('i-busca')+'</button><button class="acc" data-act="conta" aria-label="'+r.nome+'. Trocar de login">'+av(r.nome,role)+'<small>'+(role==='admin'?'Configuração':r.esc)+'</small></button></div></div><div class="kpi-strip" id="kpis2">'+topKpis()+'</div></header>'+
+ '<main class="main" id="main"><div class="view rise" id="view">'+view+'</div></main></div>'+
+ '<nav class="tabbar" aria-label="Navegação principal">'+tb+'</nav></div>'}
+
+/* ===================== FILA ===================== */
+function queue(){return allRisks().filter(function(r){return r.r==='Marina Okada'&&!r.pj}).sort(function(a,b){return b.v-a.v})}
+function taskHTML(r,i){var done=!isOpen(r);return '<div class="task'+(done?' done':'')+'" data-risk="'+r.id+'" data-act="risk" data-id="'+r.id+'"><button class="ck" data-act="done" data-id="'+r.id+'" aria-label="Marcar como feito"><i><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></i></button><div><h3>'+r.t+'</h3><p>'+A[r.a].n+' · '+r.f+' · '+tagG(r.v)+(r.novo?' <span class="tag alto"><span class="dot r"></span>novo</span>':'')+'<span class="mono xs">'+r.id+'</span></p></div><div class="r"><span class="v">'+brl(r.v)+'</span><button class="btn sm" data-act="done" data-id="'+r.id+'">'+(done?'✓ feito':r.ac)+'</button></div></div>'}
+
+/* ===================== TELAS ===================== */
+var V={};
+// ---------- ANALISTA ----------
+V.hoje=function(){var sc=['pix'],res=scopeRes(sc),last=scopeLast(sc),q=queue(),open=q.filter(isOpen),done=q.length-open.length,emq=r1(sum(open.map(function(x){return x.v})));
+ return '<div class="grid g21"><div class="pn hero">'+radar()+'<p class="eyb">Risco que sobrou · Pix e Pagamentos</p><div class="big" id="hres">'+bn(res)+'</div><span id="hdelta">'+deltaTag(r1(res-last))+'</span>'+
+ '<p class="sent">Bom dia, Marina. '+(open.length?'A sua fila tem <b>'+open.length+' itens</b> e <b>'+brl(emq)+'</b> em jogo. Comece pelo primeiro: é onde um ataque custa mais.':'<b>Fila zerada.</b> Você tirou '+brl(r1(sum(q.map(function(x){return x.v}))))+' do risco hoje.')+'</p>'+
+ '<div class="trio"><div><small>Sem controles</small><b>'+brl(A.pix.ine)+'</b></div><div><small>Já reduzido</small><b class="okc">'+brl(r1(A.pix.ine-res))+'</b></div><div><small>Riscos abertos</small><b>'+areaN('pix')+'</b></div></div>'+
+ '<div class="row mt"><span class="link" data-act="calc" data-a="pix">ⓘ como calculamos este número</span></div></div>'+
+ '<div class="grid"><div class="pn"><p class="eyb">Seu dia</p><h2 class="mt" style="font-size:22px"><span id="donen">'+done+'</span> de '+q.length+' feitos</h2><div class="prog mt"><div class="pb"><i id="pbar" data-w="'+(done/q.length*100)+'%"></i></div><span id="pct">'+Math.round(done/q.length*100)+'%</span></div>'+
+ '<div class="streak" aria-label="Dias com a fila zerada"><i class="y">S</i><i class="y">T</i><i class="y">Q</i><i class="y">Q</i><i id="today" class="'+(open.length?'':'y')+'">S</i></div><p class="mut sm mt">4 dias seguidos com a fila zerada.</p></div>'+
+ '<div class="pn"><p class="eyb">Chegou desde ontem</p><ul class="tl">'+(ST.sim?'<li><b>R-107</b> login suspeito no parceiro de Pix<small>agora · Identidade</small></li>':'')+'<li><b>R-106</b> certificado vence em 20 dias<small>ontem 18:40 · Firewall</small></li><li><b>R-105</b> log do gateway parou de chegar<small>ontem 09:12 · Firewall</small></li></ul></div></div></div>'+
+ '<div class="head mt2"><div><p class="eyb">Fila de hoje</p><h2 class="mt">Do maior prejuízo para o menor.</h2></div><div class="chips"><button class="chip on">Minha fila <em>'+open.length+'</em></button><a class="chip" href="#/analista/riscos">Todos da área <em>'+areaN('pix')+'</em></a><a class="chip" href="#/analista/acoes">Em projeto <em>2</em></a></div></div>'+
+ '<div class="queue" id="queue">'+q.map(taskHTML).join('')+'</div><p class="mut xs mt">Clique no item para ver o detalhe e escolher o tratamento. A caixa marca como feito; o número de cima cai na hora, aqui e no painel da diretoria.</p>'};
+V.acoes=function(){var sc=RL().escopo;var l=allRisks().filter(function(r){return sc.indexOf(r.a)>=0&&r.pj});
+ return '<div class="head"><div><p class="eyb">Ações em andamento</p><h1 class="mt">O que já está sendo feito.</h1><p class="lead">Mitigações e projetos que tiram risco da sua área, com progresso e quanto cada um tira.</p></div></div>'+
+ '<div class="grid g2">'+l.map(function(r){var p=P[r.pj];return '<div class="pn hov" data-act="proj" data-id="'+p.id+'" style="cursor:pointer"><div class="ph"><span class="tag">'+p.id+'</span><span class="tag '+(p.st==='Em execução'?'ok':'medio')+'">'+p.st+'</span></div><h3>'+p.t+'</h3><p class="mut sm">Tira '+brl(r.v)+' do risco · custa '+brl(p.c)+'</p><div class="prog mt"><div class="pb"><i data-w="'+p.prog+'%"></i></div><span>'+p.prog+'%</span></div><p class="xs mut mt">Ligado a '+r.id+' · '+r.t+'</p></div>'}).join('')+'</div>'+
+ '<div class="pn mt2"><p class="eyb">Aceites com prazo</p><p class="sm mut mt">Nenhum aceite de risco aberto na sua área. Quando um risco for aceito, ele aparece aqui com responsável, prazo e o gatilho de reabertura.</p></div>'};
+V.ativos=function(){var sc=RL().escopo;var l=ASSETS.filter(function(x){return sc.indexOf(x[1])>=0});
+ return '<div class="head"><div><p class="eyb">Ativos</p><h1 class="mt">Onde o risco mora.</h1><p class="lead">Sistemas, bancos, APIs e servidores da área, com o risco em reais de cada um.</p></div><div class="chips"><button class="chip on">Todos</button><button class="chip">Públicos</button><button class="chip">TI paralela</button></div></div>'+assetTable(l)};
+function assetTable(l){return '<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Ativo</th><th class="hm">Área</th><th class="hm">Tipo</th><th class="hm">Público</th><th class="hm">Aprovado</th><th class="num">Risco</th></tr></thead><tbody>'+
+ l.map(function(x){var rs=allRisks().filter(function(r){return r.at===x[0]&&isOpen(r)}),v=r1(sum(rs.map(function(r){return r.v})));return '<tr class="cl" data-act="asset" data-id="'+x[0]+'"><td><b class="mono">'+x[0]+'</b>'+(x[5]?' <span class="tag medio">'+x[5]+'</span>':'')+'<span class="sub">'+rs.length+(rs.length===1?' risco aberto':' riscos abertos')+'</span></td><td class="hm">'+A[x[1]].n+'</td><td class="hm">'+x[2]+'</td><td class="hm">'+x[3]+'</td><td class="hm">'+x[4]+'</td><td class="num">'+(v?brl(v):'<span class="mut">sem risco listado</span>')+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+// ---------- LISTA DE RISCOS (todos os papéis) ----------
+var RF={q:'',g:'',a:'',tr:'',ord:'v',vis:'lista',st:'abertos'};
+V.riscos=function(){var sc=RL().escopo;var l=allRisks().filter(function(r){return sc.indexOf(r.a)>=0});
+ var st=RF.st;l=l.filter(function(r){return st==='abertos'?isOpen(r):!isOpen(r)});
+ if(RF.q)l=l.filter(function(r){return(r.t+r.id+r.at).toLowerCase().indexOf(RF.q.toLowerCase())>=0});
+ if(RF.g)l=l.filter(function(r){return grav(r.v)===RF.g});if(RF.a)l=l.filter(function(r){return r.a===RF.a});if(RF.tr)l=l.filter(function(r){return trOf(r)===RF.tr});
+ l.sort(RF.ord==='v'?function(a,b){return b.v-a.v}:RF.ord==='d'?function(a,b){return a.d-b.d}:function(a,b){return a.t.localeCompare(b.t)});
+ var cauda=sum(sc.map(function(i){return A[i].cauda.n})),caudav=r1(sum(sc.map(function(i){return A[i].cauda.v})));
+ var tit=role==='analista'?'Meus riscos':role==='gerente'?'Riscos de Operações Bancárias':'Todos os riscos';
+ var chips='<div class="chips"><button class="chip'+(st==='abertos'?' on':'')+'" data-rf="st" data-v="abertos">Abertos</button><button class="chip'+(st==='fechados'?' on':'')+'" data-rf="st" data-v="fechados">Fechados e descartados</button></div>';
+ var areaSel=sc.length>1?'<select class="inp" data-rf="a" aria-label="Área"><option value="">Todas as áreas</option>'+sc.map(function(i){return '<option value="'+i+'"'+(RF.a===i?' selected':'')+'>'+A[i].n+'</option>'}).join('')+'</select>':'';
+ var body=RF.vis==='lista'?'<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th class="s" data-rf="ord" data-v="t">Risco</th><th class="hm">Área</th><th>Gravidade</th><th class="hm">Tratamento</th><th class="hm">Responsável</th><th class="hm s" data-rf="ord" data-v="d">Aberto há</th><th class="num s" data-rf="ord" data-v="v">Prejuízo possível ↓</th></tr></thead><tbody>'+
+  l.map(function(r){return '<tr class="cl" data-act="risk" data-id="'+r.id+'"><td><b>'+r.t+'</b>'+(r.novo?' <span class="dot r"></span>':'')+'<span class="sub"><span class="mono">'+r.id+'</span> · '+r.at+' · próxima ação: '+r.ac+'</span></td><td class="hm">'+A[r.a].n+'</td><td>'+tagG(r.v)+'</td><td class="hm">'+trOf(r)+'</td><td class="hm">'+(r.r||'<span class="red">sem dono</span>')+'</td><td class="hm mono">'+r.d+' d</td><td class="num"><span class="mini"><i data-w="'+Math.min(100,r.v/10*100)+'%"></i></span> '+brl(r.v)+'</td></tr>'}).join('')+
+  (st==='abertos'?'<tr><td colspan="7" class="mut sm">+ '+cauda+' riscos menores somando '+brl(caudav)+' (abaixo de R$ 1 mi cada). <span class="link">ver todos</span></td></tr>':'')+'</tbody></table></div></div>'
+ :'<div class="grid g3">'+l.map(function(r){return '<div class="pn hov" data-act="risk" data-id="'+r.id+'" style="cursor:pointer"><div class="ph">'+tagG(r.v)+'<span class="mono xs mut">'+r.id+'</span></div><h3>'+r.t+'</h3><p class="mut sm">'+A[r.a].n+' · '+trOf(r)+'</p><div class="mid mt">'+brl(r.v)+'</div></div>'}).join('')+'</div>';
+ return '<div class="head"><div><p class="eyb">Riscos · '+RL().esc+'</p><h1 class="mt">'+tit+'.</h1><p class="lead">Risco, impacto e tratamento numa lista só, ordenada por reais. '+brl(scopeRes(sc))+' em '+scopeN(sc)+' riscos abertos.</p></div>'+chips+'</div>'+
+ '<div class="fbar"><input class="inp" data-rf="q" placeholder="Buscar por nome, código ou ativo" value="'+esc(RF.q)+'" aria-label="Buscar riscos">'+areaSel+
+ '<select class="inp" data-rf="g" aria-label="Gravidade"><option value="">Toda gravidade</option><option value="alto"'+(RF.g==='alto'?' selected':'')+'>Alto</option><option value="medio"'+(RF.g==='medio'?' selected':'')+'>Médio</option><option value="baixo"'+(RF.g==='baixo'?' selected':'')+'>Baixo</option></select>'+
+ '<select class="inp" data-rf="tr" aria-label="Tratamento"><option value="">Todo tratamento</option>'+['Mitigar','Transferir','Aceitar','Evitar'].map(function(t){return '<option'+(RF.tr===t?' selected':'')+'>'+t+'</option>'}).join('')+'</select><span class="sp"></span>'+
+ '<div class="seg" role="group" aria-label="Visualização"><button data-rf="vis" data-v="lista" class="'+(RF.vis==='lista'?'on':'')+'">Lista</button><button data-rf="vis" data-v="grade" class="'+(RF.vis==='grade'?'on':'')+'">Grade</button></div>'+(role!=='analista'?'<button class="btn gh sm" data-act="export" data-what="a lista de riscos">Exportar</button>':'')+'</div>'+body};
+// ---------- NORMAS ----------
+V.normas=function(){var sc=RL().escopo;var l=NORMAS.filter(function(n){return n.areas.some(function(a){return sc.indexOf(a)>=0})});var tab=RF.ntab||'normas';
+ var t1='<div class="grid g3">'+l.map(function(n){var c=n.st==='atestada'?'var(--ok)':n.cov<60?'var(--red)':'var(--amb)';return '<div class="pn hov" data-act="norma" data-id="'+n.id+'" style="cursor:pointer"><div class="ph"><p class="eyb">'+n.n+'</p>'+(n.st==='atestada'?'<span class="tag ok">atestada</span>':'<span class="tag medio">'+n.gaps+' lacunas</span>')+'</div><div class="mid">'+(n.st==='atestada'?'Atestada':'<span data-to="'+n.cov+'" data-d="0">'+n.cov+'</span>%')+'</div><div class="prog mt"><div class="pb"><i data-w="'+n.cov+'%" style="background:'+c+'"></i></div><span>'+(n.sem?sgn(n.sem)+Math.abs(n.sem)+' pts semana':'estável')+'</span></div><p class="xs mut mt">Última auditoria: '+n.aud+' · próxima: '+n.prox+'</p></div>'}).join('')+'</div>';
+ var t2='<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Norma</th><th class="hm">Auditor</th><th>Data</th><th>Resultado</th><th class="hm">Próxima</th></tr></thead><tbody>'+
+  [['PCI DSS 4.0','Auditoria externa A','11/08/2026','conforme','11/08/2027'],['Res. BCB 538','Auditoria externa A','23/07/2026','não conforme','22/07/2027'],['ISO 27001','Auditoria externa B','24/05/2026','conforme','24/05/2027'],['Res. CMN 5.274','Auditoria interna','18/12/2025','conforme','17/12/2026'],['LGPD','Auditoria externa C','17/11/2025','conforme','17/11/2026']].map(function(a){return '<tr><td><b>'+a[0]+'</b></td><td class="hm">'+a[1]+'</td><td class="mono">'+a[2]+'</td><td><span class="tag '+(a[3]==='conforme'?'ok':'alto')+'">'+a[3]+'</span></td><td class="hm mono">'+a[4]+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ return '<div class="head"><div><p class="eyb">Normas · '+RL().esc+'</p><h1 class="mt">O que a regra pede e o que falta.</h1><p class="lead">Só as normas que valem para '+(role==='ciso'?'a empresa':'a sua área')+'. Clique numa norma para ver como a cobertura é calculada e cada lacuna.</p></div>'+
+ (role==='ciso'?'<div class="seg"><button data-rf="ntab" data-v="normas" class="'+(tab==='normas'?'on':'')+'">Normas</button><button data-rf="ntab" data-v="aud" class="'+(tab==='aud'?'on':'')+'">Auditorias</button></div>':'')+'</div>'+(tab==='aud'&&role==='ciso'?t2:t1)};
+// ---------- GERENTE ----------
+V.semana=function(){var sc=['pix','car'],res=scopeRes(sc),last=scopeLast(sc),d=r1(res-last);var fac=last/HIST8[6];var h=HIST8.map(function(v){return r1(v*fac)});h.push(res);// histórico proporcional da unidade
+ var fech=23+ST.res.filter(function(i){return R[i]&&sc.indexOf(R[i].a)>=0}).length;
+ return '<div class="head"><div><p class="eyb">Semana de 14 a 18 de dezembro · Operações Bancárias</p><h1 class="mt">O risco '+(d<=0?'caiu '+brl(-d):'subiu '+brl(d))+' na semana.</h1><p class="lead">Pix puxou a queda. Cartões tem uma decisão parada há 12 dias. O relatório chega toda segunda às 8h no seu e-mail.</p></div><div class="row"><a class="btn gh sm" href="#/gerente/email">Ver o e-mail</a><button class="btn sm" data-act="export" data-what="o relatório semanal em PDF">Baixar PDF</button></div></div>'+
+ '<div class="grid g4"><div class="pn"><span class="lbl">Risco que sobrou</span><div class="mid mt">'+brl(res)+'</div><span class="delta mt">'+(d>0?'↑':'↓')+' '+brl(Math.abs(d))+'</span></div><div class="pn"><span class="lbl">Riscos fechados</span><div class="mid mt" data-to="'+fech+'" data-d="0">'+fech+'</div><span class="mut sm">9 novos</span></div><div class="pn"><span class="lbl">Fila da equipe zerada</span><div class="mid mt">4 de 5</div><span class="mut sm">dias</span></div><div class="pn"><span class="lbl">Sem dono</span><div class="mid mt red">0</div><span class="mut sm">na unidade</span></div></div>'+
+ '<div class="grid g21 mt"><div class="pn"><div class="ph"><p class="eyb">Risco que sobrou · 8 semanas</p><span class="mono xs mut">'+brl(h[0])+' → '+brl(res)+'</span></div>'+areaChart([{n:'Unidade',v:h,c:'#FF3B40',fill:1}],['S-7','S-6','S-5','S-4','S-3','S-2','S-1','Agora'],{h:190,min:Math.floor(Math.min.apply(0,h)/10)*10-10,max:Math.ceil(h[0]/10)*10,aria:'Risco da unidade nas últimas 8 semanas'})+'</div>'+
+ '<div class="pn"><p class="eyb">Por área</p><div class="areas mt">'+sc.map(function(i){var v=areaRes(i),dl=r1(v-areaLast(i));return '<div class="ar" data-act="goarea" data-a="'+i+'"><span>'+A[i].n+'</span><div class="bar"><i class="res" data-w="'+(v/A[i].ine*100)+'%"></i></div><em>'+brl(v).replace('R$ ','')+'</em></div><p class="xs '+(dl>0?'red':'okc')+'" style="margin:-4px 0 6px">'+(dl>0?'↑ ':'↓ ')+brl(Math.abs(dl))+' na semana</p>'}).join('')+'</div><div class="legend mt"><span><i style="background:var(--red)"></i>sobrou do total sem controles</span></div></div></div>'+
+ '<div class="grid g2 mt"><div class="pn"><p class="eyb">Caiu</p><h3 class="mt">Pix e Pagamentos · '+brl(Math.abs(r1(areaRes('pix')-areaLast('pix'))))+'</h3><p class="mut sm">Senhas fixas trocadas por cofre no serviço de Pix.</p></div><div class="pn"><p class="eyb" style="color:var(--redt)">Pede decisão</p><h3 class="mt">Cofre de senhas para administradores (PR-23)</h3><p class="mut sm">'+brl(P['PR-23'].c)+'. Tira '+brl(R['R-202'].v)+'. Parado com a CISO há 12 dias.</p><button class="btn sm mt" data-act="proj" data-id="PR-23">Ver o projeto</button></div></div>'};
+V.equipe=function(){var sc=['pix','car'];var ppl=['Marina Okada','Rafael Lima'];
+ return '<div class="head"><div><p class="eyb">Equipe · Operações Bancárias</p><h1 class="mt">Quem está com o quê.</h1><p class="lead">A fila de cada analista, em reais. O que não tem dono aparece primeiro.</p></div></div>'+
+ '<div class="grid g2">'+ppl.map(function(n){var l=allRisks().filter(function(r){return r.r===n&&!r.pj&&sc.indexOf(r.a)>=0});var op=l.filter(isOpen);var v=r1(sum(op.map(function(r){return r.v})));return '<div class="pn"><div class="row">'+av(n,'lg')+'<div><h3>'+n+'</h3><p class="mut sm">'+PEOPLE[n].cargo+' · '+(n==='Marina Okada'?'Pix':'Cartões')+'</p></div><span class="sp"></span><div style="text-align:right"><div class="mid" style="font-size:24px">'+brl(v)+'</div><span class="mut xs">'+op.length+' de '+l.length+' abertos</span></div></div><div class="prog mt"><div class="pb"><i data-w="'+((l.length-op.length)/l.length*100)+'%"></i></div><span>'+(l.length-op.length)+' feitos hoje</span></div><div class="queue">'+l.map(function(r){return '<div class="task'+(isOpen(r)?'':' done')+'" data-act="risk" data-id="'+r.id+'"><div><h3 style="font-size:14px">'+r.t+'</h3><p>'+tagG(r.v)+'<span class="mono xs">'+r.id+'</span></p></div><span class="v">'+brl(r.v)+'</span></div>'}).join('')+'</div></div>'}).join('')+'</div>'};
+V.pedido=function(){var sc=['pix','car'];var pj=PROJ.filter(function(p){return sc.indexOf(p.a)>=0});var tot=r2(sum(pj.map(function(p){return p.c})));var tira=r1(sum(pj.map(function(p){return R[p.risk].v})));var sent=ST.claimSent;
+ return '<div class="head"><div><p class="eyb">Orçamento 2027 · pedido da unidade</p><h1 class="mt">Seu pedido: '+brl(tot,2)+' para tirar '+brl(tira)+' do risco.</h1><p class="lead">Escolha os projetos, escreva o porquê e envie. A CISO junta os pedidos de todas as áreas e leva três opções para a diretoria.</p></div><span class="tag '+(sent?'ok':'medio')+'">'+(sent?'enviado':'rascunho')+' · prazo 15/01</span></div>'+
+ '<div class="grid g21"><div class="pn"><p class="eyb">Itens do pedido</p><div class="queue">'+pj.map(function(p){return '<div class="task" data-act="proj" data-id="'+p.id+'"><div><h3>'+p.t+'</h3><p><span class="tag">'+p.id+'</span><span class="tag '+(p.tier==='Obrigatório'?'alto':'medio')+'">'+p.tier+'</span>'+A[p.a].n+'</p></div><div class="r"><span class="v">'+brl(p.c,2)+'</span><span class="xs okc">tira '+brl(R[p.risk].v)+'</span></div></div>'}).join('')+'</div>'+
+ '<label class="lbl mt2" for="narr">Por que a unidade precisa disso</label><textarea id="narr" class="inp mt" style="width:100%;height:90px;padding:10px"'+(sent?' disabled':'')+'>Pix e cartões concentram o maior risco da empresa. Estes '+pj.length+' projetos tiram '+brl(tira)+' com '+brl(tot,2)+'.</textarea>'+
+ '<div class="row mt">'+(sent?'<span class="okc sm">✓ Enviado para a CISO. A edição reabre se ela devolver.</span>':'<button class="btn shine" data-act="claim">Enviar para a CISO <span class="seta">→</span></button><button class="btn gh" data-act="toast" data-t="Rascunho salvo">Salvar rascunho</button>')+'</div></div>'+
+ '<div class="pn"><p class="eyb">Retorno do pedido</p><div class="wf" style="grid-template-columns:1fr 1fr"><div><span class="vl">'+brl(tot,2)+'</span><div class="col" style="height:'+(tot/tira*100)+'%;background:var(--sky)"></div><span class="lb">custa</span></div><div><span class="vl okc">'+brl(tira)+'</span><div class="col" style="height:100%;background:var(--ok)"></div><span class="lb">tira do risco</span></div></div><p class="mut sm mt">Cada R$ 1 pedido tira R$ '+num(tira/tot,1)+' de risco.</p><ul class="tl mt"><li>Rascunho criado<small>29/09 · Paulo Reis</small></li>'+(sent?'<li>Enviado à CISO<small>agora</small></li>':'')+'</ul></div></div>'};
+V.relatorios=function(){var who=role==='ciso';
+ return '<div class="head"><div><p class="eyb">Relatórios</p><h1 class="mt">'+(who?'O que vai para o conselho.':'O que sai daqui, pronto.')+'</h1><p class="lead">Cada relatório pode ser baixado, agendado por e-mail ou resumido no WhatsApp. Os números são os mesmos do painel.</p></div></div>'+
+ '<div class="grid g3">'+[[who?'Pacote do conselho':'Relatório semanal',who?'Risco em reais, normas, orçamento e decisões. Slides e PDF.':'Risco da unidade, o que caiu, o que subiu e o que pede decisão.','Toda segunda, 8h','PDF e slides'],['Normas e auditorias','Cobertura por norma, lacunas e próximas auditorias.','Mensal','PDF'],['Riscos abertos','A lista completa, com valor, dono e tratamento.','Sob demanda','Planilha']].map(function(x,i){return '<div class="pn hov"><p class="eyb">'+x[2]+'</p><h3 class="mt">'+x[0]+'</h3><p class="mut sm mt">'+x[1]+'</p><div class="row mt"><button class="btn sm" data-act="export" data-what="'+x[0].toLowerCase()+' ('+x[3]+')">Baixar '+x[3]+'</button>'+(i===0?'<a class="btn gh sm" href="#/'+role+'/email">Ver e-mail</a>':'')+'</div></div>'}).join('')+'</div>'+
+ '<div class="pn mt"><div class="row"><span class="tg on" aria-hidden="true"><i></i></span><div><b>Envio automático ligado</b><p class="mut sm">Segunda, 8h, para '+(who?'Helena Duarte e diretoria (3)':'Paulo Reis e equipe (3)')+'.</p></div><span class="sp"></span><a class="btn gh sm" href="#/'+role+'/whatsapp">Resumo no WhatsApp</a></div></div>'};
+// ---------- CISO ----------
+var PER='12m';
+V.painel=function(){var res=scopeRes(ALL),ine=scopeIne(ALL),red=r1(ine-res),pct=Math.round(red/ine*100),d=r1(res-scopeLast(ALL));
+ var trat={Aceitar:TRAT_BASE.Aceitar,Transferir:TRAT_BASE.Transferir,Evitar:TRAT_BASE.Evitar};trat.Mitigar=r1(res-trat.Aceitar-trat.Transferir-trat.Evitar);var tc={Mitigar:'var(--red)',Aceitar:'var(--pur)',Transferir:'var(--sky)',Evitar:'#5B6168'};
+ var resM=MES12.res.slice();resM.push(res);var ineM=MES12.ine.slice();ineM.push(ine);var lab=MESES.slice();
+ if(PER==='tri'){resM=resM.slice(-4);ineM=ineM.slice(-4);lab=lab.slice(-4)}if(PER==='ano'){resM=resM.slice(0);ineM=ineM.slice(0)}
+ var decs=allRisks().filter(function(r){return r.dec&&isOpen(r)&&!(r.id==='R-202'&&ST.approved)});
+ var top=allRisks().filter(isOpen).sort(function(a,b){return b.v-a.v}).slice(0,5);var mx=Math.max.apply(0,AREAS.map(function(a){return a.ine}));
+ return '<div class="head"><div><p class="eyb">Painel · '+EMP+' · empresa inteira</p><h1 class="mt">Quanto risco sobrou, em reais.</h1></div><div class="seg" role="group" aria-label="Período"><button data-per="tri" class="'+(PER==='tri'?'on':'')+'">Trimestre</button><button data-per="12m" class="'+(PER==='12m'?'on':'')+'">12 meses</button><button data-per="ano" class="'+(PER==='ano'?'on':'')+'">Ano</button></div></div>'+
+ '<div class="grid g21"><div class="pn hero">'+radar()+'<div class="row" style="gap:22px;align-items:center">'+ring(pct,'JÁ REDUZIDO')+'<div style="min-width:0"><p class="eyb">Risco que sobrou</p><div class="big" id="cres">'+bn(res)+'</div>'+deltaTag(d)+'</div></div>'+
+ '<p class="sent">Sem nenhum controle, o prejuízo possível seria <b>'+brl(ine)+'</b>. O que já foi feito tirou <b>'+brl(red)+'</b>. O maior pedaço do que sobrou está em <b>'+AREAS.slice().sort(function(a,b){return areaRes(b.id)-areaRes(a.id)})[0].n+'</b>.</p><div class="row mt"><span class="link" data-act="calc" data-a="all">ⓘ como calculamos · a mesma régua todo mês</span></div></div>'+
+ '<div class="pn"><div class="ph"><p class="eyb">Decisões suas</p><span class="tag '+(decs.length?'alto':'ok')+'">'+decs.length+'</span></div><div class="queue">'+(decs.length?decs.map(function(r){var p=P[r.pj];return '<div class="task one" data-act="proj" data-id="'+p.id+'"><div><h3>'+(r.id==='R-601'?'Aceitar o risco da tesouraria até março':p.t)+'</h3><p>'+(r.id==='R-601'?brl(r.v)+' ficam no número até a troca do sistema.':'Custa '+brl(p.c)+'. Tira '+brl(r.v)+' do risco.')+'</p></div><div class="r" style="flex-direction:row;justify-content:space-between;align-items:center"><span class="tag ok">'+(r.id==='R-601'?'aceite com prazo':Math.round(r.v/p.c)+'× de retorno')+'</span><button class="btn sm" data-act="'+(r.id==='R-202'?'aprovar':'proj')+'" data-id="'+p.id+'">'+(r.id==='R-202'?'Aprovar':'Decidir')+'</button></div></div>'}).join(''):'<div class="empty">'+arrow('go')+'<b>Nada parado com você.</b></div>')+'</div></div></div>'+
+ '<div class="grid g12 mt"><div class="pn"><p class="eyb">De '+brl(ine)+' para '+brl(res)+'</p><div class="wf"><div><span class="vl">'+brl(ine)+'</span><div class="col" style="height:100%;background:var(--p3);box-shadow:inset 0 0 0 1px var(--line2)"></div><span class="lb">sem controles</span></div><div><span class="vl okc">−'+brl(red).replace('R$ ','')+'</span><div class="col" style="height:'+(red/ine*100)+'%;background:var(--ok);margin-bottom:'+(res/ine*100*1.0)+'%"></div><span class="lb">já reduzido</span></div><div><span class="vl red">'+brl(res)+'</span><div class="col" style="height:'+(res/ine*100)+'%;background:var(--red)"></div><span class="lb">sobrou</span></div></div></div>'+
+ '<div class="pn"><div class="ph"><p class="eyb">Evolução · sem controles × sobrou</p><div class="legend"><span><i style="background:var(--mut)"></i>sem controles</span><span><i style="background:var(--red)"></i>sobrou</span></div></div>'+areaChart([{n:'Sem controles',v:ineM,c:'#8A9098',dash:1},{n:'Sobrou',v:resM,c:'#FF3B40',fill:1}],lab,{h:200,min:150,max:330,aria:'Evolução do risco em 12 meses'})+'</div></div>'+
+ '<div class="grid g21 mt"><div class="pn"><div class="ph"><p class="eyb">Onde está o risco · clique para abrir</p><div class="legend"><span><i style="background:var(--red)"></i>sobrou</span><span><i style="background:color-mix(in srgb,var(--ok) 45%,transparent)"></i>já reduzido</span></div></div><div class="areas">'+AREAS.slice().sort(function(a,b){return areaRes(b.id)-areaRes(a.id)}).map(function(a){var v=areaRes(a.id);return '<div class="ar" data-act="goarea" data-a="'+a.id+'" title="'+UN[a.u]+'"><span>'+a.n+'</span><div class="bar"><i class="res" data-w="'+(v/mx*100)+'%"></i><i class="red" data-w="'+((a.ine-v)/mx*100)+'%"></i></div><em>'+brl(v).replace('R$ ','')+'</em></div>'}).join('')+'</div></div>'+
+ '<div class="grid"><div class="pn"><p class="eyb">Retorno do que foi investido</p><div class="mid mt" style="font-size:44px">3,2×</div><p class="mut sm">'+brl(INVEST.inv)+' investidos evitaram '+brl(INVEST.evit)+' de prejuízo possível no ano.</p></div><div class="pn"><p class="eyb">Nota do risco que sobrou</p><div class="grade mt"><span>A</span><span class="on">B</span><span>C</span><span>D</span><span>E</span></div><p class="mut xs mt">Nenhum risco severo ou extremo aberto.</p></div></div></div>'+
+ '<div class="grid g21 mt"><div class="grid" style="align-content:start;order:2"><div class="pn"><p class="eyb">Por tratamento</p><div class="stack mt">'+Object.keys(trat).map(function(k){return '<i data-w="'+(trat[k]/res*100)+'%" style="background:'+tc[k]+'" title="'+k+' '+brl(trat[k])+'"></i>'}).join('')+'</div><div class="grid g2 mt" style="gap:8px">'+Object.keys(trat).map(function(k){return '<div class="row sm"><i style="width:10px;height:10px;background:'+tc[k]+'"></i>'+k+'<span class="sp"></span><b class="mono">'+brl(trat[k])+'</b></div>'}).join('')+'</div></div>'+
+ '<div class="pn"><p class="eyb">Normas</p><div class="mid mt">'+Math.round(sum(NORMAS.map(function(n){return n.cov*n.req}))/sum(NORMAS.map(function(n){return n.req})))+'%</div><p class="mut sm">dos requisitos cobertos em '+NORMAS.length+' normas. '+NORMAS.filter(function(n){return n.cov<60}).length+' abaixo de 60%.</p><a class="link mt" href="#/ciso/normas">ver normas</a></div></div><div class="pn" style="order:1"><div class="ph"><p class="eyb">Os 5 maiores riscos</p><a class="link" href="#/ciso/riscos">ver todos</a></div><div class="tw"><table class="tbl plain"><tbody>'+top.map(function(r,i){return '<tr class="cl" data-act="risk" data-id="'+r.id+'"><td class="mono mut">0'+(i+1)+'</td><td><b>'+r.t+'</b><span class="sub">'+A[r.a].n+' · '+(r.r||'sem dono')+'</span></td><td class="num">'+brl(r.v)+'</td></tr>'}).join('')+'</tbody></table></div></div></div>'+
+ '<div class="grid g21 mt"><div class="pn"><p class="eyb">Riscos emergentes · comitê de riscos</p><div class="queue">'+EMERG.map(function(e){return '<div class="task" style="cursor:default"><div><h3 style="font-size:14px">'+e[0]+'</h3><p>'+e[1]+'</p></div><span class="tag">'+A[e[2]].n.split(' ')[0]+'</span></div>'}).join('')+'</div></div>'+
+ '<div class="grid" style="align-content:start"><div class="pn"><p class="eyb">Ponto cego</p><h3 class="mt">E-mail ainda não está conectado.</h3><p class="mut sm">O risco de phishing não entra no número.</p></div><div class="pn row"><div><p class="eyb">No seu celular</p><h3 class="mt">Toda segunda, este resumo chega no WhatsApp.</h3></div><span class="sp"></span><a class="btn gh sm" href="#/ciso/whatsapp">Ver a mensagem</a></div></div></div>'};
+var OSTEP='consolidar',FY='2027';
+V.orcamento=function(){var tiers={'Essencial':['Obrigatório'],'Recomendado':['Obrigatório','Recomendado'],'Completo':['Obrigatório','Recomendado','Desejável']};
+ var opts=Object.keys(tiers).map(function(k){var pj=PROJ.filter(function(p){return tiers[k].indexOf(p.tier)>=0});var c=r2(sum(pj.map(function(p){return p.c})));var t=r1(sum(pj.map(function(p){return R[p.risk].v})));return{k:k,pj:pj,c:c,t:t,sobra:r1(scopeRes(ALL)-t)}});
+ var steps=[['pedidos','Pedidos das áreas'],['consolidar','Consolidar'],['cenarios','Três opções'],['aprovar','Aprovar'],['acomp','Acompanhar']];var cur=FY==='2027'?(ST.approved?3:1):FY==='2026'?4:5;
+ var st='<div class="steps">'+steps.map(function(s,i){return '<button class="step'+(i<cur?' feito':i===cur?' agora':'')+(OSTEP===s[0]?' on':'')+'" data-ost="'+s[0]+'"><small>'+(i<cur?'✓ ':'')+(i+1)+(i===cur?' · agora':'')+'</small>'+s[1]+'</button>'}).join('')+'</div>';
+ var body='';
+ if(OSTEP==='pedidos'||OSTEP==='consolidar'){body='<div class="grid g4 mt">'+[['Pedido total',brl(r2(sum(PROJ.map(function(p){return p.c}))),2)],['Tira do risco',brl(r1(sum(PROJ.map(function(p){return R[p.risk].v}))))],['Pedidos enviados',Object.keys(CLAIMS).filter(function(k){return CLAIMS[k]==='enviado'||(k==='pix'&&ST.claimSent)}).length+' de 6'],['Sem responsável','0']].map(function(x){return '<div class="pn"><span class="lbl">'+x[0]+'</span><div class="mid mt" style="font-size:26px">'+x[1]+'</div></div>'}).join('')+'</div>'+
+  '<div class="grid g3 mt">'+AREAS.map(function(a){var pj=PROJ.filter(function(p){return p.a===a.id});var s=CLAIMS[a.id];var c=r2(sum(pj.map(function(p){return p.c})));return '<div class="pn hov"><div class="ph"><h3>'+a.n+'</h3><span class="tag '+(s==='enviado'?'ok':s==='devolvido'?'alto':'medio')+'">'+s+'</span></div><p class="mut sm">'+a.dono+' · '+pj.length+' projeto'+(pj.length>1?'s':'')+'</p><div class="mid mt" style="font-size:24px">'+brl(c,2)+'</div><p class="xs okc">tira '+brl(r1(sum(pj.map(function(p){return R[p.risk].v}))))+'</p><div class="row mt">'+(s==='enviado'?'<button class="btn xs" data-act="toast" data-t="Pedido de '+a.n+' juntado ao portfólio">Juntar</button><button class="btn gh xs" data-act="toast" data-t="Pedido devolvido para ajuste">Devolver</button>':'<button class="btn gh xs" data-act="toast" data-t="Lembrete enviado a '+a.dono+'">Lembrar</button>')+'</div></div>'}).join('')+'</div>'}
+ if(OSTEP==='cenarios'||OSTEP==='aprovar'){body='<div class="grid g3 mt">'+opts.map(function(o){return '<div class="pn opt'+(o.k==='Recomendado'?' rec':'')+(ST.opt===o.k?' sel':'')+'" data-opt="'+o.k+'"><div class="ph"><p class="eyb"'+(o.k==='Recomendado'?' style="color:var(--redt)"':'')+'>'+o.k+'</p>'+(o.k==='Recomendado'?'<span class="tag alto">recomendado</span>':'')+'</div><div class="mid">'+brl(o.c,2)+'</div><p class="sm">Tira <b>'+brl(o.t)+'</b>. Sobram '+brl(o.sobra)+'.</p><p class="xs mut">'+o.pj.length+' projetos · R$ '+num(o.t/o.c,1)+' tirados por real</p><div class="stack mt">'+o.pj.map(function(p){return '<i data-w="'+(p.c/opts[2].c*100)+'%" style="background:'+(p.tier==='Obrigatório'?'var(--red)':p.tier==='Recomendado'?'var(--pur)':'var(--sky)')+'" title="'+p.t+'"></i>'}).join('')+'</div><p class="xs mut mt">Fica de fora: '+(PROJ.length-o.pj.length?brl(r1(sum(PROJ.filter(function(p){return o.pj.indexOf(p)<0}).map(function(p){return R[p.risk].v}))))+' de risco aceito, com nome e valor':'nada')+'.</p></div>'}).join('')+'</div>'+
+  (OSTEP==='aprovar'?'<div class="pn mt row"><div><b>Opção escolhida: '+ST.opt+'</b><p class="mut sm">A decisão fica registrada com a data, quem aprovou e o risco aceito.</p></div><span class="sp"></span>'+(ST.approved?'<span class="tag ok">aprovado</span>':'<button class="btn shine" data-act="aprovaropt">Aprovar '+ST.opt+' <span class="seta">→</span></button><button class="btn gh" data-act="toast" data-t="Opção devolvida com nota">Devolver</button>')+'</div>':'<p class="mut sm mt">Clique numa opção para escolher. A aprovação fica na etapa 4.</p>')}
+ if(OSTEP==='acomp'){var ex=PROJ.filter(function(p){return p.st==='Em execução'});body=FY==='2027'&&!ST.approved?'<div class="pn mt"><div class="empty">'+arrow('go')+'<h3>O acompanhamento começa depois da aprovação.</h3><p class="mut sm">Quando o orçamento de 2027 for aprovado, aqui aparece o orçado × realizado de cada projeto e quanto risco ele já tirou.</p><button class="btn sm" data-ost="aprovar">Ir para a aprovação</button><button class="btn gh sm" data-act="fy" data-v="2026">Ver o acompanhamento de 2026</button></div></div>':
+  '<div class="pn mt"><p class="eyb">Orçado × realizado · '+FY+'</p><div class="tw"><table class="tbl mt"><thead><tr><th>Projeto</th><th class="num">Orçado</th><th class="num hm">Gasto</th><th>Andamento</th><th class="num">Risco tirado</th></tr></thead><tbody>'+ex.map(function(p){return '<tr class="cl" data-act="proj" data-id="'+p.id+'"><td><b>'+p.t+'</b><span class="sub">'+p.id+' · '+A[p.a].n+'</span></td><td class="num">'+brl(p.c,2)+'</td><td class="num hm">'+brl(r1(p.c*p.prog/100*1.04),2)+'</td><td><div class="prog"><div class="pb"><i data-w="'+p.prog+'%"></i></div><span>'+p.prog+'%</span></div></td><td class="num okc">'+brl(r1(R[p.risk].v*p.prog/100))+'</td></tr>'}).join('')+'</tbody></table></div></div>'}
+ return '<div class="head"><div><p class="eyb">Orçamento · ciclo '+FY+'</p><h1 class="mt">Um processo, cinco etapas.</h1><p class="lead">As áreas pedem, você junta, a diretoria escolhe uma de três opções e todo mundo acompanha. O que fica de fora vira risco aceito, com nome e valor.</p></div><div class="seg">'+['2025','2026','2027'].map(function(y){return '<button data-act="fy" data-v="'+y+'" class="'+(FY===y?'on':'')+'">'+y+(y==='2026'?' · ativo':y==='2025'?' · fechado':'')+'</button>'}).join('')+'</div></div>'+st+body};
+V.projetos=function(){var sc=RL().escopo;var l=PROJ.filter(function(p){return sc.indexOf(p.a)>=0});
+ return '<div class="head"><div><p class="eyb">Projetos</p><h1 class="mt">O que cada real compra de proteção.</h1><p class="lead">Catálogo de projetos com custo, quanto tiram do risco e em que pé estão.</p></div><div class="chips"><button class="chip on">Todos <em>'+l.length+'</em></button><button class="chip">Em execução</button><button class="chip">Propostos</button></div></div>'+
+ '<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Projeto</th><th class="hm">Área</th><th class="hm">Prioridade</th><th>Situação</th><th class="num">Custo</th><th class="num">Tira do risco</th></tr></thead><tbody>'+l.map(function(p){return '<tr class="cl" data-act="proj" data-id="'+p.id+'"><td><b>'+p.t+'</b><span class="sub mono">'+p.id+'</span></td><td class="hm">'+A[p.a].n+'</td><td class="hm"><span class="tag '+(p.tier==='Obrigatório'?'alto':p.tier==='Recomendado'?'medio':'baixo')+'">'+p.tier+'</span></td><td><span class="tag '+(p.st==='Em execução'?'ok':'')+'">'+(p.id==='PR-23'&&ST.approved?'Aprovado':p.st)+'</span></td><td class="num">'+brl(p.c,2)+'</td><td class="num okc">'+brl(R[p.risk].v)+'</td></tr>'}).join('')+'</tbody></table></div></div>'};
+// ---------- ADMIN ----------
+V.fontes=function(){var keys=ST.keys;
+ return '<div class="head"><div><p class="eyb">Fontes e chaves</p><h1 class="mt">De onde vem o número.</h1><p class="lead">O CYBR360 lê o que as ferramentas da empresa já registram. Fonte que falta vira ponto cego.</p></div><button class="btn" data-act="toast" data-t="Assistente de conexão aberto">Conectar fonte</button></div>'+
+ '<div class="pn">'+flow(SOURCES,brl(scopeRes(ALL)))+'</div>'+
+ '<div class="grid g3 mt">'+SOURCES.map(function(s){return '<div class="pn hov"><div class="row"><span class="av" style="border-radius:0">'+svgi(s.ic).replace('<svg','<svg style="width:16px;height:16px;stroke:var(--skyt);fill:none;stroke-width:1.7"')+'</span><div><h3>'+s.n+'</h3><p class="xs mut">'+s.d+'</p></div><span class="sp"></span>'+(s.on?'<span class="tag ok"><span class="dot"></span>lendo</span>':'<span class="tag medio">desligada</span>')+'</div><p class="sm mt">'+(s.on?s.ev+' · última leitura há 12 s':'Conecte para incluir o risco de phishing no número.')+'</p></div>'}).join('')+'</div>'+
+ '<div class="pn mt2"><div class="ph"><div><p class="eyb">Chaves de API</p><p class="mut sm">Para sistemas da empresa mandarem dados ao CYBR360.</p></div>'+(keys?'<button class="btn sm" data-act="key">Nova chave</button>':'')+'</div>'+(keys?'<div class="tw"><table class="tbl"><thead><tr><th>Nome</th><th>Chave</th><th class="hm">Criada</th><th>Uso</th></tr></thead><tbody>'+Array.apply(null,Array(keys)).map(function(_,i){return '<tr><td><b>Integração '+(i+1)+'</b></td><td class="mono">c360_demo_••••'+(4821+i*37)+'</td><td class="hm mono">22/12/2026</td><td><span class="tag ok">sem uso ainda</span></td></tr>'}).join('')+'</tbody></table></div>':
+ '<div class="empty">'+arrow('go')+'<h3>Nenhuma chave ainda.</h3><p class="mut sm" style="max-width:46ch">Crie uma chave quando um sistema interno precisar mandar riscos direto para o CYBR360. A chave aparece uma vez só.</p><button class="btn" data-act="key">Criar a primeira chave</button></div>')+'</div>'};
+V.estrutura=function(){var tab=RF.etab||'areas';
+ var t={areas:'<div class="tw"><table class="tbl"><thead><tr><th>Área</th><th class="hm">Unidade</th><th class="hm">Responsável</th><th class="hm">Maturidade</th><th class="num">Exposição calibrada</th><th class="num">Sobrou</th></tr></thead><tbody>'+AREAS.map(function(a){return '<tr class="cl" data-act="calc" data-a="'+a.id+'"><td><b>'+a.n+'</b></td><td class="hm">'+UN[a.u]+'</td><td class="hm">'+a.dono+'</td><td class="hm">'+a.cmm+' de 5</td><td class="num">'+brl(a.ine)+'</td><td class="num">'+brl(areaRes(a.id))+'</td></tr>'}).join('')+'</tbody></table></div>',
+ unidades:'<div class="grid g3">'+Object.keys(UN).map(function(u){var ids=AREAS.filter(function(a){return a.u===u}).map(function(a){return a.id});return '<div class="pn"><h3>'+UN[u]+'</h3><p class="mut sm">'+ids.map(function(i){return A[i].n}).join(', ')+'</p><div class="mid mt" style="font-size:24px">'+brl(scopeRes(ids))+'</div></div>'}).join('')+'</div>',
+ ativos:''};
+ return '<div class="head"><div><p class="eyb">Estrutura e ativos</p><h1 class="mt">Como a empresa está desenhada.</h1><p class="lead">Unidades, áreas e ativos. É daqui que sai a separação do risco por área.</p></div><div class="row"><div class="seg">'+[['unidades','Unidades'],['areas','Áreas'],['ativos','Ativos']].map(function(x){return '<button data-rf="etab" data-v="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn sm" data-act="toast" data-t="Formulário de cadastro aberto">Adicionar</button></div></div>'+(tab==='ativos'?assetTable(ASSETS):'<div class="pn" style="padding:'+(tab==='areas'?'6px 12px':'20px')+'">'+t[tab]+'</div>')};
+V.modelo=function(){var sel=RF.marea||'pix',a=A[sel],k=[['ind','Parada do serviço'],['vaz','Vazamento ou roubo de dados'],['reg','Multa e sanção'],['resp','Resposta e recuperação'],['marca','Clientes e marca']];var tot=r1(sum(k.map(function(x){return a.cef[x[0]]})));
+ return '<div class="head"><div><p class="eyb">Modelo de exposição</p><h1 class="mt">Quanto cada área pode perder.</h1><p class="lead">A exposição calibrada de cada área soma cinco tipos de perda. É a base do número em reais. Exemplo ilustrativo: a fórmula final vem do produto.</p></div><select class="inp" data-rf="marea" aria-label="Área">'+AREAS.map(function(x){return '<option value="'+x.id+'"'+(x.id===sel?' selected':'')+'>'+x.n+'</option>'}).join('')+'</select></div>'+
+ '<div class="grid g12"><div class="pn"><p class="eyb">'+a.n+'</p><div class="mid mt">'+brl(tot)+'</div><p class="mut sm">exposição calibrada, sem controles</p><div class="stack mt" style="height:22px">'+k.map(function(x,i){return '<i data-w="'+(a.cef[x[0]]/tot*100)+'%" style="background:'+['var(--red)','var(--pur)','var(--sky)','#8A9098','#3A4048'][i]+'" title="'+x[1]+'"></i>'}).join('')+'</div></div>'+
+ '<div class="pn"><div class="calc">'+k.map(function(x,i){return '<div><span><i style="display:inline-block;width:10px;height:10px;margin-right:8px;background:'+['var(--red)','var(--pur)','var(--sky)','#8A9098','#3A4048'][i]+'"></i>'+x[1]+'</span><b>'+brl(a.cef[x[0]])+'</b></div>'}).join('')+'<div style="background:var(--p2)"><span><b style="font-family:var(--sans)">Total</b></span><b>'+brl(tot)+'</b></div></div><button class="btn gh sm mt" data-act="toast" data-t="Edição da calibragem aberta (só administrador)">Ajustar calibragem</button></div></div>'};
+V.pessoas=function(){var tab=RF.ptab||'usuarios';var perms=[['Ver risco da própria área','s','s','s','s','s'],['Ver risco da unidade','n','s','s','s','s'],['Ver a empresa inteira','n','n','s','s','s'],['Tratar e fechar risco','s','s','s','n','n'],['Fazer pedido de orçamento','n','s','s','n','n'],['Aprovar orçamento','n','n','s','n','n'],['Configurar fontes e chaves','n','n','n','n','s'],['Gerir pessoas e perfis','n','n','n','n','s']];
+ return '<div class="head"><div><p class="eyb">Pessoas e perfis</p><h1 class="mt">Cada pessoa vê o que é dela.</h1><p class="lead">Cinco perfis. O perfil define o menu, os números e o que a pessoa pode fazer.</p></div><div class="row"><div class="seg"><button data-rf="ptab" data-v="usuarios" class="'+(tab==='usuarios'?'on':'')+'">Pessoas</button><button data-rf="ptab" data-v="perfis" class="'+(tab==='perfis'?'on':'')+'">Perfis</button></div><button class="btn sm" data-act="toast" data-t="Convite pronto para enviar">Convidar pessoa</button></div></div>'+
+ (tab==='usuarios'?'<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Pessoa</th><th>Perfil</th><th class="hm">Escopo</th><th class="hm">Último acesso</th><th>Situação</th></tr></thead><tbody>'+Object.keys(PEOPLE).map(function(n,i){var p=PEOPLE[n];var esc={'Marina Okada':'Pix e Pagamentos','Rafael Lima':'Cartões','Paulo Reis':'Operações Bancárias','Luiza Prado':'Canais Digitais','Tiago Moura':'Corporativo','Helena Duarte':'Empresa','Bruno Teles':'Configuração','Carla Nunes':'Empresa (leitura)'}[n];return '<tr><td><div class="row">'+av(n)+'<b>'+n+'</b></div></td><td>'+p.perfil+'</td><td class="hm">'+esc+'</td><td class="hm mono">'+['hoje 08:12','hoje 07:58','ontem','hoje 09:30','há 3 dias','hoje 08:00','hoje 10:02','há 2 semanas'][i]+'</td><td><span class="tag ok">ativa</span></td></tr>'}).join('')+'</tbody></table></div></div>':
+ '<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl perm"><thead><tr><th>Permissão</th><th>Analista</th><th>Gerente</th><th>CISO</th><th>Auditoria</th><th>Admin</th></tr></thead><tbody>'+perms.map(function(r){return '<tr><td>'+r[0]+'</td>'+r.slice(1).map(function(x){return '<td class="'+(x==='s'?'yes':'no')+'">'+(x==='s'?'✓':'·')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>')};
+V.catalogo=function(){var tab=RF.ctab||'normas';
+ return '<div class="head"><div><p class="eyb">Catálogo de normas</p><h1 class="mt">Quais normas valem para a empresa.</h1><p class="lead">Ligue as normas aplicáveis. O mapeamento para controles é atualizado pelo catálogo; quem usa o dia a dia não precisa ver esta tela.</p></div><div class="row"><div class="seg">'+[['normas','Normas'],['mapa','Mapeamentos'],['aud','Auditorias']].map(function(x){return '<button data-rf="ctab" data-v="'+x[0]+'" class="'+(tab===x[0]?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><button class="btn sm" data-act="catalogo">Atualizar catálogo</button></div></div>'+
+ (tab==='normas'?'<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Norma</th><th class="hm">Origem</th><th class="num">Requisitos</th><th>Vale para a empresa</th></tr></thead><tbody>'+NORMAS.concat([{n:'COBIT 2019',req:230,off:1},{n:'NIST CSF 2.0',req:134,off:1},{n:'CIS Controls 8.1',req:189,off:1}]).map(function(n){return '<tr><td><b>'+n.n+'</b></td><td class="hm">'+(n.off?'catálogo':'manual')+'</td><td class="num">'+n.req+'</td><td><button class="tg'+(n.off?'':' on')+'" data-act="tg" aria-pressed="'+(n.off?'false':'true')+'" aria-label="'+n.n+' vale para a empresa"><i></i></button></td></tr>'}).join('')+'</tbody></table></div></div>':
+ tab==='mapa'?'<div class="pn"><div class="row"><span class="tag ok">247 de 254 documentos conferidos</span><span class="tag medio">1 com falha na origem</span><span class="mono xs mut">última atualização 05/09/2026 · 35 min</span></div><div class="tw mt"><table class="tbl"><thead><tr><th>Norma</th><th>Requisito</th><th>Controle</th><th class="hm">Força</th></tr></thead><tbody>'+[['Res. BCB 538','3A.I.d','IAC-25 Encerramento de sessão','Funcional'],['Res. BCB 538','3.par12','IAC-10 Gestão de autenticadores','Interseção'],['LGPD','46','DCH-02 Classificação de dados','Subconjunto'],['Open Finance','IN305.CONSENT','IAC-15 Gestão de contas','Funcional']].map(function(r){return '<tr><td>'+r[0]+'</td><td class="mono">'+r[1]+'</td><td>'+r[2]+'</td><td class="hm">'+r[3]+'</td></tr>'}).join('')+'</tbody></table></div><p class="mut xs mt">Histórico de atualizações: 7 execuções, 2 com falha parcial. <span class="link">ver relatório</span></p></div>':
+ '<div class="pn"><div class="empty">'+arrow('go')+'<h3>Registre a próxima auditoria.</h3><p class="mut sm">5 auditorias registradas. Registrar a próxima faz o lembrete chegar para a CISO 30 dias antes.</p><button class="btn sm" data-act="toast" data-t="Formulário de auditoria aberto">Registrar auditoria</button></div></div>')};
+V.importar=function(){return '<div class="head"><div><p class="eyb">Importar riscos</p><h1 class="mt">Traga riscos de uma planilha.</h1><p class="lead">Para riscos que não vêm de nenhuma fonte conectada. Baixe o modelo, preencha e solte aqui. A gente confere antes de gravar.</p></div><button class="btn gh" data-act="export" data-what="o modelo de planilha">Baixar o modelo</button></div>'+
+ '<div class="grid g12"><div class="pn"><p class="eyb">O modelo tem 5 colunas</p><div class="calc mt">'+[['Título','obrigatório'],['Controle','código do catálogo'],['Ativo','nome cadastrado'],['Probabilidade','quase certo a remota'],['CVE','opcional']].map(function(x){return '<div><span>'+x[0]+'</span><b class="mut" style="font-family:var(--sans);font-weight:600">'+x[1]+'</b></div>'}).join('')+'</div></div>'+
+ '<div class="pn"><div class="drop" data-act="drop" id="drop"><div class="eic" style="margin:0 auto 10px;width:56px;height:56px;display:grid;place-items:center;background:var(--p2)">'+svgi('i-imp').replace('<svg','<svg style="width:26px;height:26px;stroke:var(--skyt);fill:none;stroke-width:1.6"')+'</div><b>Solte a planilha aqui</b><p class="mut sm">ou clique para escolher · CSV</p></div><div id="dropres"></div></div></div>'};
+V.parametros=function(){var f=[['Endereço externo dos riscos','https://exemplo.local/{id}','Para onde o link de cada risco leva.'],['Máximo de controles por alerta','3','Quantos controles do catálogo ligar a cada alerta.'],['Semelhança para juntar alertas','0,7','De 0 a 1. Acima disso, dois alertas viram um risco só.'],['Janela para duplicados','2.880 min','Alerta igual dentro da janela não abre risco novo.'],['Riscos que entram na nota','25','Quantos riscos maiores formam a nota A a E.'],['Semana crítica a partir de','10 riscos','Quantos riscos novos na semana acendem o alerta.']];
+ return '<div class="head"><div><p class="eyb">Parâmetros</p><h1 class="mt">Os ajustes finos.</h1><p class="lead">Cada campo diz o que muda. Alterar estes valores muda o número de todo mundo; fica registrado no histórico.</p></div></div>'+
+ '<div class="grid g2">'+f.map(function(x){return '<div class="pn"><label class="lbl">'+x[0]+'</label><input class="inp mt" style="width:100%" value="'+x[1]+'" aria-label="'+x[0]+'"><p class="xs mut mt">'+x[2]+'</p></div>'}).join('')+'</div><div class="row mt"><button class="btn" data-act="toast" data-t="Parâmetros salvos e registrados no histórico">Salvar</button></div>'};
+V.historico=function(){var ev=[['hoje 10:02','Bruno Teles','Criou chave de API','Integração 1'],['hoje 09:31','Paulo Reis','Enviou pedido de orçamento','Operações Bancárias'],['hoje 08:20','Marina Okada','Fechou risco','R-106 · certificado renovado'],['ontem 18:40','Sistema','Abriu risco','R-106 · fonte Firewall'],['ontem 16:05','Helena Duarte','Aceitou risco com prazo','R-601 até 31/03'],['20/12 11:12','Bruno Teles','Alterou parâmetro','Semelhança 0,6 → 0,7'],['05/09 15:42','Sistema','Atualizou catálogo','247 documentos']];
+ return '<div class="head"><div><p class="eyb">Histórico</p><h1 class="mt">Quem mudou o quê.</h1><p class="lead">Todo evento em português, com antes e depois. Para auditoria interna e para o administrador.</p></div><button class="btn gh sm" data-act="export" data-what="o histórico em planilha">Exportar</button></div>'+
+ '<div class="pn" style="padding:6px 12px"><div class="tw"><table class="tbl"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th class="hm">Detalhe</th></tr></thead><tbody>'+ev.map(function(e){return '<tr class="cl" data-act="toast" data-t="Antes e depois: '+esc(e[3])+'"><td class="mono">'+e[0]+'</td><td>'+e[1]+'</td><td><b>'+e[2]+'</b></td><td class="hm mut">'+e[3]+'</td></tr>'}).join('')+'</tbody></table></div></div>'};
+// ---------- COMUNS ----------
+V.email=function(){var g=role==='gerente'||role==='analista',sc=g?['pix','car']:ALL,res=scopeRes(sc),d=r1(res-scopeLast(sc));var to=g?'Paulo Reis':'Helena Duarte';var top=allRisks().filter(function(r){return sc.indexOf(r.a)>=0&&isOpen(r)}).sort(function(a,b){return b.v-a.v})[0];
+ return '<p class="eyb">E-mail do relatório semanal</p><h1 class="mt" style="margin-bottom:20px">O relatório vai até '+(g?'o gerente':'a CISO')+'.</h1><div class="mailwrap"><div class="mailmeta"><span>De: CYBR360 &lt;relatorio@cybr360&gt;</span><span>Para: '+to+'</span><span>Assunto: <b>Risco '+(d<=0?'caiu ':'subiu ')+brl(Math.abs(d))+' na semana · 1 decisão parada</b></span></div><div class="mail"><div class="mh"><span style="display:flex;align-items:center;gap:10px"><svg width="28" height="28" viewBox="0 0 64 64"><use href="#cyA"/></svg><b style="font:600 18px var(--brand)">CYBR<span style="color:#FF3B40">360</span></b></span><span style="font:500 11px var(--mono);opacity:.75">14 A 18/12</span></div><div class="mb"><p style="font:600 11px var(--mono);letter-spacing:.08em;color:#0F769F">RISCO QUE SOBROU · '+(g?'OPERAÇÕES BANCÁRIAS':'EMPRESA')+'</p><div class="mnum">'+brl(res)+'</div><p style="color:#0F769F;font:600 13px var(--mono)">'+(d<=0?'↓ ':'↑ ')+brl(Math.abs(d))+' na semana</p><p style="margin-top:14px">Bom dia, '+to.split(' ')[0]+'. '+(g?'Pix puxou a queda. O cofre de senhas de Cartões está esperando decisão há 12 dias.':'Pix puxou a queda. A Central de Atendimento subiu com um fornecedor novo. O cofre de senhas espera a sua decisão.')+'</p><div style="margin-top:12px"><div class="tr"><span>Riscos abertos</span><b>'+scopeN(sc)+'</b></div><div class="tr"><span>Maior risco</span><b>'+top.id+' · '+brl(top.v)+'</b></div><div class="tr"><span>Retorno do investido</span><b>3,2×</b></div></div><a class="mbtn" href="#/'+role+'/'+(g?'semana':'painel')+'">Abrir no CYBR360</a><p style="margin-top:10px;font-size:13px;color:#5B6168">O PDF está anexado, pronto para a reunião.</p></div><div class="mf">Você recebe porque tem perfil de '+(g?'gerente':'CISO')+' na '+EMP+'. Mude dia ou pessoas em Relatórios.</div></div></div>'};
+V.whatsapp=function(){var res=scopeRes(ALL),d=r1(res-scopeLast(ALL));var top=AREAS.slice().sort(function(a,b){return areaRes(b.id)-areaRes(a.id)})[0];
+ return '<div class="grid g2" style="align-items:center"><div><span class="concept">CONCEITO · A INTEGRAÇÃO VEM DEPOIS</span><h1 class="mt2">A CISO não precisa entrar para saber.</h1><p class="lead">Três linhas na segunda de manhã: o número, o maior risco e a decisão que é dela. Os valores são os mesmos do painel.</p><div class="pn mt2" style="max-width:460px"><p class="eyb">Regras da mensagem</p><ul style="margin:10px 0 0 18px;color:var(--soft);font-size:14.5px;display:grid;gap:6px"><li>Só número e decisão. Nenhum dado técnico.</li><li>Uma por semana. Alerta só se o risco subir mais de 10%.</li><li>A pessoa escolhe receber e sai com uma palavra.</li></ul></div></div>'+
+ '<div class="phone"><div class="ph-top"><span class="av" style="background:#050506"><svg width="24" height="24" viewBox="0 0 64 64"><use href="#cyA"/></svg></span><div><b>CYBR360</b><small>conta comercial</small></div></div><div class="chat"><span class="day">SEGUNDA</span><div class="bub">Bom dia, Helena. Resumo da semana:<div class="card"><b>Risco que sobrou: '+brl(res)+'</b><br>'+(d<=0?'↓ ':'↑ ')+brl(Math.abs(d))+' na semana</div>Maior risco: '+top.n+', '+brl(areaRes(top.id))+'.<time>08:00</time></div><div class="bub">1 decisão sua: cofre de senhas para administradores. Custa '+brl(P['PR-23'].c)+' e tira '+brl(R['R-202'].v)+' do risco.<br><a href="#/ciso/painel">abrir o painel</a><time>08:00</time></div><div class="bub me">Aprovo. Paulo, pode seguir.<time>08:14</time></div><div class="bub">Registrado. A decisão foi para o orçamento e o Paulo foi avisado.<time>08:14</time></div><div class="typing"><i></i><i></i><i></i></div></div></div></div>'};
+V.marca=function(){var AP2=[
+ ['Logo Proposta 27','Leadcomm com a seta em três camadas, a 120 px ou mais (tamanho mínimo do manual).','Pé da barra lateral, tela de entrada e primeiro acesso ("CYBR360 por Leadcomm"). Com a lateral recolhida vira o símbolo.'],
+ ['Nome do produto','CYBR360 na letra do logo, com o 360 em vermelho, ao lado do símbolo A.','Topo da lateral, topo do celular, e-mail, WhatsApp.'],
+ ['Fundo e blocos','Preto #050506 no fundo, grafite #0B0D10 nos painéis, branco gelo #F4F6F8 no texto. Só escuro.','Todas as telas.'],
+ ['Vermelho é risco e ação','#FF3B40 só no risco que sobrou, no que é alto e no botão principal (um por bloco). Botão em #E3262C para o texto branco passar de 4,5:1.','Barras do risco, etiqueta "alto", botões principais, item ativo do menu, aba ativa.'],
+ ['Azul é proteção e dado','#6CC5F0 no que já foi reduzido, no que caiu, nos rótulos técnicos e nos gráficos.','Anel "já reduzido", parte listrada das barras, queda da semana, progresso, nota, fontes lendo.'],
+ ['Roxo é análise e simulação','#9A86F0 no que está em análise, em rascunho ou é conceito.','Gravidade média, pedido em rascunho, tratamento Aceitar, selo "conceito" do WhatsApp.'],
+ ['Sem verde e sem âmbar','As cores de sucesso e alerta da v3 anterior saíram. A marca tem três cores.','Todas as telas.'],
+ ['Nunito Sans e JetBrains Mono','Nunito para texto e títulos (800 e 900). Mono para números, rótulos, códigos e datas, com algarismos alinhados.','Todos os números em reais, códigos R- e PR-, rótulos e barra de cima.'],
+ ['Canto cortado','Dois cantos em diagonal, no ângulo da seta, em painéis, botões, cartões e gaveta. Nada de canto redondo.','Todos os blocos e botões.'],
+ ['Seta em três camadas','O vermelho entra primeiro, o roxo e o azul chegam por trás.','Marcador do título de cada tela, carregamento do primeiro acesso, estados vazios. A ponta da barra de progresso também é uma seta.'],
+ ['Grade de pontos e radar','Pontos de 28 px no fundo, sumindo nas bordas. Radar discreto só em telas de destaque.','Fundo de todas as telas. Radar na entrada, em Hoje, no Painel e no primeiro número.'],
+ ['Texto que decifra','O título aparece como código sendo lido, uma vez por tela, só no título principal.','Título de cada tela ao entrar nela.'],
+ ['Contador','O número sobe até o valor final, só em número com fonte.','Risco que sobrou e valores grandes.'],
+ ['Onda no clique','Uma onda sai do ponto do clique e confirma que ele foi recebido.','Botões, abas, filtros e etapas.'],
+ ['Nada pisca nem quica','Saíram o confete, o ponto que piscava e a mola dos botões. Quem prefere tela parada vê tudo parado.','Todas as telas.']
+ ];
+ return '<p class="eyb">Marca do produto</p><h1 class="mt">CYBR360, por Leadcomm.</h1><p class="lead">O produto usa a identidade Sinal do manual de 2027: preto por baixo, três cores com função, duas letras, canto cortado e a seta em três camadas.</p>'+
+ '<div class="grid g2 mt2"><div class="lgbox">'+radar()+'<div style="position:relative;z-index:1">'+lockup()+'</div><span class="cap">assinatura do produto</span></div><div class="lgbox"><svg viewBox="40 20 3780 900" style="width:min(320px,80%);color:var(--ink)" role="img" aria-label="Leadcomm"><use href="#lgw"/></svg><span class="cap">logo Proposta 27 · fundo escuro</span></div></div>'+
+ '<div class="grid g2 mt">'+[['cyA','A · anel em três camadas (recomendada)','Dois anéis giram devagar: a volta completa do 360. O ponto vermelho no centro é o risco que sobrou.'],['cyB','B · a seta fecha o círculo','A seta em três camadas da Leadcomm dentro de um círculo aberto. Liga mais o produto à empresa; perde detalhe pequeno.']].map(function(x){return '<div class="pn"><div class="row" style="flex-wrap:nowrap;gap:16px"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none"><use href="#'+x[0]+'"/></svg><div><h3>Símbolo '+x[1]+'</h3><p class="mut sm mt">'+x[2]+'</p></div></div></div>'}).join('')+'</div>'+
+ '<div class="grid g3 mt">'+[['#050506','Preto Sinal','fundo'],['#0B0D10','Grafite','painéis'],['#F4F6F8','Branco gelo','texto'],['#FF3B40','Vermelho','risco e ação'],['#6CC5F0','Azul','proteção e dado'],['#9A86F0','Roxo','análise e simulação']].map(function(c){return '<div style="height:76px;background:'+c[0]+';border:1px solid var(--line2);clip-path:var(--cuts);padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font:600 11px var(--mono);color:'+(c[0]==='#050506'||c[0]==='#0B0D10'?'#F4F6F8':'#050506')+'"><span>'+c[1]+' · '+c[0]+'</span><span style="opacity:.75">'+c[2]+'</span></div>'}).join('')+'</div>'+
+ '<h2 class="mt3">O que foi aplicado e onde</h2><div class="apl mt"><div class="h">Elemento</div><div class="h">Como</div><div class="h">Onde</div>'+AP2.map(function(x){return '<div><b>'+x[0]+'</b></div><div class="mut">'+x[1]+'</div><div>'+x[2]+'</div>'}).join('')+'</div>'+
+ '<p class="mut sm mt2">Contraste conferido no fundo grafite: texto principal 18,8:1, texto de apoio 7,5:1, vermelho de texto #FF5A5F 6,4:1, azul 10,1:1, roxo claro #B3A4F5 8,5:1. Botão #E3262C com texto branco 4,6:1.</p>'};
+V.mudou=function(){var D=[
+ ['Um número só, em reais, no topo de tudo','O "risco que sobrou" é o herói em toda tela e na barra de cima. A porcentagem vira apoio.'],
+ ['A mesma régua em todo lugar','Uma base de dados só. Fechar um risco no login da analista derruba o número do gerente e da CISO na hora.'],
+ ['Um login, uma versão','Analista, gerente, CISO e administrador têm menu, tela inicial, abas e números próprios.'],
+ ['Menu de 21 itens para 5 a 8 por papel','Cadastro e configuração saem do caminho de quem decide e ficam com o administrador.'],
+ ['Fila do dia por prejuízo','A analista entra, vê quanto está em jogo e resolve na própria fila, sem abrir outra tela.'],
+ ['Risco, impacto e tratamento numa ficha só','Riscos Identificados, Impactos e Mitigações viram uma lista e uma gaveta de detalhe.'],
+ ['Orçamento em uma tela com etapas','Ciclo, Claims, Cenários, Aprovação e Acompanhamento viram etapas de um mesmo fluxo, com estado vazio útil.'],
+ ['O cálculo à mostra','"Como calculamos" ao lado de todo número abre a exposição calibrada da área em cinco tipos de perda.'],
+ ['Relatório que chega sozinho','Semanal por e-mail para o gerente e resumo no WhatsApp para a CISO (conceito).'],
+ ['Primeiro acesso em três passos','Papel, fontes e o primeiro número, com as fontes fluindo para o motor.'],
+ ['Ponto cego visível','Fonte desligada aparece no painel e no desenho das fontes.'],
+ ['Português de negócio','"Risco que sobrou", "pedido de orçamento", "responsável". Códigos ficam na segunda camada.'],
+ ['Barra de cima com indicadores vivos','Risco, fila, decisões e fontes no topo, atualizando com animação a cada ação.'],
+ ['Só escuro, na identidade Sinal','Uma versão só, escura, com as três cores com função: vermelho é risco e ação, azul é proteção e dado, roxo é análise. Detalhe na página Marca do produto.'],
+ ['Navegação de produto atual','Lateral em grupos que recolhe para ícones, quem está logado e o escopo dos números no topo, busca ⌘K em destaque. No celular, barra inferior com os destinos do login e o resto numa folha.']
+ ];
+ return '<p class="eyb">O que mudou e por quê</p><h1 class="mt">As decisões do protótipo.</h1><p class="lead">Proposta de experiência para o CYBR360: o que cada decisão resolve para quem usa.</p>'+
+ '<div class="dec mt2" style="grid-template-columns:48px 1fr"><div class="h">#</div><div class="h">Decisão</div>'+D.map(function(x,i){return '<div class="i">'+(i<9?'0':'')+(i+1)+'</div><div><b>'+x[0]+'.</b> '+x[1]+'</div>'}).join('')+'</div><p class="mut xs mt2">Dados do protótipo inventados. Empresa, pessoas e valores são fictícios. Nada aqui promete prazo, preço, certificação ou operação contínua.</p>'};
+
+/* ===================== GAVETA ===================== */
+var drawer=document.getElementById('drawer'),scrim=document.getElementById('scrim');
+function openD(h){sheet.classList.remove('on');menuEl.classList.remove('on');drawer.innerHTML=h;drawer.classList.add('on');scrim.classList.add('on');animateIn(drawer);var b=drawer.querySelector('[data-act=close]');b&&b.focus()}
+function closeD(){drawer.classList.remove('on');if(!sheet.classList.contains('on'))scrim.classList.remove('on')}
+function dHead(e,t,sub){return '<div class="dh"><div style="flex:1;min-width:0"><p class="eyb">'+e+'</p><h2 class="mt" style="font-size:22px">'+t+'</h2>'+(sub?'<p class="mut sm mt">'+sub+'</p>':'')+'</div><button class="ib" data-act="close" aria-label="Fechar">'+svgi('i-x')+'</button></div>'}
+function riskD(id){var r=R[id]||(id==='R-107'?SIMR:null);if(!r)return;var a=A[r.a],open=isOpen(r),can=role!=='admin'&&!(role==='analista'&&r.a!=='pix');var tr=trOf(r);var pr={'Quase certo':.9,'Provável':.6,'Possível':.35}[r.p]||.35;var ef=r.v/(a.ine*pr);
+ openD(dHead(r.id+' · '+a.n,r.t,r.at+' · fonte '+r.f+' · controle '+r.c)+'<div class="db"><div class="row"><div class="big" style="font-size:52px;margin:0">'+brl(r.v)+'</div>'+tagG(r.v)+(open?'':'<span class="tag ok">fechado</span>')+'</div><p class="mut sm">prejuízo possível se nada for feito</p>'+
+ '<div class="kv"><div><span class="lbl">Responsável</span><b>'+(r.r||'<span class="red">sem dono</span>')+'</b></div><div><span class="lbl">Aberto há</span><b>'+r.d+' dias</b></div><div><span class="lbl">Probabilidade</span><b>'+r.p+'</b></div><div><span class="lbl">Próxima ação</span><b>'+r.ac+'</b></div></div>'+
+ '<p class="eyb mt2">Tratamento</p><div class="seg mt" role="group" aria-label="Tratamento">'+['Mitigar','Transferir','Aceitar','Evitar'].map(function(t){return '<button data-act="trat" data-id="'+r.id+'" data-v="'+t+'" class="'+(tr===t?'on':'')+'"'+(can?'':' disabled')+'>'+t+'</button>'}).join('')+'</div>'+
+ '<p class="eyb mt2">De onde vem o valor</p><div class="calc"><div><span>Exposição calibrada de '+a.n+'</span><b>'+brl(a.ine)+'</b></div><div><span>Probabilidade ('+r.p.toLowerCase()+')</span><b>'+num(pr*100,0)+'%</b></div><div><span>Peso deste controle que falta</span><b>'+num(ef*100,1)+'%</b></div><div style="background:var(--p2)"><span><b style="font-family:var(--sans)">Prejuízo possível</b></span><b>'+brl(r.v)+'</b></div></div><p class="xs mut mt">Exemplo ilustrativo da conta. A fórmula final vem do produto.</p>'+
+ (r.pj?'<p class="eyb mt2">Projeto ligado</p><div class="task mt" data-act="proj" data-id="'+r.pj+'"><div><h3>'+P[r.pj].t+'</h3><p>'+P[r.pj].st+' · '+P[r.pj].prog+'%</p></div><span class="v">'+brl(P[r.pj].c,2)+'</span></div>':'')+
+ '<p class="eyb mt2">Linha do tempo</p><ul class="tl"><li>Alerta lido da fonte '+r.f+'<small>há '+r.d+' dias · sistema</small></li><li>Valor calculado: '+brl(r.v)+'<small>há '+r.d+' dias · sistema</small></li>'+(r.r?'<li>Atribuído a '+r.r+'<small>há '+Math.max(0,r.d-1)+' dias</small></li>':'')+(open?'':'<li>Fechado<small>agora</small></li>')+'</ul></div>'+
+ (can&&open?'<div class="df"><button class="btn" data-act="done" data-id="'+r.id+'">Marcar como resolvido</button><button class="btn gh" data-act="dis" data-id="'+r.id+'">Não é ameaça</button><button class="btn gh" data-act="toast" data-t="Chamado aberto para o time responsável">Abrir chamado</button></div>':can?'<div class="df"><button class="btn gh" data-act="reopen" data-id="'+r.id+'">Reabrir</button></div>':'<div class="df"><span class="mut sm">'+(role==='admin'?'O administrador configura; quem trata é a área.':'Fora da sua área: só leitura.')+'</span></div>'))}
+function projD(id){var p=P[id],r=R[p.risk];var can=role==='ciso'&&id==='PR-23'&&!ST.approved;
+ openD(dHead(p.id+' · '+A[p.a].n,p.t,p.tier+' · '+(id==='PR-23'&&ST.approved?'Aprovado':p.st))+'<div class="db"><div class="grid g2"><div><span class="lbl">Custa</span><div class="mid">'+brl(p.c,2)+'</div></div><div><span class="lbl">Tira do risco</span><div class="mid okc">'+brl(r.v)+'</div></div></div><p class="sm mt">Cada R$ 1 tira R$ '+num(r.v/p.c,1)+' de risco.</p>'+
+ '<p class="eyb mt2">Estrutura de custo</p><div class="tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Item</th><th class="num">Valor</th><th class="hm">Recorrência</th></tr></thead><tbody>'+p.cust.map(function(c){return '<tr><td>'+c[0]+'</td><td>'+c[1]+'</td><td class="num">'+brl(c[2],2)+'</td><td class="hm">'+c[3]+'</td></tr>'}).join('')+'</tbody></table></div>'+
+ '<p class="eyb mt2">Por que vale</p><p class="sm mt">'+p.prem+'</p><p class="eyb mt2">Risco que resolve</p><div class="task mt" data-act="risk" data-id="'+r.id+'"><div><h3>'+r.t+'</h3><p>'+r.id+' · '+tagG(r.v)+'</p></div><span class="v">'+brl(r.v)+'</span></div>'+(p.prog?'<p class="eyb mt2">Andamento</p><div class="prog mt"><div class="pb"><i data-w="'+p.prog+'%"></i></div><span>'+p.prog+'%</span></div>':'')+'</div>'+
+ (can?'<div class="df"><button class="btn shine" data-act="aprovar" data-id="PR-23">Aprovar '+brl(p.c)+' <span class="seta">→</span></button><button class="btn gh" data-act="toast" data-t="Pedido devolvido com nota">Devolver</button></div>':''))}
+function calcD(aid){var ids=aid==='all'?ALL:[aid];var ine=scopeIne(ids),res=scopeRes(ids);var k=[['ind','Parada do serviço'],['vaz','Vazamento ou roubo de dados'],['reg','Multa e sanção'],['resp','Resposta e recuperação'],['marca','Clientes e marca']];
+ openD(dHead('Como calculamos',aid==='all'?'O número da empresa':'O número de '+A[aid].n,'A mesma conta em toda tela, todo mês.')+'<div class="db"><ol style="margin-left:18px;display:grid;gap:10px" class="sm"><li><b>Quanto cada área pode perder.</b> Somamos cinco tipos de perda: parada, vazamento, multa, resposta e marca. Resultado: <b class="mono">'+brl(ine)+'</b> sem nenhum controle.</li><li><b>O que as ferramentas mostram.</b> Cada alerta lido vira um risco ligado a um controle e a um ativo.</li><li><b>O que já está protegido.</b> Controle que funciona tira o seu pedaço. Já tiramos <b class="mono okc">'+brl(r1(ine-res))+'</b>.</li><li><b>O que sobrou.</b> <b class="mono red">'+brl(res)+'</b>.</li></ol>'+
+ '<p class="eyb mt2">Exposição calibrada por tipo de perda</p><div class="calc">'+k.map(function(x){return '<div><span>'+x[1]+'</span><b>'+brl(r1(sum(ids.map(function(i){return A[i].cef[x[0]]}))))+'</b></div>'}).join('')+'</div><p class="xs mut mt">Exemplo ilustrativo. A referência de mercado é o modelo FAIR; a fórmula final vem do produto.</p></div>')}
+function normaD(id){var n=NORMAS.filter(function(x){return x.id===id})[0];var cob=Math.round(n.req*n.cov/100);
+ openD(dHead('Norma',n.full,n.req+' requisitos · cobertura '+n.cov+'%')+'<div class="db"><p class="eyb">Como a cobertura é calculada</p><div class="calc"><div><span>Requisitos cobertos ÷ total</span><b>'+cob+' ÷ '+n.req+' = '+n.cov+'%</b></div></div><p class="sm mt">Um requisito conta como coberto quando tem ao menos um controle ligado e nenhum risco aberto sem tratamento suficiente sobre ele.</p>'+
+ (n.gaps?'<p class="eyb mt2">Lacunas por gravidade</p><div class="stack mt"><i data-w="31%" style="background:var(--red)"></i><i data-w="36%" style="background:var(--amb)"></i><i data-w="33%" style="background:var(--sky)"></i></div><div class="legend mt"><span><i style="background:var(--red)"></i>crítica</span><span><i style="background:var(--amb)"></i>alta</span><span><i style="background:var(--sky)"></i>média</span></div><p class="eyb mt2">Principais lacunas</p><div class="queue">'+allRisks().filter(function(r){return n.areas.indexOf(r.a)>=0&&isOpen(r)}).slice(0,4).map(function(r){return '<div class="task" data-act="risk" data-id="'+r.id+'"><div><h3 style="font-size:14px">Requisito ligado a '+r.c+'</h3><p>risco aberto: '+r.t+'</p></div><span class="v">'+brl(r.v)+'</span></div>'}).join('')+'</div>':'<p class="sm mt okc">Atestada na última auditoria ('+n.aud+').</p>')+'<p class="xs mut mt2">Última auditoria: '+n.aud+' · próxima: '+n.prox+'</p></div>')}
+function assetD(id){var x=ASSETS.filter(function(a){return a[0]===id})[0];var rs=allRisks().filter(function(r){return r.at===id});
+ openD(dHead('Ativo · '+A[x[1]].n,id,x[2]+' · público: '+x[3]+' · aprovado: '+x[4]+(x[5]?' · '+x[5]:''))+'<div class="db"><span class="lbl">Risco neste ativo</span><div class="mid mt">'+brl(r1(sum(rs.filter(isOpen).map(function(r){return r.v}))))+'</div><p class="eyb mt2">Riscos</p><div class="queue">'+rs.map(function(r){return '<div class="task'+(isOpen(r)?'':' done')+'" data-act="risk" data-id="'+r.id+'"><div><h3 style="font-size:14px">'+r.t+'</h3><p>'+r.id+' '+tagG(r.v)+'</p></div><span class="v">'+brl(r.v)+'</span></div>'}).join('')+'</div><p class="eyb mt2">Usa e é usado por</p><p class="sm mt mut">'+(id.indexOf('PIX')>0?'GW-PIX-05 → SVC-PIX-01 → DB-PIX-04':'Sem dependências cadastradas.')+'</p></div>')}
+
+/* ===================== AÇÕES ===================== */
+function flashKpis(){['kpis','kpis2'].forEach(function(id){var k=document.getElementById(id);if(!k)return;k.innerHTML=topKpis();k.querySelectorAll('.kp').forEach(function(e){if(e.dataset.k==='risco'||e.dataset.k==='fila'||e.dataset.k==='dec'){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}})})}
+function resolve(id,ev){var r=R[id]||(id==='R-107'?SIMR:null);if(!r)return;var before=scopeRes(RL().escopo);var i=ST.res.indexOf(id);
+ if(i>=0){ST.res.splice(i,1)}else{ST.res.push(id)}save();var after=scopeRes(RL().escopo);
+ if(i<0){toast('Risco que sobrou caiu <b>'+brl(r.v)+'</b>. Agora: <b>'+brl(after)+'</b>');}else toast('Risco reaberto. Volta '+brl(r.v)+' ao número.');
+ var bigs=document.querySelectorAll('#hres [data-to],#cres [data-to]');bigs.forEach(function(e){e.dataset.from=before;e.dataset.to=after;countUp(e)});
+ var el=document.querySelector('.task[data-risk="'+id+'"]');
+ if(el&&location.hash.indexOf('/hoje')>0){var done=!isOpen(r);el.classList.toggle('done',done);el.querySelectorAll('.btn').forEach(function(b){b.textContent=done?'✓ feito':r.ac});var q=queue(),op=q.filter(isOpen);var dn=q.length-op.length;
+  document.getElementById('donen').textContent=dn;document.getElementById('pct').textContent=Math.round(dn/q.length*100)+'%';document.getElementById('pbar').style.width=(dn/q.length*100)+'%';
+  var nc=document.getElementById('navct');if(nc){nc.textContent=op.length||'✓';nc.classList.toggle('z',!op.length)}var td=document.getElementById('today');if(td){td.className=op.length?'':'y pop'}
+  var hd=document.getElementById('hdelta');if(hd)hd.innerHTML=deltaTag(r1(scopeRes(['pix'])-scopeLast(['pix'])));
+  var s=document.querySelector('#view .sent');if(s)s.innerHTML='Bom dia, Marina. '+(op.length?'A sua fila tem <b>'+op.length+' itens</b> e <b>'+brl(r1(sum(op.map(function(x){return x.v}))))+'</b> em jogo. Comece pelo primeiro: é onde um ataque custa mais.':'<b>Fila zerada.</b> Bom trabalho. Você tirou '+brl(r1(sum(q.map(function(x){return x.v}))))+' do risco hoje.')}
+ else if(drawer.classList.contains('on')){closeD();render()}else render();
+ flashKpis()}
+document.addEventListener('click',function(e){var b=e.target.closest('.btn,.chip,.seg button,.src,.step');if(b&&!RM){var rc=b.getBoundingClientRect(),o=document.createElement('span');o.className='onda';o.style.left=(e.clientX-rc.left)+'px';o.style.top=(e.clientY-rc.top)+'px';if(getComputedStyle(b).position==='static')b.style.position='relative';b.appendChild(o);setTimeout(function(){o.remove()},650)}
+ var t=e.target.closest('[data-act],[data-login],[data-rf],[data-per],[data-ost],[data-opt],[data-go]');if(!t)return;
+ if(t.dataset.login){menuEl.classList.remove('on');closeSheet();LS.set('c360v3-role',t.dataset.login);role=t.dataset.login;location.hash='#/'+role+'/'+RL().home;toast('Agora você vê como <b>'+RL().nome+'</b>');return}
+ if(t.dataset.go!==undefined&&!t.dataset.act){if(t.dataset.go)location.hash='#/'+role+'/'+t.dataset.go;return}
+ if(t.dataset.per){PER=t.dataset.per;render();return}
+ if(t.dataset.ost){OSTEP=t.dataset.ost;render();return}
+ if(t.dataset.opt){ST.opt=t.dataset.opt;save();render();toast('Opção <b>'+ST.opt+'</b> escolhida');return}
+ if(t.dataset.rf&&t.tagName!=='INPUT'&&t.tagName!=='SELECT'){RF[t.dataset.rf]=t.dataset.v;render();return}
+ var a=t.dataset.act;if(!a)return;
+ if(a!=='done'&&a!=='side')e.preventDefault();
+ if(a==='done'){e.preventDefault();e.stopPropagation();resolve(t.dataset.id,e);return}
+ if(a==='dis'){ST.dis.push(t.dataset.id);save();closeD();render();flashKpis();toast('Marcado como "não é ameaça". Sai do número.');return}
+ if(a==='reopen'){var x=ST.res.indexOf(t.dataset.id);if(x>=0)ST.res.splice(x,1);var y=ST.dis.indexOf(t.dataset.id);if(y>=0)ST.dis.splice(y,1);save();closeD();render();flashKpis();toast('Risco reaberto');return}
+ if(a==='trat'){ST.tr[t.dataset.id]=t.dataset.v;save();t.parentNode.querySelectorAll('button').forEach(function(z){z.classList.toggle('on',z===t)});toast('Tratamento: <b>'+t.dataset.v+'</b>');return}
+ if(a==='risk'){riskD(t.dataset.id);return}
+ if(a==='proj'){projD(t.dataset.id);return}
+ if(a==='calc'){calcD(t.dataset.a);return}
+ if(a==='norma'){normaD(t.dataset.id);return}
+ if(a==='asset'){assetD(t.dataset.id);return}
+ if(a==='close'){closeD();return}
+ if(a==='goarea'){RF.a=t.dataset.a;location.hash='#/'+role+'/riscos';return}
+ if(a==='aprovar'){ST.approved=1;save();closeD();toast('Aprovado. O cofre de senhas entra no orçamento.');render();flashKpis();return}
+ if(a==='aprovaropt'){ST.approved=1;save();toast('Orçamento 2027 aprovado: opção <b>'+ST.opt+'</b>');render();flashKpis();return}
+ if(a==='claim'){ST.claimSent=1;save();toast('Pedido enviado para a CISO');render();flashKpis();return}
+ if(a==='key'){ST.keys=(ST.keys||0)+1;save();render();toast('Chave criada. Copie agora: ela aparece uma vez só.');return}
+ if(a==='catalogo'){toast('Atualizando catálogo...');setTimeout(function(){toast('Catálogo atualizado: 247 documentos')},1400);return}
+ if(a==='export'){toast('Gerando '+(t.dataset.what||'arquivo')+'... (simulação)');return}
+ if(a==='toast'){toast(esc(t.dataset.t));return}
+ if(a==='tg'){var on=t.classList.toggle('on');t.setAttribute('aria-pressed',on);toast(on?'Norma ligada':'Norma desligada');return}
+ if(a==='drop'){var d=document.getElementById('dropres');d.innerHTML='<div class="calc mt"><div><span>riscos-dezembro.csv · 12 linhas</span><b class="okc">conferido</b></div><div><span>10 linhas prontas</span><b>R$ 7,4 mi</b></div><div><span>2 linhas com ativo não cadastrado</span><b class="amb">corrigir</b></div></div><button class="btn mt" data-act="toast" data-t="10 riscos importados (simulação)">Importar 10 riscos</button>';return}
+ if(a==='menu'){openMenu(t);return}
+ if(a==='sair'){LS.set('c360v3-role',null);role=null;closeSheet();location.hash='#/entrar';return}
+ if(a==='mais'){openSheet((role?scopeHTML():'')+navHTML(root.dataset.v.split('/')[1],1)+'<div class="navg">Protótipo</div><div class="proto">'+protoLinks()+'</div>');return}
+ if(a==='conta'){openSheet('<div class="menu on" style="position:static;display:block;width:auto;box-shadow:none;border:0;clip-path:none;padding:0;animation:none">'+loginsHTML()+'</div>');return}
+ if(a==='mini'){MINI=!MINI;LS.set('c360v3-mini',MINI);var ap=document.getElementById('app');ap.classList.toggle('recolhida',MINI);t.setAttribute('aria-label',(MINI?'Abrir':'Recolher')+' menu');t.title=(MINI?'Abrir':'Recolher')+' menu';return}
+ if(a==='pal'){openPal();return}
+ if(a==='sim'){if(ST.sim){toast('Já existe um sinal novo na fila de Pix');return}ST.sim=1;save();render();flashKpis();document.querySelectorAll('.kp[data-k=risco]').forEach(function(k){k.classList.add('treme')});toast('Sinal novo em Pix: <b>+'+brl(SIMR.v)+'</b>');return}
+ if(a==='reset'){ST={res:[],dis:[],sim:0,tr:{},claimSent:0,approved:0,keys:0,opt:'Recomendado'};save();render();toast('Demonstração reiniciada');return}
+ if(a==='fy'){FY=t.dataset.v;render();return}
+});
+var sheet=document.getElementById('sheet'),menuEl=document.getElementById('menu');
+function openSheet(h){sheet.innerHTML='<div class="grab"></div>'+h;sheet.classList.add('on');scrim.classList.add('on')}
+function closeSheet(){sheet.classList.remove('on');if(!drawer.classList.contains('on'))scrim.classList.remove('on')}
+sheet.addEventListener('click',function(e){if(e.target.closest('a'))closeSheet()});
+function openMenu(btn){if(menuEl.classList.contains('on')){menuEl.classList.remove('on');return}menuEl.innerHTML=loginsHTML();var b=btn.getBoundingClientRect();menuEl.style.left=Math.max(8,b.left)+'px';menuEl.style.top=(b.bottom+6)+'px';menuEl.classList.add('on')}
+scrim.addEventListener('click',function(){closeD();closeSheet()});
+document.addEventListener('input',function(e){var t=e.target;if(t.dataset.rf){RF[t.dataset.rf]=t.value;var pos=t.selectionStart;render();var n=document.querySelector('[data-rf="'+t.dataset.rf+'"]');if(n&&n.tagName==='INPUT'){n.focus();try{n.setSelectionRange(pos,pos)}catch(err){}}}});
+document.addEventListener('change',function(e){var t=e.target;if(t.tagName==='SELECT'&&t.dataset.rf){RF[t.dataset.rf]=t.value;render()}});
+document.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(role)openPal()}if(e.key==='Escape'){closeD();closeSheet();document.getElementById('pal').classList.remove('on');menuEl.classList.remove('on')}if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('kp'))e.target.click()});
+document.addEventListener('click',function(e){var m=document.getElementById('menu');if(m&&m.classList.contains('on')&&!e.target.closest('.menu,.who'))m.classList.remove('on')},true);
+
+/* paleta ⌘K */
+var pal=document.getElementById('pal'),palin=document.getElementById('palin'),pall=document.getElementById('pallist'),palI=0,palL=[];
+function palItems(q){var sc=RL().escopo,out=[];q=(q||'').toLowerCase();
+ RL().menu.forEach(function(m){out.push({t:m[1],s:'tela · '+m[3].toLowerCase(),go:function(){location.hash='#/'+role+'/'+m[0]}})});
+ allRisks().filter(function(r){return sc.indexOf(r.a)>=0}).forEach(function(r){out.push({t:r.id+' · '+r.t,s:brl(r.v),go:function(){riskD(r.id)}})});
+ PROJ.filter(function(p){return sc.indexOf(p.a)>=0}).forEach(function(p){out.push({t:p.id+' · '+p.t,s:'projeto',go:function(){projD(p.id)}})});
+ ASSETS.filter(function(x){return sc.indexOf(x[1])>=0}).forEach(function(x){out.push({t:x[0],s:'ativo',go:function(){assetD(x[0])}})});
+ NORMAS.forEach(function(n){out.push({t:n.n,s:'norma',go:function(){normaD(n.id)}})});
+ Object.keys(ROLES).forEach(function(k){out.push({t:'Entrar como '+ROLES[k].nome,s:ROLES[k].cargo,go:function(){menuEl.classList.remove('on');LS.set('c360v3-role',k);role=k;location.hash='#/'+k+'/'+ROLES[k].home}})});
+ return out.filter(function(o){return !q||o.t.toLowerCase().indexOf(q)>=0}).slice(0,q?12:9)}
+function drawPal(){palL=palItems(palin.value);palI=Math.min(palI,palL.length-1);pall.innerHTML=palL.map(function(o,i){return '<li class="'+(i===palI?'on':'')+'" data-i="'+i+'">'+esc(o.t)+'<small>'+esc(o.s)+'</small></li>'}).join('')||'<li class="mut">Nada encontrado</li>'}
+function openPal(){pal.classList.add('on');palin.value='';palI=0;drawPal();setTimeout(function(){palin.focus()},30)}
+palin.addEventListener('input',function(){palI=0;drawPal()});
+palin.addEventListener('keydown',function(e){if(e.key==='ArrowDown'){palI=Math.min(palL.length-1,palI+1);drawPal();e.preventDefault()}if(e.key==='ArrowUp'){palI=Math.max(0,palI-1);drawPal();e.preventDefault()}if(e.key==='Enter'&&palL[palI]){pal.classList.remove('on');palL[palI].go()}});
+pall.addEventListener('click',function(e){var li=e.target.closest('li[data-i]');if(li){pal.classList.remove('on');palL[+li.dataset.i].go()}});
+pal.addEventListener('click',function(e){if(e.target===pal)pal.classList.remove('on')});
+
+/* ===================== ENTRADA E ONBOARDING ===================== */
+function loginView(){return '<div class="login">'+radar()+'<div class="wrap">'+lockup()+
+ '<p class="eyb mt3">Protótipo v3 · '+EMP+' · dados fictícios</p><h1 class="mt" style="font-size:clamp(34px,4.4vw,60px);max-width:16ch">Risco cibernético, em reais. Para cada pessoa, o que é dela.</h1><p class="lead">Escolha um login. Cada um é uma versão do produto, com menu, números e tela inicial próprios. O que uma pessoa faz muda o número das outras na hora.</p>'+
+ '<div class="roles rise">'+Object.keys(ROLES).map(function(k){var r=ROLES[k],sc=r.escopo;var l={analista:['Fila do dia por prejuízo','Risco de Pix em reais','Resolve sem trocar de tela'],gerente:['Relatório da semana','Equipe e pedido de orçamento','Recebe por e-mail'],ciso:['A empresa inteira numa tela','Orçamento e decisões','Resumo no WhatsApp'],admin:['Fontes, chaves e estrutura','Pessoas, perfis e normas','Parâmetros e histórico']}[k];
+  return '<button class="role" data-login="'+k+'"><div class="row">'+av(r.nome,'lg '+k)+'<div><h3>'+r.nome+'</h3><p>'+r.cargo+'</p></div></div><p class="mt">'+(k==='admin'?'Configura o produto.':'Vê '+(k==='ciso'?'a empresa':r.esc)+': <b class="mono" style="color:var(--ink);white-space:nowrap">'+brl(scopeRes(sc))+'</b>')+'</p><ul>'+l.map(function(x){return '<li>· '+x+'</li>'}).join('')+'</ul><span class="go">Entrar <span class="seta">→</span></span></button>'}).join('')+'</div>'+
+ '<div class="row mt2"><a class="btn gh" href="#/boas-vindas">Ver o primeiro acesso</a><a class="link" href="#/ciso/mudou" data-act="" onclick="localStorage.setItem(\'c360v3-role\',JSON.stringify(\'ciso\'))">O que mudou e por quê</a><span class="mut xs">No produto real, cada pessoa tem o próprio login. A auditoria interna entra com a visão da CISO em modo leitura.</span></div></div></div>'}
+var obS=1,obT=[];
+function obView(){return '<div class="ob"><div class="row" style="justify-content:space-between">'+lockup()+'<div class="dots3"><i class="on"></i><i class="'+(obS>1?'on':'')+'"></i><i class="'+(obS>2?'on':'')+'"></i><span class="mono xs mut" style="margin-left:6px">'+obS+' de 3</span></div></div><div id="obb" class="mt3">'+obBody()+'</div><div class="row mt2" style="justify-content:space-between"><button class="btn gh" data-act="obb" style="visibility:'+(obS>1?'visible':'hidden')+'">Voltar</button>'+(obS<3?'<button class="btn shine" data-act="obn">Continuar <span class="seta">→</span></button>':'')+'</div></div>'}
+var obRole='analista';
+function obBody(){if(obS===1)return '<p class="eyb">Primeiro acesso</p><h1 class="mt">O que você precisa ver toda vez que entrar?</h1><p class="lead">Escolha o seu papel. O CYBR360 monta a primeira tela e o resumo que chega até você.</p><div class="roles" style="grid-template-columns:repeat(3,1fr)">'+['analista','gerente','ciso'].map(function(k){var d={analista:['Analista de risco','Um número e a fila do que fazer hoje.','TODO DIA · TELA HOJE'],gerente:['Gerente de risco','O relatório da semana, pronto para a reunião.','TODA SEGUNDA · E-MAIL'],ciso:['CISO ou diretoria','A empresa em reais numa tela só.','QUANDO PRECISAR · WHATSAPP']}[k];return '<button class="role" data-act="obrole" data-v="'+k+'" style="'+(obRole===k?'border-color:var(--red)':'')+'"><h3>'+d[0]+'</h3><p>'+d[1]+'</p><ul><li>'+d[2]+'</li></ul></button>'}).join('')+'</div>';
+ if(obS===2)return '<p class="eyb">Conectar fontes</p><h1 class="mt">O CYBR360 lê o que as suas ferramentas já registram.</h1><p class="lead">Nada novo para instalar na operação. Quanto mais fontes, menos ponto cego. Cada fonte depende de validação da integração.</p><div class="srcs">'+SOURCES.map(function(s){return '<button class="src'+(s.on?' on':'')+'" data-act="obsrc" data-id="'+s.id+'"><span class="sq">'+svgi(s.ic)+'</span><span><b>'+s.n+'</b><small>'+s.d+'</small></span><span class="st">'+(s.on?'ligada':'conectar')+'</span></button>'}).join('')+'</div>';
+ return '<p class="eyb">Primeiro número</p><h1 class="mt" id="obh">Lendo as suas fontes.</h1><div class="pn mt hero">'+radar()+flow(SOURCES,'<tspan id="obnum">R$ …</tspan>')+'</div><div class="loader" id="loader">'+arrow('loop')+'<span>lendo as fontes e calculando</span></div><div class="reading" id="reading">'+SOURCES.filter(function(s){return s.on}).map(function(s){return '<div class="ln"><b>✓</b> '+s.n+' · '+s.ev+'</div>'}).join('')+'<div class="ln"><b style="color:var(--redt)">→</b> Calculando o prejuízo possível por área</div></div><div id="first" style="display:none;text-align:center" class="mt2"><p class="eyb">Risco que sobrou hoje · '+EMP+'</p><div class="big">'+bn(scopeRes(ALL))+'</div><p class="lead" style="margin:8px auto 0">É o prejuízo possível que ainda existe, com as ferramentas que vocês já têm. '+Math.round(areaRes('pix')/scopeRes(ALL)*100)+'% dele está em Pix e Pagamentos.</p><div class="row mt2" style="justify-content:center"><button class="btn shine" data-login="'+obRole+'">Ver o que fazer primeiro <span class="seta">→</span></button><button class="btn gh" data-act="calc" data-a="all">Como chegamos neste número</button></div></div>'}
+function obRun(){obT.forEach(clearTimeout);obT=[];if(obS!==3)return;var ls=document.querySelectorAll('#reading .ln'),d=RM?0:420;ls.forEach(function(l,i){obT.push(setTimeout(function(){l.classList.add('on')},d*(i+1)))});
+ obT.push(setTimeout(function(){document.getElementById('reading').style.display='none';document.getElementById('loader').style.display='none';document.getElementById('obh').textContent='Pronto. Este é o seu primeiro número.';var f=document.getElementById('first');f.style.display='block';f.classList.add('rise');animateIn(f);var on=document.getElementById('obnum');if(on)on.textContent=brl(scopeRes(ALL))},d*(ls.length+2)))}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-act=obn],[data-act=obb],[data-act=obrole],[data-act=obsrc]');if(!t||!document.querySelector('.ob'))return;var a=t.dataset.act;
+ if(a==='obn')obS=Math.min(3,obS+1);if(a==='obb')obS=Math.max(1,obS-1);if(a==='obrole')obRole=t.dataset.v;if(a==='obsrc'){var s=SOURCES.filter(function(x){return x.id===t.dataset.id})[0];s.on=s.on?0:1}
+ root.innerHTML=obView();animateIn(root);decorate(root,true);obRun()});
+
+/* ===================== ROTAS ===================== */
+function decorate(sc,fresh){var e=sc.querySelector('.eyb');if(e&&!e.querySelector('.arw'))e.insertAdjacentHTML('afterbegin',arrow('fio go'));
+ sc.querySelectorAll('.tbl').forEach(function(t){var hs=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.replace('↓','').trim()});if(!hs.length)return;t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(hs[i]&&!td.hasAttribute('colspan'))td.setAttribute('data-l',hs[i])})})});
+ if(fresh)decifra(sc.querySelector('h1'),650)}
+function render(){var h=location.hash.replace(/^#\/?/,'');var p=h.split('/');
+ if(ROLES[p[0]]&&p[0]!==role){role=p[0];LS.set('c360v3-role',role)}
+ menuEl.classList.remove('on');
+ if(p[0]==='entrar'||(!role&&p[0]!=='boas-vindas')){var f0=root.dataset.v!=='entrar';root.innerHTML=loginView();root.dataset.v='entrar';animateIn(root);decorate(root,f0);document.title='CYBR360 · entrar';return}
+ if(p[0]==='boas-vindas'){root.innerHTML=obView();root.dataset.v='ob';animateIn(root);decorate(root,true);obRun();return}
+ var v=p[1]||RL().home;var allowed=RL().menu.map(function(m){return m[0]}).concat(['email','whatsapp','marca','mudou']);if(allowed.indexOf(v)<0||!V[v])v=RL().home;
+ var y=window.scrollY,same=root.dataset.v===role+'/'+v;
+ root.innerHTML=shell(v,V[v]());root.dataset.v=role+'/'+v;var view=document.getElementById('view');if(same)view.classList.remove('rise');animateIn(root);hookCharts(root);decorate(view,!same);
+ if(same)window.scrollTo(0,y);else window.scrollTo(0,0);
+ var item=RL().menu.filter(function(m){return m[0]===v})[0];document.title='CYBR360 · '+(item?item[1]:v)+' · '+RL().nome}
+var lastM=innerWidth<600;window.addEventListener('resize',function(){var m=innerWidth<600;if(m!==lastM){lastM=m;if(role&&root.querySelector('.app'))render()}});
+window.addEventListener('hashchange',function(){closeD();render()});
+// relógio da última leitura (indicador vivo)
+try{localStorage.removeItem('c360v3-tema')}catch(e){}
+var ago=12;setInterval(function(){ago=ago>=59?3:ago+1;document.querySelectorAll('.kago').forEach(function(k){k.textContent='há '+ago+' s'})},1000);
+render();
+window.__c360={ROLES:ROLES,render:render,scopeRes:scopeRes,ALL:ALL};
+})();
+</script>
+</body>
+</html>
